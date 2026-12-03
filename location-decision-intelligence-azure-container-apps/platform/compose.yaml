@@ -1,0 +1,59 @@
+name: location-intelligence-portfolio
+
+x-site: &site
+  build: ./web
+  depends_on: [api]
+
+x-site-environment: &site-environment
+  LDI_API_URL: http://api:8080
+  LDI_BFF_KEY: ${LDI_BFF_KEY:?Set LDI_BFF_KEY}
+  LDI_COOKIE_SECURE: "false"
+
+services:
+  database:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: ldi
+      POSTGRES_PASSWORD: ${LDI_DB_PASSWORD:?Set LDI_DB_PASSWORD}
+    volumes:
+      - reports:/var/lib/postgresql/data
+      - ./api/init.sql:/docker-entrypoint-initdb.d/20-reports.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ldi", "-d", "portfolio"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build: ./api
+    environment:
+      LDI_BFF_KEY: ${LDI_BFF_KEY:?Set LDI_BFF_KEY}
+      ConnectionStrings__Portfolio: Host=database;Database=portfolio;Username=ldi;Password=${LDI_DB_PASSWORD:?Set LDI_DB_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+
+  micasa:
+    <<: *site
+    environment:
+      <<: *site-environment
+      LDI_PRODUCT: micasa
+    ports: ["127.0.0.1:3001:3000"]
+
+  minegocio:
+    <<: *site
+    environment:
+      <<: *site-environment
+      LDI_PRODUCT: minegocio
+    ports: ["127.0.0.1:3002:3000"]
+
+  miinversion:
+    <<: *site
+    environment:
+      <<: *site-environment
+      LDI_PRODUCT: miinversion
+    ports: ["127.0.0.1:3003:3000"]
+
+volumes:
+  reports:

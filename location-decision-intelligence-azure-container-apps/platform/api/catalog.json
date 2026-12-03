@@ -1,0 +1,252 @@
+{
+  "version": "demo-2",
+  "products": [
+    {
+      "id": "micasa",
+      "name": "MiCasa",
+      "description": "Compare homes by price, commute, and everyday amenities.",
+      "metrics": [
+        {
+          "id": "precio",
+          "name": "Home price",
+          "unit": "MXN",
+          "evidence": "Asking price from the synthetic listing."
+        },
+        {
+          "id": "traslado",
+          "name": "Commute to work",
+          "unit": "min",
+          "evidence": "One-way synthetic weekday commute under the same travel scenario."
+        },
+        {
+          "id": "servicios",
+          "name": "Walkable amenities",
+          "unit": "places",
+          "evidence": "Synthetic count using the same walkability criteria."
+        },
+        {
+          "id": "ruido",
+          "name": "Outdoor noise",
+          "unit": "dB",
+          "evidence": "Synthetic reference reading. A blank means the reading is unavailable."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "casa-parque",
+          "name": "Park House",
+          "description": "Home in a synthetic residential neighborhood.",
+          "values": {
+            "precio": 2850000,
+            "traslado": 26,
+            "servicios": 15,
+            "ruido": 51
+          }
+        },
+        {
+          "id": "casa-alameda",
+          "name": "Promenade House",
+          "description": "Home near a synthetic commercial corridor.",
+          "values": {
+            "precio": 2470000,
+            "traslado": 36,
+            "servicios": 10,
+            "ruido": 59
+          }
+        },
+        {
+          "id": "casa-estacion",
+          "name": "Station House",
+          "description": "Home near a simulated station.",
+          "values": {
+            "precio": 3180000,
+            "traslado": 18,
+            "servicios": 19,
+            "ruido": null
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "laboral",
+          "name": "Workday routine",
+          "vacancyRate": null
+        }
+      ],
+      "visitChecks": [
+        "Make the commute at your usual time.",
+        "Check walking access to the amenities you use most.",
+        "Listen to the surroundings at two times of day."
+      ]
+    },
+    {
+      "id": "minegocio",
+      "name": "MiNegocio",
+      "description": "Compare spaces for the same type of business and decide what to check on site.",
+      "metrics": [
+        {
+          "id": "renta",
+          "name": "Monthly rent",
+          "unit": "MXN/month",
+          "evidence": "Asking rent from the synthetic listing."
+        },
+        {
+          "id": "flujo",
+          "name": "Foot traffic",
+          "unit": "people/h",
+          "evidence": "Simulated count over the same one-hour period."
+        },
+        {
+          "id": "competencia",
+          "name": "Nearby competitors",
+          "unit": "spaces",
+          "evidence": "Count of similar businesses within the same reference radius."
+        },
+        {
+          "id": "transporte",
+          "name": "Public transit access",
+          "unit": "min",
+          "evidence": "Synthetic walk time to the nearest transit access point."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "local-mercado",
+          "name": "Market Space",
+          "description": "Retail frontage in a synthetic market.",
+          "values": {
+            "renta": 24500,
+            "flujo": 128,
+            "competencia": 8,
+            "transporte": 3
+          }
+        },
+        {
+          "id": "local-paseo",
+          "name": "Promenade Space",
+          "description": "Street-level space in a simulated pedestrian area.",
+          "values": {
+            "renta": 17600,
+            "flujo": 76,
+            "competencia": 3,
+            "transporte": 8
+          }
+        },
+        {
+          "id": "local-terminal",
+          "name": "Terminal Space",
+          "description": "Space next to a simulated transit hub.",
+          "values": {
+            "renta": 29200,
+            "flujo": 164,
+            "competencia": 11,
+            "transporte": 2
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "cafeteria",
+          "name": "Neighborhood café",
+          "vacancyRate": null
+        }
+      ],
+      "visitChecks": [
+        "Count foot traffic at the same time in each area.",
+        "Identify direct competitors and complementary businesses.",
+        "Check visibility, loading access, and lease terms."
+      ]
+    },
+    {
+      "id": "miinversion",
+      "name": "MiInversion",
+      "description": "Compare operating income and yield under explicit assumptions.",
+      "metrics": [
+        {
+          "id": "precio",
+          "name": "Purchase price",
+          "unit": "MXN",
+          "evidence": "Assumed property price for the synthetic scenario."
+        },
+        {
+          "id": "mensualidad",
+          "name": "Monthly rent",
+          "unit": "MXN/month",
+          "evidence": "Hypothetical rent before vacancy."
+        },
+        {
+          "id": "gasto-anual",
+          "name": "Annual operating expenses",
+          "unit": "MXN/year",
+          "evidence": "Assumed recurring annual operating expenses."
+        },
+        {
+          "id": "ingreso-neto",
+          "name": "Annual operating income",
+          "unit": "MXN/year",
+          "evidence": "Monthly rent × 12 × (1 − vacancy) − annual operating expenses."
+        },
+        {
+          "id": "rendimiento",
+          "name": "Operating yield",
+          "unit": "%",
+          "evidence": "Annual operating income ÷ purchase price × 100. Excludes financing and taxes."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "inversion-patio",
+          "name": "Courtyard Apartment",
+          "description": "Synthetic apartment with moderate operating expenses.",
+          "values": {
+            "precio": 2280000,
+            "mensualidad": 15500,
+            "gasto-anual": 34000
+          }
+        },
+        {
+          "id": "inversion-torre",
+          "name": "Tower Apartment",
+          "description": "Synthetic apartment in a building with more amenities.",
+          "values": {
+            "precio": 3420000,
+            "mensualidad": 22200,
+            "gasto-anual": 61000
+          }
+        },
+        {
+          "id": "inversion-jardin",
+          "name": "Garden Apartment",
+          "description": "Synthetic apartment with a lower purchase price.",
+          "values": {
+            "precio": 1870000,
+            "mensualidad": 12800,
+            "gasto-anual": 28000
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "base",
+          "name": "Base",
+          "vacancyRate": 0.08
+        },
+        {
+          "id": "prudente",
+          "name": "Conservative",
+          "vacancyRate": 0.15
+        },
+        {
+          "id": "alta-ocupacion",
+          "name": "High occupancy",
+          "vacancyRate": 0.04
+        }
+      ],
+      "visitChecks": [
+        "Compare rent and vacancy periods against authorized comparable listings.",
+        "Request recent fees, maintenance costs, and special assessments.",
+        "Check physical condition and rental restrictions."
+      ]
+    }
+  ]
+}

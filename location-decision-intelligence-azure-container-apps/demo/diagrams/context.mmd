@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph layout_top[" "]
+            user_casa["Home seeker<br/>[Person]<br/>Human decision"]
+            user_negocio["Business owner<br/>[Person]<br/>Human decision"]
+            user_inversion["Investor<br/>[Person]<br/>Human decision"]
+    end
+    subgraph layout_center[" "]
+            site_casa["MiCasa<br/>[Container]<br/>Dedicated site and domain"]
+            site_negocio["MiNegocio<br/>[Container]<br/>Dedicated site and domain"]
+            site_inversion["MiInversion<br/>[Container]<br/>Dedicated site and domain"]
+            engine["Shared engine<br/>[Software System]<br/>Geography, evidence, and coordination"]
+    end
+    subgraph layout_bottom[" "]
+            sources["Data / maps<br/>[External System]<br/>Verify data rights"]
+            identity["Entra ID<br/>[External System]<br/>Reference identity design"]
+            llm["Explanation<br/>[External System]<br/>Authorized facts"]
+    end
+    user_casa -->|"Uses their product"| site_casa
+    site_casa -->|"Requests product analysis"| engine
+    user_negocio -->|"Uses their product"| site_negocio
+    site_negocio -->|"Requests product analysis"| engine
+    user_inversion -->|"Uses their product"| site_inversion
+    site_inversion -->|"Requests product analysis"| engine
+    engine -->|"Calls permitted capabilities"| sources
+    engine -->|"Validates tokens and permissions"| identity
+    engine -->|"Requests an evidence-based explanation"| llm
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

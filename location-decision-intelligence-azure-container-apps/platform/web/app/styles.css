@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  --ink: #142329;
+  --muted: #496069;
+  --paper: #f6f8f7;
+  --line: #cddad8;
+  --accent: #076658;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.55; }
+a { color: var(--accent); text-underline-offset: .25em; }
+a:focus-visible, button:focus-visible, input:focus-visible, .table-wrap:focus-visible {
+  outline: 3px solid #005ecc;
+  outline-offset: 3px;
+}
+.frame { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.site-header { color: white; background: #142b32; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 2rem; justify-content: space-between; padding-block: .65rem; }
+.bar a { color: inherit; display: inline-flex; align-items: center; min-block-size: 3rem; }
+.bar nav { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; }
+.brand { font-weight: 750; text-decoration: none; }
+.skip-link { position: fixed; z-index: 3; inset: .5rem auto auto .5rem; transform: translateY(-150%); padding: .8rem; background: white; }
+.skip-link:focus { transform: none; }
+main.frame { min-block-size: 65vh; }
+.intro { padding-block: clamp(2rem, 6vw, 4rem) 2rem; max-width: 52rem; }
+h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.035em; }
+.intro a + h1 { margin-block-start: .65rem; }
+.intro p { margin-block: .8rem 0; max-width: 58ch; color: var(--muted); font-size: 1.1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+.product-card, .choice { border: 1px solid var(--line); border-radius: .75rem; background: white; }
+.product-card { display: grid; align-content: start; gap: .55rem; padding: 1.3rem; color: var(--ink); text-decoration: none; border-block-start: .3rem solid var(--accent); }
+.product-card strong { font-size: 1.35rem; }
+.product-card span { color: var(--muted); }
+.product-card .card-action { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.product-card:hover, .choice:hover { border-color: var(--accent); }
+[data-product="minegocio"] { --accent: #893d12; }
+[data-product="miinversion"] { --accent: #4c4282; }
+fieldset { min-inline-size: 0; padding: 0; margin: 0 0 1.6rem; border: 0; }
+legend { margin-block-end: .35rem; font-size: 1.35rem; font-weight: 700; }
+.hint { margin: 0 0 .65rem; color: var(--muted); }
+.choice { display: flex; align-items: flex-start; gap: .65rem; padding: .95rem; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--accent); }
+.choice strong, .choice span { display: block; }
+.choice span span { margin-block-start: .3rem; color: var(--muted); }
+input[type="checkbox"], input[type="radio"] { flex: none; inline-size: 1.13rem; block-size: 1.13rem; margin: .2rem 0 0; accent-color: var(--accent); }
+.scenario-list { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }
+.scenario-list label { min-block-size: 3rem; display: inline-flex; align-items: center; gap: .45rem; padding-inline-end: .2rem; cursor: pointer; }
+.scenario-list input { margin: 0; }
+button {
+  min-block-size: 3rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: .45rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:disabled { opacity: .75; cursor: progress; }
+.error { padding: .65rem 1rem; border-inline-start: .25rem solid #a62924; background: #f9e7e5; }
+.table-wrap { max-inline-size: 100%; overflow: auto; border: 1px solid var(--line); border-radius: .65rem; background: white; }
+table { border-collapse: separate; border-spacing: 0; inline-size: 100%; min-inline-size: 38rem; text-align: start; }
+caption { text-align: start; color: var(--muted); padding: .8rem 1rem; }
+th, td { padding: .75rem 1rem; border-block-start: 1px solid var(--line); text-align: start; }
+thead th, tbody th { background: #edf3f1; }
+th:first-child { position: sticky; inset-inline-start: 0; min-inline-size: 10rem; }
+.report-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+.report-sections h2 { font-size: 1.3rem; margin: 0; }
+.report-sections dd { margin: 0; color: var(--muted); }
+.report-sections dt { font-weight: 700; }
+.report-sections dl div + div, .report-sections li + li { margin-block-start: .65rem; }
+.footer { border-block-start: 1px solid var(--line); color: var(--muted); margin-block-start: 2.5rem; padding-block: .9rem 1.3rem; font-size: .9rem; }

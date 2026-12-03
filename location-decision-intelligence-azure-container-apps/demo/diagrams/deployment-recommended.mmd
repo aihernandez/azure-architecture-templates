@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph layout_top[" "]
+            browser["Web users<br/>[Person]<br/>Three independent domains"]
+            identity["Identity<br/>[External System]<br/>Customers / operators"]
+            registry["ACR<br/>[External System]<br/>Images by digest"]
+            edge["Front Door Premium<br/>[Container]<br/>WAF / Private Link"]
+    end
+    subgraph layout_center[" "]
+        subgraph boundary_deployment_recommended["VNet with Container Apps, PostgreSQL, and private endpoint subnets"]
+            db["PostgreSQL / PostGIS<br/>[Data Store]<br/>Private with optional HA"]
+            blob["Blob Storage<br/>[Data Store]<br/>Private endpoint"]
+            vault["Key Vault<br/>[Data Store]<br/>Private endpoint"]
+            web_casa["MiCasa<br/>[Container]<br/>Container App + BFF"]
+            web_negocio["MiNegocio<br/>[Container]<br/>Container App + BFF"]
+            web_inversion["MiInversion<br/>[Container]<br/>Container App + BFF"]
+            api["Internal API<br/>[Container]<br/>.NET / API replicas"]
+            worker["Worker without ingress<br/>[Container]<br/>.NET / independent scaling"]
+        end
+    end
+    subgraph layout_bottom[" "]
+            monitor["Azure Monitor<br/>[External System]<br/>Traces and alerts"]
+    end
+    browser -->|"HTTPS per domain"| edge
+    edge -->|"Hostname route / private origin"| web_casa
+    edge -->|"Hostname route / private origin"| web_negocio
+    edge -->|"Hostname route / private origin"| web_inversion
+    web_casa -->|"Internal HTTPS + token"| api
+    web_negocio -->|"Internal HTTPS + token"| api
+    web_inversion -->|"Internal HTTPS + token"| api
+    api -->|"Intent, permissions, and reads"| db
+    worker -->|"Stages/reads authorized objects"| blob
+    worker -->|"Managed identity / external secret"| vault
+    api -->|"Telemetry without sensitive data"| monitor
+    registry -->|"Image pulls for all apps"| web_casa
+    web_inversion -->|"OIDC for all three sites"| identity
+    worker -->|"Lease, metadata, and ledger"| db
+    worker -->|"Backlog, attempts, and usage"| monitor
+    web_casa -->|"Own site sessions only / limited role"| db
+    web_negocio -->|"Own site sessions only / limited role"| db
+    web_inversion -->|"Own site sessions only / limited role"| db
+    web_inversion -->|"BFF identity / keys for all three sites"| vault
+    api -->|"Private reads of published objects"| blob
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

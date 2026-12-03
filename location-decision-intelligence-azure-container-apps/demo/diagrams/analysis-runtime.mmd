@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph layout_top[" "]
+            site["Site / BFF<br/>[Container]<br/>One of three products"]
+    end
+    subgraph layout_center[" "]
+        subgraph boundary_analysis_runtime["Reference flow; execution unverified"]
+            api["API / handler<br/>[Component]<br/>Authorizes and validates"]
+            db["PostgreSQL<br/>[Data Store]<br/>Intent and reservation"]
+            worker["Worker<br/>[Component]<br/>Acquires lease"]
+            providers["Data sources<br/>[External System]<br/>Allowed operations"]
+            calc["Calculation / snapshot<br/>[Component]<br/>Persists private immutable evidence"]
+            minimum["Minimum useful result<br/>[Component]<br/>Checks missing data"]
+            commit["Local commit<br/>[Component]<br/>Version + ledger"]
+            partial["Partial / failed<br/>[Component]<br/>Reconcile without duplicate charges"]
+            explain["Explanation<br/>[Component]<br/>LLM uses observed metrics"]
+        end
+    end
+    subgraph layout_bottom[" "]
+            read["Authorized API read<br/>[Container]<br/>No paid recalculation"]
+    end
+    site -->|"Submits intent through BFF with idempotency"| api
+    api -->|"Commits durable intent"| db
+    api -->|"Returns 202 through BFF after commit"| site
+    worker -->|"Acquires lease and records attempts"| db
+    worker -->|"Calls an allowed capability"| providers
+    providers -->|"Returns permitted evidence or a limitation"| calc
+    calc -->|"Persists a private, immutable snapshot"| explain
+    explain -->|"Checks explanation when required"| minimum
+    minimum -->|"Meets proposed MIN-1 criteria"| commit
+    minimum -->|"Fails the minimum or remains ambiguous"| partial
+    commit -->|"Commits version, status, and ledger"| db
+    partial -->|"Persists status and missing data"| db
+    site -->|"Reads status or version through BFF"| read
+    read -->|"Authorizes reads and reuses paid results"| db
+    db -->|"Returns committed status or version"| read
+    read -->|"Responds through the API and site BFF"| site
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

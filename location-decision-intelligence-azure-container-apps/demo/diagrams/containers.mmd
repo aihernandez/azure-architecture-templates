@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph layout_top[" "]
+            web_casa["MiCasa / BFF<br/>[Container]<br/>Next.js / dedicated domain"]
+            web_negocio["MiNegocio / BFF<br/>[Container]<br/>Next.js / dedicated domain"]
+            web_inversion["MiInversion / BFF<br/>[Container]<br/>Next.js / dedicated domain"]
+            identity["Entra ID<br/>[External System]<br/>OIDC per site"]
+    end
+    subgraph layout_center[" "]
+        subgraph boundary_containers["Shared backend; Basic colocates API and worker"]
+            api["Modular API<br/>[Container]<br/>ASP.NET Core / internal ingress"]
+            db["PostgreSQL / PostGIS<br/>[Data Store]<br/>State, geometry, and ledger"]
+            worker["Modular worker<br/>[Container]<br/>.NET / durable leases"]
+        end
+    end
+    subgraph layout_bottom[" "]
+            blob["Private Blob<br/>[Data Store]<br/>Authorized objects"]
+            providers["Providers<br/>[External System]<br/>Data and explanation"]
+    end
+    web_casa -->|"Delegated token / HTTPS contract"| api
+    web_negocio -->|"Delegated token / HTTPS contract"| api
+    web_inversion -->|"Delegated token / HTTPS contract"| api
+    api -->|"Records intent / reads version"| db
+    worker -->|"Acquires lease / completes transaction"| db
+    worker -->|"Stages allowed content"| blob
+    worker -->|"Queries providers and reconciles attempts"| providers
+    api -->|"Reads authorized published objects"| blob
+    api -->|"Validates caller identity"| identity
+    web_casa -->|"Own site sessions only / limited role"| db
+    web_negocio -->|"Own site sessions only / limited role"| db
+    web_inversion -->|"Own site sessions only / limited role"| db
+    web_casa -->|"OIDC: site-specific client"| identity
+    web_negocio -->|"OIDC: site-specific client"| identity
+    web_inversion -->|"OIDC: site-specific client"| identity
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none
