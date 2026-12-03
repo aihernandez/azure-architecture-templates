@@ -1,0 +1,8 @@
+flowchart TD
+    U[Client with Entra bearer token] --> AUTH[App Service authentication]
+    AUTH --> W[.NET application - supplied separately]
+    W -->|VNet integration and private endpoint| DB[(Azure SQL - Entra only)]
+    W -->|Managed identity and vault role| KV[Private Key Vault]
+    W --> AI[Application Insights]
+    AI --> LA[Log Analytics]
+    BOOT[Reviewed SQL bootstrap - not executed] -. contained user .-> DB

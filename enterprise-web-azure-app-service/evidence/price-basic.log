@@ -1,0 +1,5 @@
+Observed tool execution on 2026-10-26. Public Retail API; no Azure deployment.
+Command: python <estimator>/scripts/retail_quote.py --request reference-architectures/enterprise-web/costs/generated/basic.app-plan-only.request.json --output reference-architectures/enterprise-web/costs/quotes/basic.app-plan-only.DRAFT.json --evidence reference-architectures/enterprise-web/costs/quotes/basic.app-plan-only.evidence.json
+exit_code: 0
+Result: DRAFT: 1 API cost rows. Coverage MUST be reviewed.
+Scope: App Service plan only; excludes all other architecture components.

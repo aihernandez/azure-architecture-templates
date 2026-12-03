@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "project": "ARCH-WEB — APP SERVICE PLAN ONLY; incomplete architecture cost",
+  "scenario": "Basic",
+  "currency": "USD",
+  "expected_services": [
+    "App Service plan only"
+  ],
+  "resources": [
+    {
+      "id": "COST-WEB-PLAN",
+      "name": "App Service plan only",
+      "service_name": "Azure App Service",
+      "region": "eastus",
+      "sku_description": "B1",
+      "quantity": 1,
+      "meters": [
+        {
+          "purpose": "Linux plan fixed capacity only; excludes all data/network/operations costs",
+          "selector": {
+            "meterId": "a1ce959d-dde2-4bb4-8a58-edfdeb780d93",
+            "skuName": "B1",
+            "productName": "Azure App Service Basic Plan - Linux",
+            "unitOfMeasure": "1 Hour"
+          },
+          "billable_units_per_resource_month": 730,
+          "unit_explanation": "Illustrative declared assumption: one plan for 730 hours/month. Not a confirmed workload or complete architecture quote."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "source": "Azure Retail Prices API",
+  "source_url": "https://prices.azure.com/api/retail/prices",
+  "query": {
+    "serviceName": "SQL Database",
+    "armRegionName": "eastus",
+    "productName": "SQL Database Single Basic"
+  },
+  "pages": [
+    "https://prices.azure.com/api/retail/prices?currencyCode=USD&%24filter=serviceName+eq+%27SQL+Database%27+and+armRegionName+eq+%27eastus%27+and+productName+eq+%27SQL+Database+Single+Basic%27"
+  ],
+  "total_meters": 2,
+  "items": [
+    {
+      "serviceName": "SQL Database",
+      "armRegionName": "eastus",
+      "armSkuName": "",
+      "skuName": "B",
+      "productName": "SQL Database Single Basic",
+      "meterName": "B DTU",
+      "meterId": "cae64797-9ecf-4906-b517-6238c80c045f",
+      "skuId": "DZH318Z0BQGZ/0041",
+      "retailPrice": 0.161,
+      "unitOfMeasure": "1/Day",
+      "tierMinimumUnits": 0.0,
+      "type": "Consumption",
+      "isPrimaryMeterRegion": false,
+      "effectiveStartDate": "2014-11-01T00:00:00Z"
+    },
+    {
+      "serviceName": "SQL Database",
+      "armRegionName": "eastus",
+      "armSkuName": "",
+      "skuName": "B Secondary Active",
+      "productName": "SQL Database Single Basic",
+      "meterName": "B Secondary Active DTU",
+      "meterId": "514d2095-d1d3-4c1d-a136-c38886a08ae5",
+      "skuId": "DZH318Z0BQGZ/0042",
+      "retailPrice": 0.161,
+      "unitOfMeasure": "1/Day",
+      "tierMinimumUnits": 0.0,
+      "type": "Consumption",
+      "isPrimaryMeterRegion": false,
+      "effectiveStartDate": "2016-04-13T00:00:00Z"
+    }
+  ]
+}

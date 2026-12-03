@@ -1,0 +1,63 @@
+{
+  "source": "Azure Retail Prices API",
+  "source_url": "https://prices.azure.com/api/retail/prices",
+  "query": {
+    "serviceName": "Azure App Service",
+    "armRegionName": "eastus",
+    "skuName": "B1"
+  },
+  "pages": [
+    "https://prices.azure.com/api/retail/prices?currencyCode=USD&%24filter=serviceName+eq+%27Azure+App+Service%27+and+armRegionName+eq+%27eastus%27+and+skuName+eq+%27B1%27"
+  ],
+  "total_meters": 3,
+  "items": [
+    {
+      "serviceName": "Azure App Service",
+      "armRegionName": "eastus",
+      "armSkuName": "",
+      "skuName": "B1",
+      "productName": "Azure App Service Basic Plan - Linux",
+      "meterName": "B1",
+      "meterId": "a1ce959d-dde2-4bb4-8a58-edfdeb780d93",
+      "skuId": "DZH318Z0BXW9/0015",
+      "retailPrice": 0.017,
+      "unitOfMeasure": "1 Hour",
+      "tierMinimumUnits": 0.0,
+      "type": "Consumption",
+      "isPrimaryMeterRegion": true,
+      "effectiveStartDate": "2019-06-01T00:00:00Z"
+    },
+    {
+      "serviceName": "Azure App Service",
+      "armRegionName": "eastus",
+      "armSkuName": "",
+      "skuName": "B1",
+      "productName": "Azure App Service Basic Plan",
+      "meterName": "B1 App",
+      "meterId": "ba302f7a-078b-4141-a636-a76315ba44ce",
+      "skuId": "DZH318Z0BQJK/003F",
+      "retailPrice": 0.075,
+      "unitOfMeasure": "1 Hour",
+      "tierMinimumUnits": 0.0,
+      "type": "Consumption",
+      "isPrimaryMeterRegion": false,
+      "effectiveStartDate": "2014-04-02T00:00:00Z"
+    },
+    {
+      "serviceName": "Azure App Service",
+      "armRegionName": "eastus",
+      "armSkuName": "",
+      "skuName": "B1",
+      "productName": "Azure App Service Basic Plan",
+      "meterName": "B1 App",
+      "meterId": "ba302f7a-078b-4141-a636-a76315ba44ce",
+      "skuId": "DZH318Z0BQJK/003F",
+      "retailPrice": 0.044,
+      "unitOfMeasure": "1 Hour",
+      "tierMinimumUnits": 0.0,
+      "type": "DevTestConsumption",
+      "isPrimaryMeterRegion": false,
+      "effectiveStartDate": "2014-04-02T00:00:00Z"
+    }
+  ]
+}

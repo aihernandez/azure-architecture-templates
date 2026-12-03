@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "currency": "USD",
+  "status": "draft",
+  "coverage_complete": false,
+  "quoted_at": "2026-10-26",
+  "source": "Azure Retail Prices API (unreviewed DRAFT)",
+  "source_url": "https://prices.azure.com/api/retail/prices",
+  "unresolved_billable_items": [
+    "Independent review of meter coverage and consumption is pending"
+  ],
+  "expected_services": [
+    "App Service plan only"
+  ],
+  "quote_total_monthly_usd": 12.41,
+  "items": [
+    {
+      "scenario": "Basic",
+      "name": "App Service plan only",
+      "sku_or_meter": "B1 / B1 / Linux plan fixed capacity only; excludes all data/network/operations costs",
+      "region": "eastus",
+      "monthly_cost_usd": 12.41,
+      "meter_id": "a1ce959d-dde2-4bb4-8a58-edfdeb780d93",
+      "unit_of_measure": "1 Hour",
+      "monthly_usage": 730.0,
+      "notes": "API retail price USD 0.017 per 1 Hour; billable units/resource=730; qty=1. Illustrative declared assumption: one plan for 730 hours/month. Not a confirmed workload or complete architecture quote."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Scope: syntax_schema
+Tool: bicep Bicep CLI version 0.48.1 (cec7951cf6)
+
+$ bicep build <repo>\reference-architectures\enterprise-web\infrastructure\bicep\main.bicep --outfile <repo>\.cache\iac-build\main.json
+exit_code: 0
+
+
+$ bicep build-params <repo>\reference-architectures\enterprise-web\infrastructure\bicep\profiles\basic.bicepparam --outfile <repo>\.cache\iac-build\basic.parameters.json
+exit_code: 0
+
+
+$ bicep build-params <repo>\reference-architectures\enterprise-web\infrastructure\bicep\profiles\recommended.bicepparam --outfile <repo>\.cache\iac-build\recommended.parameters.json
+exit_code: 0

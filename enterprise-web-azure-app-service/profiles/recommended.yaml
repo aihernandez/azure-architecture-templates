@@ -1,0 +1,21 @@
+id: recommended
+description: Higher service tiers for a scenario comparison; still not production
+  hardened.
+location: eastus
+parameters:
+  name_prefix: archwebrec01
+  app_service_plan_sku: P1v3
+  sql_database_sku: S0
+assumptions:
+  hours_per_month: 730
+  monthly_outbound_gb: null
+  monthly_monitoring_gb: null
+  sql_storage_gb: null
+  private_link_processed_gb: null
+  private_dns_queries: null
+  key_vault_operations: null
+tradeoffs:
+- Larger capacity, greater cost; no guaranteed multi-region recovery.
+- Private SQL/Key Vault access and Entra token authentication configured; cloud behavior
+  not yet observed.
+- Single-region baseline; service tier is an illustration, not an SLO guarantee.

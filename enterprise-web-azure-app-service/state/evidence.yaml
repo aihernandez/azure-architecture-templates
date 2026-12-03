@@ -1,0 +1,113 @@
+evidence:
+- id: EVD-PRICE-BASIC
+  kind: execution
+  status: passed
+  scope: partial_app_service_price_query
+  targets:
+  - DOC-APP-REQUEST-BASIC
+  - DOC-APP-QUOTE-BASIC
+  - DOC-APP-PRICE-EVIDENCE-BASIC
+  context_revision: 2
+  tool: azure-cost-estimator
+  tool_version: 1.0.0
+  command: python <estimator>/scripts/retail_quote.py
+    --request reference-architectures/enterprise-web/costs/generated/basic.app-plan-only.request.json
+    --output reference-architectures/enterprise-web/costs/quotes/basic.app-plan-only.DRAFT.json
+    --evidence reference-architectures/enterprise-web/costs/quotes/basic.app-plan-only.evidence.json
+  executed_at: '2026-10-26T20:34:31+00:00'
+  log_path: evidence/price-basic.log
+  log_sha256: c9331d79d55ee05b1fa4a4f190df35ac9196cce6e60165834d8566c05e8b0ce1
+  inputs:
+  - path: costs/generated/basic.app-plan-only.request.json
+    sha256: 94937a742b14269955826f6ebaf6f58c0e39b5cf0f5849ed977992daf9ce65df
+  outputs:
+  - path: costs/quotes/basic.app-plan-only.DRAFT.json
+    sha256: e81e76c95b425d97a9e341bb764076d6470dfa1c72ec6109a785576e9f01d470
+  - path: costs/quotes/basic.app-plan-only.evidence.json
+    sha256: 8985f04a2251571c4375b62ac9777df52d237300fc3baf2a672c6593a4de37f1
+- id: EVD-PRICE-RECOMMENDED
+  kind: execution
+  status: passed
+  scope: partial_app_service_price_query
+  targets:
+  - DOC-APP-REQUEST-RECOMMENDED
+  - DOC-APP-QUOTE-RECOMMENDED
+  - DOC-APP-PRICE-EVIDENCE-RECOMMENDED
+  context_revision: 2
+  tool: azure-cost-estimator
+  tool_version: 1.0.0
+  command: python <estimator>/scripts/retail_quote.py
+    --request reference-architectures/enterprise-web/costs/generated/recommended.app-plan-only.request.json
+    --output reference-architectures/enterprise-web/costs/quotes/recommended.app-plan-only.DRAFT.json
+    --evidence reference-architectures/enterprise-web/costs/quotes/recommended.app-plan-only.evidence.json
+  executed_at: '2026-10-26T20:34:31+00:00'
+  log_path: evidence/price-recommended.log
+  log_sha256: 3f939b0e31f0558bc8722b616dbd7d76cbff68d1652598f40ef4b03b48ad2e91
+  inputs:
+  - path: costs/generated/recommended.app-plan-only.request.json
+    sha256: 7e0e08e8550170ec433ed9dc94a4d37f38e2b2dca7cb3fa188401251b5963965
+  outputs:
+  - path: costs/quotes/recommended.app-plan-only.DRAFT.json
+    sha256: 371a48e18a0844b90c78e9f4e164b014b5ea8d635a9c856aee7aa9c1d4514189
+  - path: costs/quotes/recommended.app-plan-only.evidence.json
+    sha256: f6c0c06a8d7a824a395a30ecc2cfa2c7f56fe7adff6650200ffc3fbf6235ee59
+- id: EVD-TF-LOCAL
+  kind: validation
+  status: passed
+  scope: syntax_schema
+  targets:
+  - DOC-IAC-TF
+  - DOC-TF-VERSIONS
+  - DOC-TF-VARIABLES
+  - DOC-TF-LOCK
+  - DOC-TF-BASIC
+  - DOC-TF-RECOMMENDED
+  - DOC-TF-NETWORK
+  - DOC-TF-OUTPUTS
+  context_revision: 2
+  tool: terraform
+  tool_version: 1.13.5
+  command: python tools/verify_iac.py reference-architectures/enterprise-web --record
+  executed_at: '2026-10-26T20:43:47.401179+00:00'
+  log_path: evidence/evd-tf-local.log
+  log_sha256: c85df9c53c0400e4abb729d9e9db32ef7531908188277d539a728d53420ad3be
+  inputs:
+  - path: infrastructure/terraform/main.tf
+    sha256: 755d52957d4ac73121352bfbf8610e81b99ec39bcb2fc4db0cbd0c240995aa9b
+  - path: infrastructure/terraform/network.tf
+    sha256: fc4edca976566a36e54d00622eabd6f6911b8d590845438e5eb1fe55210fe16c
+  - path: infrastructure/terraform/outputs.tf
+    sha256: 7dee35d76834503f287ba7117f2d5700af1a1ea7ca5ab24ea59c0cc2922476e9
+  - path: infrastructure/terraform/variables.tf
+    sha256: c1c8df11211c226061aa699cca08b9a188e5e7e67e9d41ef73a8dd776e0fbd4f
+  - path: infrastructure/terraform/versions.tf
+    sha256: 7a82bac2ad931ffa5f7d71bed075976f61f7f3ff5b7366e1179b4ea416fb56de
+  - path: infrastructure/terraform/profiles/basic.tfvars
+    sha256: bcb7c8d3a7cea691be2a8f7c1bbb81be5b7d5d1eaea19c352d0075ae25ff04e4
+  - path: infrastructure/terraform/profiles/recommended.tfvars
+    sha256: fdb3a3254eb980ed2a3ce0d3fb32ff0453e923eb25d46caa5540c4cc0e8b81d2
+  - path: infrastructure/terraform/.terraform.lock.hcl
+    sha256: c782fdef01a7341630fb0899e8dd9370af4b2d07bb12db491a9fe383ebeaf5c6
+- id: EVD-BICEP-LOCAL
+  kind: validation
+  status: passed
+  scope: syntax_schema
+  targets:
+  - DOC-IAC-BICEP
+  - DOC-BICEP-BASIC
+  - DOC-BICEP-RECOMMENDED
+  context_revision: 2
+  tool: bicep
+  tool_version: Bicep CLI version 0.48.1 (cec7951cf6)
+  command: python tools/verify_iac.py reference-architectures/enterprise-web --only
+    bicep --record
+  executed_at: '2026-10-26T20:45:03.544878+00:00'
+  log_path: evidence/evd-bicep-local.log
+  log_sha256: 50c2867a45703553b1f134dee626acbd588c5dcd3604e35ff6864aaf062cfb97
+  inputs:
+  - path: infrastructure/bicep/main.bicep
+    sha256: 05c3c063ee51f33265d6f0f929a72dd25326b2e1aedad8d4fa317eebd5bd6d70
+  - path: infrastructure/bicep/profiles/basic.bicepparam
+    sha256: 5759becf9c5f3e5953aca3f297edc4a37b7ee03ba1a618558d44d30c060952e8
+  - path: infrastructure/bicep/profiles/recommended.bicepparam
+    sha256: 02f274c9ce2db0cf95c7d2d3f9de764cfd2ba83509a4b69b8b51b4134c489d3c

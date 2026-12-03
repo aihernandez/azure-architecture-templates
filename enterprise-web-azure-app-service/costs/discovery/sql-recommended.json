@@ -1,0 +1,31 @@
+{
+  "source": "Azure Retail Prices API",
+  "source_url": "https://prices.azure.com/api/retail/prices",
+  "query": {
+    "serviceName": "SQL Database",
+    "armRegionName": "eastus",
+    "skuName": "S0"
+  },
+  "pages": [
+    "https://prices.azure.com/api/retail/prices?currencyCode=USD&%24filter=serviceName+eq+%27SQL+Database%27+and+armRegionName+eq+%27eastus%27+and+skuName+eq+%27S0%27"
+  ],
+  "total_meters": 1,
+  "items": [
+    {
+      "serviceName": "SQL Database",
+      "armRegionName": "eastus",
+      "armSkuName": "",
+      "skuName": "S0",
+      "productName": "SQL Database Single Standard",
+      "meterName": "S0 DTUs",
+      "meterId": "a149966f-73b4-4e1d-b335-d2a572b1e6bd",
+      "skuId": "DZH318Z0BQHF/00GQ",
+      "retailPrice": 0.4839,
+      "unitOfMeasure": "1/Day",
+      "tierMinimumUnits": 0.0,
+      "type": "Consumption",
+      "isPrimaryMeterRegion": false,
+      "effectiveStartDate": "2014-11-01T00:00:00Z"
+    }
+  ]
+}

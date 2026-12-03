@@ -1,0 +1,160 @@
+project_id: ARCH-WEB
+version: '0.1'
+parity_state: partial
+logical_services:
+- id: SBB-WEB-PLAN
+  azure_type: Microsoft.Web/serverfarms
+  logical_role: App Service Linux plan
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-WEB-PLAN
+    service: azure-app-service-plan
+    sku_parameter: app_service_plan_sku
+    units: 1
+    usage_parameters:
+      hours_per_month: hours_per_month
+- id: SBB-WEB
+  azure_type: Microsoft.Web/sites
+  logical_role: Linux Web App with system-assigned identity
+  implementations:
+  - terraform
+  - bicep
+  cost_included_in: SBB-WEB-PLAN
+- id: SBB-SQL-SERVER
+  azure_type: Microsoft.Sql/servers
+  logical_role: Azure SQL logical server with public network disabled
+  implementations:
+  - terraform
+  - bicep
+  cost_included_in: SBB-SQL-DB
+- id: SBB-SQL-DB
+  azure_type: Microsoft.Sql/servers/databases
+  logical_role: Azure SQL database
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-SQL-DB
+    service: azure-sql-database
+    sku_parameter: sql_database_sku
+    units: 1
+    usage_parameters:
+      hours_per_month: hours_per_month
+      storage_gb: sql_storage_gb
+- id: SBB-KEYVAULT
+  azure_type: Microsoft.KeyVault/vaults
+  logical_role: Secret storage, RBAC enabled, default network deny
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-KV
+    service: azure-key-vault
+    sku: standard
+    units: 1
+    usage_parameters:
+      operations_per_month: key_vault_operations
+- id: SBB-LOG
+  azure_type: Microsoft.OperationalInsights/workspaces
+  logical_role: Log Analytics workspace
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-LOG
+    service: azure-monitor-log-analytics
+    sku: PerGB2018
+    units: 1
+    usage_parameters:
+      monthly_ingest_gb: monthly_monitoring_gb
+- id: SBB-APPINSIGHTS
+  azure_type: Microsoft.Insights/components
+  logical_role: Application Insights workspace based
+  implementations:
+  - terraform
+  - bicep
+  cost_included_in: SBB-LOG
+- id: SBB-VNET
+  azure_type: Microsoft.Network/virtualNetworks
+  logical_role: VNet with delegated application and separate endpoint subnets
+  implementations:
+  - terraform
+  - bicep
+  cost_exclusion_reason: VNet and subnet definitions have no separate hourly meter;
+    outbound usage is covered by COST-EGRESS.
+- id: SBB-PRIVATE-ENDPOINTS
+  azure_type: Microsoft.Network/privateEndpoints
+  logical_role: SQL and Key Vault private endpoints
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-PRIVATE-ENDPOINTS
+    service: azure-private-link
+    sku: private-endpoint
+    units: 2
+    usage_parameters:
+      hours_per_month: hours_per_month
+      processed_gb: private_link_processed_gb
+- id: SBB-PRIVATE-DNS
+  azure_type: Microsoft.Network/privateDnsZones
+  logical_role: Two private DNS zones and VNet links
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-PRIVATE-DNS
+    service: azure-private-dns
+    sku: private-zone
+    units: 2
+    usage_parameters:
+      queries_per_month: private_dns_queries
+- id: SBB-VAULT-ROLE
+  azure_type: Microsoft.Authorization/roleAssignments
+  logical_role: App managed identity secret-reader assignment
+  implementations:
+  - terraform
+  - bicep
+  cost_exclusion_reason: Role assignment has no standalone meter; vault operations
+    are covered by COST-KV.
+- id: SBB-EGRESS
+  azure_type: usage/bandwidth
+  logical_role: Outbound internet usage of the application
+  implementations:
+  - terraform
+  - bicep
+  cost:
+    resource_id: COST-EGRESS
+    service: azure-bandwidth
+    sku: internet-egress
+    units: 1
+    usage_parameters:
+      monthly_outbound_gb: monthly_outbound_gb
+known_gaps:
+- Front Door/WAF remains an optional target, excluded from implemented baseline and
+  costs until a threat/capacity decision requires it.
+- No deployed business application, SQL data-plane grants or observed connectivity/authentication
+  results.
+- No confirmed availability, load, RTO/RPO, or regional disaster-recovery targets.
+- No Azure provider plan/what-if or deployment executed. Local syntax/schema evidence
+  is recorded separately.
+- 'Full workload quote remains incomplete: usage, SQL meter handling, global/tiered
+  network/DNS mapping and human review are pending; estimator is connected.'
+profiles:
+- basic
+- recommended
+parameter_bindings:
+- profile_key: name_prefix
+  terraform: name_prefix
+  bicep: namePrefix
+- profile_key: location
+  terraform: location
+  bicep: location
+- profile_key: app_service_plan_sku
+  terraform: app_service_plan_sku
+  bicep: appServicePlanSku
+- profile_key: sql_database_sku
+  terraform: sql_database_sku
+  bicep: sqlDatabaseSku

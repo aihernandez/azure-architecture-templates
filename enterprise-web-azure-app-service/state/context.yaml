@@ -1,0 +1,52 @@
+project_id: ARCH-WEB
+revision: 2
+facts:
+- id: FACT-EXAMPLE
+  statement: This is an illustrative architecture reference, not an approved customer
+    workload.
+  state: confirmed
+  source_ids:
+  - SRC-PROJECT-BRIEF
+- id: FACT-AZURE
+  statement: Azure is used as the target cloud for the example.
+  state: assumed
+  source_ids:
+  - SRC-PROJECT-BRIEF
+- id: FACT-AUTH
+  statement: Entra bearer-token validation and SQL Entra-only authentication are configured
+    in both IaCs; actual identities and runtime behavior remain unverified.
+  state: assumed
+  source_ids:
+  - SRC-PROJECT-BRIEF
+asrs:
+- id: ASR-SECURITY
+  category: security
+  statement: Define identity, encryption, network boundaries, secrets and access control
+    before production use.
+  priority: critical
+  state: assumed
+  source_ids:
+  - SRC-PROJECT-BRIEF
+- id: ASR-MAINTAINABILITY
+  category: maintainability
+  statement: Favor simpler hosting and testable module boundaries until service decomposition
+    is justified.
+  priority: high
+  state: assumed
+  source_ids:
+  - SRC-PROJECT-BRIEF
+- id: ASR-COST
+  category: cost
+  statement: Compare Basic and Recommended architecture resource and usage costs using
+    a reviewed quote.
+  priority: high
+  state: confirmed
+  source_ids:
+  - SRC-PROJECT-BRIEF
+- id: ASR-RELIABILITY
+  category: reliability
+  statement: Capture SLO/RTO/RPO; required targets are currently unknown.
+  priority: high
+  state: unknown
+  source_ids:
+  - SRC-PROJECT-BRIEF

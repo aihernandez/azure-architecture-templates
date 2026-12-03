@@ -1,0 +1,13 @@
+{
+  "status": "incomplete",
+  "missing": [
+    "COST-WEB-PLAN: exact billable meters, units and usage not selected",
+    "COST-SQL-DB: exact billable meters, units and usage not selected",
+    "COST-LOG: exact billable meters, units and usage not selected",
+    "COST-KV: exact billable meters, units and usage not selected",
+    "COST-PRIVATE-ENDPOINTS: exact billable meters, units and usage not selected",
+    "COST-PRIVATE-DNS: exact billable meters, units and usage not selected",
+    "COST-EGRESS: exact billable meters, units and usage not selected"
+  ],
+  "note": "Mapping does not prove complete meter coverage, current rates or confirmed consumption."
+}
