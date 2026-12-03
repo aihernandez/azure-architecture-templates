@@ -1,0 +1,8 @@
+*.drawio -text
+*.svg -text
+*.png binary
+*.md text eol=lf
+*.yaml text eol=lf
+*.bicep text eol=lf
+*.bicepparam text eol=lf
+*.txt text eol=lf

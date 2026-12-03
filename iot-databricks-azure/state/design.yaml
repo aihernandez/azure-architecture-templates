@@ -1,0 +1,231 @@
+project_id: ARCH-TIP-DATABRICKS
+depth: solution
+deployment_in_scope: true
+scope_sources:
+- SRC-SCOPE
+- SRC-INPUT
+model_path: diagrams/model.yaml
+product_view: context
+required_dimensions:
+- products
+- applications
+- stack
+- data
+- runtime
+- security
+- deployment
+- acceptance
+products:
+- id: PRODUCT-TIP
+  name: IoT Databricks
+  independent_site: false
+  component_id: CMP-DBX
+  domain: null
+  source_ids:
+  - SRC-INPUT
+components:
+- id: CMP-INGEST
+  name: Ingest Function
+  responsibility: Validate provider contracts and accept messages after broker acknowledgement.
+  technology: Flex Consumption / .NET 10 isolated
+  version_policy: Pin project dependencies when publishing the package.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-RELAY
+  name: Relay Function
+  responsibility: Preserve the input envelope and settle after publication.
+  technology: Flex Consumption / .NET 10 isolated
+  version_policy: Use current Azure Service Bus and Kafka clients.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-DBX
+  name: Databricks Jobs
+  responsibility: Evaluate device workflows, persist telemetry and publish the output
+    stream.
+  technology: Azure Databricks Premium / Spark
+  version_policy: Existing default DBR 17.3 LTS. Check workspace policy.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-STREAM
+  name: Kafka-compatible stream
+  responsibility: Retain partitions and allow consumer replay.
+  technology: Existing Kafka or Azure Event Hubs Standard
+  version_policy: Verify Kafka contract and per-backend client auth.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-BUS
+  name: Ingress queue
+  responsibility: Buffer delivery and hold persistent failures.
+  technology: Azure Service Bus Standard or Premium
+  version_policy: Azure ARM API 2024-01-01.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-LAKE
+  name: Telemetry lake
+  responsibility: Store Bronze, Silver and protected job state.
+  technology: ADLS Gen2 / Delta Lake
+  version_policy: Storage API 2023-05-01.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-PG
+  name: Operational database
+  responsibility: Store devices, workflows, alerts and audit state.
+  technology: PostgreSQL 16 Flexible Server
+  version_policy: Use the version supported by the migration baseline.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-NOTIFY
+  name: Notification delivery
+  responsibility: Send workflow notifications through the TNH-compatible contract.
+  technology: Existing TNH or optional Flex Function
+  version_policy: Preserve the v2 HTTP contract.
+  profiles:
+  - basic
+  - recommended
+- id: CMP-OBS
+  name: Operations signals
+  responsibility: Collect traces and forward operational alerts.
+  technology: Application Insights / Azure Monitor
+  version_policy: Use a workspace-based Application Insights resource.
+  profiles:
+  - basic
+  - recommended
+profiles:
+- id: basic
+  view_id: deployment-basic
+  deployments:
+  - component_id: CMP-INGEST
+    target: Azure Functions Flex / Ingest
+  - component_id: CMP-BUS
+    target: Service Bus Standard
+  - component_id: CMP-RELAY
+    target: Azure Functions Flex / Relay
+  - component_id: CMP-STREAM
+    target: Kafka existente
+  - component_id: CMP-PG
+    target: PostgreSQL Flexible Server
+  - component_id: CMP-NOTIFY
+    target: External TNH or private Function App
+  - component_id: CMP-DBX
+    target: Azure Databricks Premium / classic job compute
+  - component_id: CMP-LAKE
+    target: ADLS Gen2
+  - component_id: CMP-OBS
+    target: Application Insights / Azure Monitor
+- id: recommended
+  view_id: deployment-recommended
+  deployments:
+  - component_id: CMP-INGEST
+    target: Azure Functions Flex / Ingest
+  - component_id: CMP-BUS
+    target: Service Bus Premium
+  - component_id: CMP-RELAY
+    target: Azure Functions Flex / Relay
+  - component_id: CMP-STREAM
+    target: Azure Event Hubs
+  - component_id: CMP-PG
+    target: PostgreSQL Flexible Server
+  - component_id: CMP-NOTIFY
+    target: External TNH or private Function App
+  - component_id: CMP-DBX
+    target: Azure Databricks Premium / classic job compute
+  - component_id: CMP-LAKE
+    target: ADLS Gen2
+  - component_id: CMP-OBS
+    target: Application Insights / Azure Monitor
+dimensions:
+- id: products
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP products design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: products
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: b32427f5a35999b04f03a86f20d822d515cddf1519d2bf7b0950a9991e1912f0
+- id: applications
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP applications design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: applications
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: cd5c381914bba3417f339880f3aaf50247027ee4790454a08581107af7165d70
+- id: stack
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP stack design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: stack
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: ce6b2e09809e1e11bf659fe46df14ba9ca8f8622df62364cfc3c66461a308cfa
+- id: data
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP data design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: data
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: 6a76efcdb370eb3329d6db3bea9817b7f0a7af98b26a67f7c1b0ca53dc0b8dba
+- id: runtime
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP runtime design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: runtime
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: a350ddee7faa4c4358a00f8b8d1a73fb1cf9d959add4b3d71ad0a8717fd4a0f5
+- id: security
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP security design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: security
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: 1cb1b7ba856692112a936ddca7fe7bf4660d2115c2938b053237f3aadda1aeaa
+- id: deployment
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP deployment design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: deployment
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: 76f0cabb439fe085abe7bf6a58201305207aa3df11c633f753e5a9353de4551f
+- id: acceptance
+  status: developed
+  review_status: author_reviewed
+  reason: TIIP acceptance design and adoption scope.
+  references:
+  - path: docs/architecture.md
+    anchor: acceptance
+    reviewed_sha256: 1c30699fed7fff3ad36304ee2425c1cb416acf5562bb826a78bda402adf69f16
+  review_inputs:
+    version: 2
+    sha256: f9c0d49ca6e91ace3bc5efe625d98bd26f2b444de476004c8461f6eecccb756d

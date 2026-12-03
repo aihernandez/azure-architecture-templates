@@ -1,0 +1,265 @@
+{
+  "renderer": "draw.io Desktop",
+  "views": {
+    "context": {
+      "model_sha256": "abc4f214520957b6681f3a939f469132fdbe6fd67a5d0e5f437e4aa7a3f0c1e2",
+      "files": {
+        "diagrams/context.drawio": "ce47c302ef503286b97ecd7873353625b19538949cfe9e0a1a4b8111990f1b77",
+        "assets/context.png": "0b553c06a5bda37e6e855ec38b68f3b6e969492ecf00d96188ed511626d30225",
+        "assets/context.svg": "346256a5713ee3d62f0778641cf33fa145c7e00e423db357d369366856af5f7c"
+      },
+      "exports": [
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "png",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-nxo8xio8\\context.png",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\context.drawio",
+            "--scale",
+            "1.5",
+            "--border",
+            "20"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\context.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-nxo8xio8\\context.png",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "svg",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-s9pgle7z\\context.svg",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\context.drawio",
+            "--embed-svg-images"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\context.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-s9pgle7z\\context.svg",
+          "stderr": ""
+        }
+      ],
+      "executed_at": "2026-12-03T06:31:04.581136+00:00"
+    },
+    "containers": {
+      "model_sha256": "1ed406fa7770d0d6d39964aef47a4fdc58f68947078204ce8f10a2275015f96b",
+      "files": {
+        "diagrams/containers.drawio": "cd2624730a1327563e22f7c5a699fd3c3a95d5ab0773ad3b01978c706b5d7055",
+        "assets/containers.png": "75fa574db1e1e253984af6ad37b512df0c6402cf220eb97bb2820de49aeed297",
+        "assets/containers.svg": "4dd8b463c3b7156126482b4007904329d829a91473f28bc7b237eb20600ad03a"
+      },
+      "exports": [
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "png",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-lqb3evwy\\containers.png",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\containers.drawio",
+            "--scale",
+            "1.5",
+            "--border",
+            "20"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\containers.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-lqb3evwy\\containers.png",
+          "stderr": "[29736:1203/003112.379:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\n[29736:1203/003112.379:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange."
+        },
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "svg",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-1e73smrs\\containers.svg",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\containers.drawio",
+            "--embed-svg-images"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\containers.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-1e73smrs\\containers.svg",
+          "stderr": ""
+        }
+      ],
+      "executed_at": "2026-12-03T06:31:09.589700+00:00"
+    },
+    "components": {
+      "model_sha256": "254cb930e87793956a371a04be52ce8dc33989797162d8132af46683f9352782",
+      "files": {
+        "diagrams/components.drawio": "58c37d016661e2f171d4f55a6149978b076b0ea24874c2147f2d56e6a80837c8",
+        "assets/components.png": "b71d141cf732c0046aeb034648413c7313e667600f1a165de753228fdf6ed2bd",
+        "assets/components.svg": "accca0d8f34d7c58a45945ccece53fbb13f55b2c716e40aebc27a4952f3b1120"
+      },
+      "exports": [
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "png",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-u9rk3qqm\\components.png",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\components.drawio",
+            "--scale",
+            "1.5",
+            "--border",
+            "20"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\components.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-u9rk3qqm\\components.png",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "svg",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-mwt59dz8\\components.svg",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\components.drawio",
+            "--embed-svg-images"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\components.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-mwt59dz8\\components.svg",
+          "stderr": ""
+        }
+      ],
+      "executed_at": "2026-12-03T06:31:15.284840+00:00"
+    },
+    "deployment-basic": {
+      "model_sha256": "cb80df017f5b324a9b3a7fcea4e35306f55c6f164e0e8516ba43940a3078a9dc",
+      "files": {
+        "diagrams/deployment-basic.drawio": "eae1e951f381b656c73a1bb8d8ce61fa957a409af932d8952cce014647006026",
+        "assets/deployment-basic.png": "1555bbcb8453b171e7a20bef2c984d263b0e1a17a4ea94269e906c5ff9d5d194",
+        "assets/deployment-basic.svg": "671979c4b1c4970eaedd46361c86412260fd956ec03e4f214b103908d25109d9"
+      },
+      "exports": [
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "png",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-sf4dkswf\\deployment-basic.png",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-basic.drawio",
+            "--scale",
+            "1.5",
+            "--border",
+            "20"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-basic.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-sf4dkswf\\deployment-basic.png",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "svg",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-jayeypkr\\deployment-basic.svg",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-basic.drawio",
+            "--embed-svg-images"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-basic.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-jayeypkr\\deployment-basic.svg",
+          "stderr": "[30404:1203/003205.502:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\n[30404:1203/003205.504:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange."
+        }
+      ],
+      "executed_at": "2026-12-03T06:31:59.293098+00:00"
+    },
+    "deployment-recommended": {
+      "model_sha256": "a15e5838136f08aabb8484cf2aa6f5c3519d56d62fe6e516fb1aafe6ca40e85a",
+      "files": {
+        "diagrams/deployment-recommended.drawio": "88d681704c286677acfc7dad86bd0969051ccc29e0decc5ca964ee794887d634",
+        "assets/deployment-recommended.png": "15ec77419fd52b9e8de64f575079623b73935c8972bfcef55e18334d842fd0fd",
+        "assets/deployment-recommended.svg": "e08b9d83c0b3bed72391ed0c1637ecce88334a7ca22793b729ee490b03427217"
+      },
+      "exports": [
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "png",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-v1hca4ch\\deployment-recommended.png",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-recommended.drawio",
+            "--scale",
+            "1.5",
+            "--border",
+            "20"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-recommended.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-v1hca4ch\\deployment-recommended.png",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:/Users/User/.codex/skill-tools/drawio/32.6.1/draw.io.exe",
+            "--export",
+            "--format",
+            "svg",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-oecxs9x_\\deployment-recommended.svg",
+            "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-recommended.drawio",
+            "--embed-svg-images"
+          ],
+          "exit_code": 0,
+          "stdout": "C:\\Users\\User\\Documents\\projects\\tempaltes-azure-architecture\\iot-databricks-azure\\diagrams\\deployment-recommended.drawio -> C:\\Users\\User\\AppData\\Local\\Temp\\architecture-render-oecxs9x_\\deployment-recommended.svg",
+          "stderr": ""
+        }
+      ],
+      "executed_at": "2026-12-03T06:32:05.962991+00:00"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph layout_top[" "]
+    end
+    subgraph layout_center[" "]
+        subgraph containers["Plataforma TIIP"]
+            ingest["Ingest Function<br/>[Aplicación · Azure Functions]<br/>Autentica y homologa la entrada."]
+            bus["Azure Service Bus<br/>[Cola]<br/>Retiene envíos y aísla fallos en DLQ."]
+            relay["Relay Function<br/>[Aplicación · Azure Functions]<br/>Confirma al publicar en el stream."]
+            broker["Stream Kafka<br/>[Transporte]<br/>Kafka existente o Event Hubs."]
+            dbx["Databricks Jobs<br/>[Proceso · Spark]<br/>Aplica workflows y conserva offsets."]
+            lake["ADLS Gen2<br/>[Almacén · Delta Lake]<br/>Bronze, Silver y checkpoints."]
+            pg["PostgreSQL<br/>[Base operacional]<br/>Identidades, workflows y auditoría."]
+            notify["Notificaciones de negocio<br/>[Integración HTTPS]<br/>TNH o adaptador privado opcional."]
+            monitor["Azure Monitor<br/>[Observabilidad]<br/>Application Insights, DLQ y avisos."]
+        end
+    end
+    subgraph layout_bottom[" "]
+    end
+    ingest -->|"Encola la telemetría"| bus
+    bus -->|"Entrega con bloqueo temporal"| relay
+    relay -->|"Publica los cinco headers Kafka"| broker
+    broker -->|"Entrega eventos retenidos"| dbx
+    dbx -->|"Publica el stream procesado"| broker
+    dbx -->|"Persiste Delta y checkpoint"| lake
+    dbx -->|"Lee reglas y escribe auditoría"| pg
+    dbx -->|"Solicita entrega de negocio"| notify
+    bus -->|"Emite conteo de DLQ"| monitor
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

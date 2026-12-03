@@ -1,0 +1,14 @@
+id: basic
+description: Basic Azure Bicep topology.
+location: target-resource-group-region
+parameters:
+  profile: basic
+  environment: dev
+  streamBackend: existingKafka
+assumptions:
+  hours_per_month: 730
+  monthly_monitoring_gb: null
+  monthly_outbound_gb: null
+tradeoffs:
+- Authenticated public endpoints for selected data services.
+- Initial sizing depends on measurements and regional availability.

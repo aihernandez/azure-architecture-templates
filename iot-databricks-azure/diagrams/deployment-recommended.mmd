@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph layout_top[" "]
+    end
+    subgraph layout_center[" "]
+        subgraph deployment_recommended["Azure"]
+            ingest["Ingest Function<br/>[Azure Functions Flex]<br/>HTTPS público y credenciales por fuente."]
+            bus["Service Bus Premium<br/>[Cola y DLQ]<br/>Identidad administrada · Private Link."]
+            relay["Relay Function<br/>[Azure Functions Flex]<br/>Ingress privado y trigger AMQP."]
+            broker["Azure Event Hubs<br/>[Stream Kafka]<br/>OAuth Entra y endpoint privado."]
+            pg["PostgreSQL Flexible Server<br/>[Subred privada delegada]<br/>Base operativa, backups y acceso restringido."]
+            notify["Notificación de negocio<br/>[TNH o adaptador privado]<br/>Endpoint HTTPS. El adaptador es opcional."]
+            dbx["Azure Databricks<br/>[Workspace Premium y job classic]<br/>Dos subredes delegadas y NAT de salida."]
+            lake["ADLS Gen2<br/>[Almacenamiento administrado]<br/>Unity Catalog mediante Access Connector."]
+            vault["Azure Key Vault<br/>[Secretos y certificados]<br/>RBAC · Private Link."]
+            host["Storage de Functions<br/>[Paquetes y estado del host]<br/>Blobs privados · Private Link."]
+            monitor["Azure Monitor<br/>[App Insights y Log Analytics]<br/>Action Group para DLQ de Service Bus."]
+        end
+    end
+    subgraph layout_bottom[" "]
+    end
+    ingest -->|"Envía con identidad administrada"| bus
+    bus -->|"Entrega al trigger privado"| relay
+    relay -->|"Confirma publicación al stream"| broker
+    broker -->|"Entrega telemetría para Spark"| dbx
+    dbx -->|"Publica telemetría procesada"| broker
+    dbx -->|"Consulta y actualiza estado operacional"| pg
+    dbx -->|"Llama a TNH o al adaptador"| notify
+    dbx -->|"Escribe Delta vía Unity Catalog"| lake
+    relay -->|"Usa estado y paquete en Blob"| host
+    ingest -->|"Usa estado y paquete en Blob"| host
+    bus -->|"Publica métricas y alerta de DLQ"| monitor
+    vault -->|"Bootstrap autorizado de secretos"| dbx
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

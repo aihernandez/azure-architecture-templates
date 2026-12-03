@@ -1,0 +1,68 @@
+project_id: ARCH-TIP-DATABRICKS
+revision: 1
+facts:
+- id: FACT-TIP-SCOPE
+  statement: This delivery requires Bicep and C4 diagrams.
+  state: confirmed
+  source_ids:
+  - SRC-SCOPE
+- id: FACT-TIP-CONTRACT
+  statement: The existing job consumes Kafka and requires five headers.
+  state: confirmed
+  source_ids:
+  - SRC-INPUT
+- id: FACT-TIP-EXTERNAL
+  statement: The local repository does not supply the ingress gateway and TNH service
+    implementation.
+  state: confirmed
+  source_ids:
+  - SRC-INPUT
+- id: FACT-TIP-SIZING
+  statement: Region, volume, latency, recovery targets and provider access are open.
+  state: unknown
+  source_ids:
+  - SRC-SCOPE
+asrs:
+- id: ASR-TIP-INGEST
+  category: reliability
+  statement: Acknowledge intake after durable acceptance and preserve the Kafka envelope.
+  priority: high
+  state: assumed
+  source_ids:
+  - SRC-INPUT
+  - SRC-BUS
+- id: ASR-TIP-REPLAY
+  category: reliability
+  statement: Replaying a stable event must preserve data and avoid duplicate business
+    alerts.
+  priority: critical
+  state: assumed
+  source_ids:
+  - SRC-INPUT
+  - SRC-BUS
+- id: ASR-TIP-SECURITY
+  category: security
+  statement: Use workload identities for Azure messaging and data, and private data-plane
+    paths in Recommended.
+  priority: high
+  state: assumed
+  source_ids:
+  - SRC-DBX
+  - SRC-BUS-NET
+  - SRC-UC
+- id: ASR-TIP-OPERATIONS
+  category: operability
+  statement: Provide support alerts and documented delivery, replay and rollback.
+  priority: high
+  state: assumed
+  source_ids:
+  - SRC-INPUT
+  - SRC-OPS
+- id: ASR-TIP-DELIVERY
+  category: operability
+  statement: Provide modular Bicep and editable C4 diagrams with reproducible local
+    validation.
+  priority: high
+  state: confirmed
+  source_ids:
+  - SRC-SCOPE

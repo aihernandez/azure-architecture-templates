@@ -1,0 +1,68 @@
+artifacts:
+- id: DOC-TIP-ADD
+  path: docs/architecture.md
+  kind: architecture_design
+  status: draft
+  depends_on:
+  - ADR-TIP-001
+  - ADR-TIP-002
+  - ADR-TIP-003
+  source_ids:
+  - SRC-SCOPE
+  - SRC-INPUT
+  context_revision: 1
+- id: DOC-TIP-DEPLOY
+  path: docs/deployment.md
+  kind: deployment_guide
+  status: draft
+  depends_on:
+  - IAC-TIP-BICEP
+  source_ids:
+  - SRC-FLEX
+  - SRC-UC
+  - SRC-EVENTS
+  context_revision: 1
+- id: DOC-TIP-ADR
+  path: decisions/README.md
+  kind: decision_record
+  status: draft
+  depends_on:
+  - ADR-TIP-001
+  - ADR-TIP-002
+  - ADR-TIP-003
+  source_ids:
+  - SRC-INPUT
+  - SRC-SCOPE
+  context_revision: 1
+- id: DOC-TIP-C4
+  path: diagrams/model.yaml
+  kind: architecture_diagram
+  status: draft
+  depends_on:
+  - DOC-TIP-ADD
+  source_ids:
+  - SRC-AZURE-ICONS
+  - SRC-INPUT
+  context_revision: 1
+- id: IAC-TIP-BICEP
+  path: infrastructure/bicep/main.bicep
+  kind: infrastructure
+  status: draft
+  depends_on:
+  - ADR-TIP-001
+  - ADR-TIP-003
+  source_ids:
+  - SRC-DBX
+  - SRC-FLEX
+  - SRC-UC
+  context_revision: 1
+- id: DOC-TIP-EVIDENCE
+  path: docs/validation.md
+  kind: validation
+  status: draft
+  depends_on:
+  - IAC-TIP-BICEP
+  - DOC-TIP-C4
+  source_ids:
+  - SRC-SCOPE
+  context_revision: 1

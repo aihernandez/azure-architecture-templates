@@ -1,0 +1,6 @@
+id: ARCH-TIP-DATABRICKS
+name: IoT Databricks
+category: project
+status: draft
+description: Architecture Engine solution and Azure Bicep implementation for IoT intake
+  and Databricks.

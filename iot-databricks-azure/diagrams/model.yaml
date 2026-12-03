@@ -1,0 +1,619 @@
+renderer: drawio
+status: proposed
+source_ids:
+- SRC-SCOPE
+- SRC-INPUT
+- SRC-AZURE-ICONS
+views:
+- id: context
+  title: IoT Databricks · Contexto
+  focus: context
+  level: 1
+  boundary_label: Plataforma TIIP
+  nodes:
+  - id: devices
+    name: Proveedores IoT
+    type: Sistema externo
+    detail: Webhooks con telemetría de equipos.
+    band: center
+    position:
+    - 80
+    - 300
+  - id: tiip
+    name: IoT Databricks
+    type: Sistema software
+    detail: Procesa eventos, evalúa reglas y genera alertas.
+    band: center
+    position:
+    - 590
+    - 300
+    component_ids:
+    - CMP-DBX
+  - id: tnh
+    name: Servicio de notificaciones
+    type: Sistema externo
+    detail: Proveedor compatible con el contrato TNH.
+    band: center
+    position:
+    - 1160
+    - 175
+  - id: consumer
+    name: Consumidor de telemetría
+    type: Sistema externo
+    detail: Usa datos procesados cuando está configurado.
+    band: center
+    position:
+    - 1160
+    - 300
+  - id: ops
+    name: Equipo de operaciones
+    type: Persona
+    detail: Supervisa jobs, alertas y reenvíos.
+    band: center
+    position:
+    - 1160
+    - 425
+  edges:
+  - - devices
+    - tiip
+    - Envía webhooks autenticados
+  - - tiip
+    - tnh
+    - Solicita notificación de negocio
+  - - tiip
+    - consumer
+    - Publica telemetría procesada
+  - - tiip
+    - ops
+    - Emite avisos operativos
+- id: containers
+  title: IoT Databricks · Contenedores
+  focus: containers
+  level: 2
+  boundary_label: Plataforma TIIP
+  nodes:
+  - id: ingest
+    name: Ingest Function
+    type: Aplicación · Azure Functions
+    detail: Autentica y homologa la entrada.
+    band: center
+    position:
+    - 93
+    - 181
+    component_ids:
+    - CMP-INGEST
+  - id: bus
+    name: Azure Service Bus
+    type: Cola
+    detail: Retiene envíos y aísla fallos en DLQ.
+    band: center
+    position:
+    - 620
+    - 181
+  - id: relay
+    name: Relay Function
+    type: Aplicación · Azure Functions
+    detail: Confirma al publicar en el stream.
+    band: center
+    position:
+    - 1147
+    - 181
+  - id: broker
+    name: Stream Kafka
+    type: Transporte
+    detail: Kafka existente o Event Hubs.
+    band: center
+    position:
+    - 600
+    - 358
+  - id: dbx
+    name: Databricks Jobs
+    type: Proceso · Spark
+    detail: Aplica workflows y conserva offsets.
+    band: center
+    position:
+    - 470
+    - 526
+  - id: lake
+    name: ADLS Gen2
+    type: Almacén · Delta Lake
+    detail: Bronze, Silver y checkpoints.
+    band: center
+    position:
+    - 620
+    - 809
+  - id: pg
+    name: PostgreSQL
+    type: Base operacional
+    detail: Identidades, workflows y auditoría.
+    band: center
+    position:
+    - 93
+    - 809
+  - id: notify
+    name: Notificaciones de negocio
+    type: Integración HTTPS
+    detail: TNH o adaptador privado opcional.
+    band: center
+    position:
+    - 1147
+    - 809
+  - id: monitor
+    name: Azure Monitor
+    type: Observabilidad
+    detail: Application Insights, DLQ y avisos.
+    band: center
+    position:
+    - 93
+    - 558
+  edges:
+  - - ingest
+    - bus
+    - Encola la telemetría
+  - - bus
+    - relay
+    - Entrega con bloqueo temporal
+  - - relay
+    - broker
+    - Publica los cinco headers Kafka
+  - - broker
+    - dbx
+    - Entrega eventos retenidos
+  - - dbx
+    - broker
+    - Publica el stream procesado
+  - - dbx
+    - lake
+    - Persiste Delta y checkpoint
+  - - dbx
+    - pg
+    - Lee reglas y escribe auditoría
+  - - dbx
+    - notify
+    - Solicita entrega de negocio
+  - - bus
+    - monitor
+    - Emite conteo de DLQ
+- id: components
+  title: IoT Databricks · Componentes
+  focus: components
+  level: 3
+  boundary_label: Funciones y job Databricks
+  nodes:
+  - id: contract
+    name: Validador HTTP
+    type: Componente · Propuesto
+    detail: Autentica, valida y homologa.
+    band: center
+    position:
+    - 76
+    - 182
+  - id: enqueue
+    name: Publicación a Service Bus
+    type: Componente · Propuesto
+    detail: Genera MessageId estable.
+    band: center
+    position:
+    - 422
+    - 182
+  - id: settle
+    name: Trigger y confirmación
+    type: Componente · Propuesto
+    detail: Decide completar, reintentar o enviar a DLQ.
+    band: center
+    position:
+    - 824
+    - 182
+  - id: producer
+    name: Productor Kafka
+    type: Componente · Propuesto
+    detail: Escribe cuerpo y headers UTF-8.
+    band: center
+    position:
+    - 1190
+    - 182
+  - id: broker
+    name: Flujo Kafka
+    type: Transporte
+    detail: Kafka existente o Azure Event Hubs.
+    band: center
+    position:
+    - 600
+    - 345
+  - id: listener
+    name: Listener Kafka
+    type: Componente · Existente
+    detail: Decodifica y aísla mensajes inválidos.
+    band: center
+    position:
+    - 90
+    - 531
+  - id: admit
+    name: Admisión y asignación
+    type: Componente · Existente
+    detail: Resuelve dispositivo y workflow activo.
+    band: center
+    position:
+    - 615
+    - 531
+  - id: bronze
+    name: Bronze
+    type: Componente · Existente
+    detail: Persiste el evento admitido.
+    band: center
+    position:
+    - 1140
+    - 531
+  - id: workflows
+    name: Motor de workflows
+    type: Componente · Existente
+    detail: Evalúa el DAG y maneja resultados.
+    band: center
+    position:
+    - 600
+    - 682
+  - id: silver
+    name: Silver y publicación
+    type: Componente · Existente
+    detail: Escribe derivados y el stream de salida.
+    band: center
+    position:
+    - 270
+    - 816
+  - id: effects
+    name: Alertas y TNH
+    type: Componente · Existente
+    detail: Inserta la alerta o llama al servicio.
+    band: center
+    position:
+    - 970
+    - 816
+  edges:
+  - - contract
+    - enqueue
+    - Entrega el evento validado
+  - - enqueue
+    - settle
+    - Service Bus entrega el mensaje
+  - - settle
+    - producer
+    - Publica y espera un acuse
+  - - producer
+    - broker
+    - Publica cuerpo y headers en Kafka
+  - - broker
+    - listener
+    - Entrega telemetría al job Spark
+  - - listener
+    - admit
+    - Entrega el envelope canónico
+  - - admit
+    - bronze
+    - Agrupa los eventos admitidos
+  - - bronze
+    - workflows
+    - Paso de persistencia previo al DAG
+  - - workflows
+    - silver
+    - Entrega resultados de ejecución
+  - - workflows
+    - effects
+    - Ejecuta acciones configuradas
+- id: deployment-basic
+  title: IoT Databricks · Despliegue Basic
+  focus: deployment_basic
+  level: 2
+  boundary_label: Azure
+  nodes:
+  - id: ingest
+    name: Ingest Function
+    type: Azure Functions Flex
+    detail: HTTPS público y credenciales por fuente.
+    band: center
+    position:
+    - 93
+    - 181
+    component_ids:
+    - CMP-INGEST
+    deployment_target: Azure Functions Flex / Ingest
+  - id: bus
+    name: Service Bus Standard
+    type: Cola y DLQ
+    detail: Identidad administrada · endpoint público.
+    band: center
+    position:
+    - 620
+    - 181
+    component_ids:
+    - CMP-BUS
+    deployment_target: Service Bus Standard
+  - id: relay
+    name: Relay Function
+    type: Azure Functions Flex
+    detail: Ingress privado y trigger AMQP.
+    band: center
+    position:
+    - 1147
+    - 181
+    component_ids:
+    - CMP-RELAY
+    deployment_target: Azure Functions Flex / Relay
+  - id: broker
+    name: Kafka existente
+    type: Stream Kafka
+    detail: mTLS, ACLs y ruta externa aprobada.
+    band: center
+    position:
+    - 600
+    - 358
+    component_ids:
+    - CMP-STREAM
+    deployment_target: Kafka existente
+  - id: pg
+    name: PostgreSQL Flexible Server
+    type: Subred privada delegada
+    detail: Base operativa, backups y acceso restringido.
+    band: center
+    position:
+    - 93
+    - 809
+    component_ids:
+    - CMP-PG
+    deployment_target: PostgreSQL Flexible Server
+  - id: notify
+    name: Notificación de negocio
+    type: TNH o adaptador privado
+    detail: Endpoint HTTPS. El adaptador es opcional.
+    band: center
+    position:
+    - 1147
+    - 809
+    component_ids:
+    - CMP-NOTIFY
+    deployment_target: External TNH or private Function App
+  - id: dbx
+    name: Azure Databricks
+    type: Workspace Premium y job classic
+    detail: Dos subredes delegadas y NAT de salida.
+    band: center
+    position:
+    - 470
+    - 526
+    component_ids:
+    - CMP-DBX
+    deployment_target: Azure Databricks Premium / classic job compute
+  - id: lake
+    name: ADLS Gen2
+    type: Almacenamiento administrado
+    detail: Unity Catalog mediante Access Connector.
+    band: center
+    position:
+    - 620
+    - 809
+    component_ids:
+    - CMP-LAKE
+    deployment_target: ADLS Gen2
+  - id: vault
+    name: Azure Key Vault
+    type: Secretos y certificados
+    detail: RBAC · endpoint autenticado.
+    band: center
+    position:
+    - 1172
+    - 358
+  - id: host
+    name: Storage de Functions
+    type: Paquetes y estado del host
+    detail: Blobs privados · endpoint autenticado.
+    band: center
+    position:
+    - 93
+    - 358
+  - id: monitor
+    name: Azure Monitor
+    type: App Insights y Log Analytics
+    detail: Action Group para DLQ de Service Bus.
+    band: center
+    position:
+    - 93
+    - 558
+    component_ids:
+    - CMP-OBS
+    deployment_target: Application Insights / Azure Monitor
+  edges:
+  - - ingest
+    - bus
+    - Envía con identidad administrada
+  - - bus
+    - relay
+    - Entrega al trigger privado
+  - - relay
+    - broker
+    - Confirma publicación al stream
+  - - broker
+    - dbx
+    - Entrega telemetría para Spark
+  - - dbx
+    - broker
+    - Publica telemetría procesada
+  - - dbx
+    - pg
+    - Consulta y actualiza estado operacional
+  - - dbx
+    - notify
+    - Llama a TNH o al adaptador
+  - - dbx
+    - lake
+    - Escribe Delta vía Unity Catalog
+  - - relay
+    - host
+    - Usa estado y paquete en Blob
+  - - ingest
+    - host
+    - Usa estado y paquete en Blob
+  - - bus
+    - monitor
+    - Publica métricas y alerta de DLQ
+  - - relay
+    - vault
+    - Lee certificados mTLS vía Key Vault
+  profile: basic
+- id: deployment-recommended
+  title: IoT Databricks · Despliegue Recommended
+  focus: deployment_recommended
+  level: 2
+  boundary_label: Azure
+  nodes:
+  - id: ingest
+    name: Ingest Function
+    type: Azure Functions Flex
+    detail: HTTPS público y credenciales por fuente.
+    band: center
+    position:
+    - 93
+    - 181
+    component_ids:
+    - CMP-INGEST
+    deployment_target: Azure Functions Flex / Ingest
+  - id: bus
+    name: Service Bus Premium
+    type: Cola y DLQ
+    detail: Identidad administrada · Private Link.
+    band: center
+    position:
+    - 620
+    - 181
+    component_ids:
+    - CMP-BUS
+    deployment_target: Service Bus Premium
+  - id: relay
+    name: Relay Function
+    type: Azure Functions Flex
+    detail: Ingress privado y trigger AMQP.
+    band: center
+    position:
+    - 1147
+    - 181
+    component_ids:
+    - CMP-RELAY
+    deployment_target: Azure Functions Flex / Relay
+  - id: broker
+    name: Azure Event Hubs
+    type: Stream Kafka
+    detail: OAuth Entra y endpoint privado.
+    band: center
+    position:
+    - 600
+    - 358
+    component_ids:
+    - CMP-STREAM
+    deployment_target: Azure Event Hubs
+  - id: pg
+    name: PostgreSQL Flexible Server
+    type: Subred privada delegada
+    detail: Base operativa, backups y acceso restringido.
+    band: center
+    position:
+    - 93
+    - 809
+    component_ids:
+    - CMP-PG
+    deployment_target: PostgreSQL Flexible Server
+  - id: notify
+    name: Notificación de negocio
+    type: TNH o adaptador privado
+    detail: Endpoint HTTPS. El adaptador es opcional.
+    band: center
+    position:
+    - 1147
+    - 809
+    component_ids:
+    - CMP-NOTIFY
+    deployment_target: External TNH or private Function App
+  - id: dbx
+    name: Azure Databricks
+    type: Workspace Premium y job classic
+    detail: Dos subredes delegadas y NAT de salida.
+    band: center
+    position:
+    - 470
+    - 526
+    component_ids:
+    - CMP-DBX
+    deployment_target: Azure Databricks Premium / classic job compute
+  - id: lake
+    name: ADLS Gen2
+    type: Almacenamiento administrado
+    detail: Unity Catalog mediante Access Connector.
+    band: center
+    position:
+    - 620
+    - 809
+    component_ids:
+    - CMP-LAKE
+    deployment_target: ADLS Gen2
+  - id: vault
+    name: Azure Key Vault
+    type: Secretos y certificados
+    detail: RBAC · Private Link.
+    band: center
+    position:
+    - 1172
+    - 358
+  - id: host
+    name: Storage de Functions
+    type: Paquetes y estado del host
+    detail: Blobs privados · Private Link.
+    band: center
+    position:
+    - 93
+    - 358
+  - id: monitor
+    name: Azure Monitor
+    type: App Insights y Log Analytics
+    detail: Action Group para DLQ de Service Bus.
+    band: center
+    position:
+    - 93
+    - 558
+    component_ids:
+    - CMP-OBS
+    deployment_target: Application Insights / Azure Monitor
+  edges:
+  - - ingest
+    - bus
+    - Envía con identidad administrada
+  - - bus
+    - relay
+    - Entrega al trigger privado
+  - - relay
+    - broker
+    - Confirma publicación al stream
+  - - broker
+    - dbx
+    - Entrega telemetría para Spark
+  - - dbx
+    - broker
+    - Publica telemetría procesada
+  - - dbx
+    - pg
+    - Consulta y actualiza estado operacional
+  - - dbx
+    - notify
+    - Llama a TNH o al adaptador
+  - - dbx
+    - lake
+    - Escribe Delta vía Unity Catalog
+  - - relay
+    - host
+    - Usa estado y paquete en Blob
+  - - ingest
+    - host
+    - Usa estado y paquete en Blob
+  - - bus
+    - monitor
+    - Publica métricas y alerta de DLQ
+  - - vault
+    - dbx
+    - Bootstrap autorizado de secretos
+  profile: recommended

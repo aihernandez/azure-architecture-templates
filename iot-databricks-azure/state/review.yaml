@@ -1,0 +1,79 @@
+version: 1
+reviewer: Codex author review
+reviewed_at: '2026-12-03T06:51:04.954308+00:00'
+inputs_sha256: 7da0c525dec174671cbc095139193fa255e31baf03ff5c3523b72289d2e64cf3
+scope:
+  artifact_ids:
+  - DOC-TIP-ADD
+  - DOC-TIP-ADR
+  - DOC-TIP-DEPLOY
+  - DOC-TIP-EVIDENCE
+  requirement_ids: []
+  decision_ids:
+  - ADR-TIP-001
+  - ADR-TIP-002
+  - ADR-TIP-003
+  view_ids:
+  - components
+  - containers
+  - context
+  - deployment-basic
+  - deployment-recommended
+checks:
+- criterion: coverage
+  outcome: pass
+  notes: The IoT Databricks name and both infrastructure profiles are consistent across
+    the catalog, project metadata and five diagram views.
+- criterion: mechanisms
+  outcome: pass
+  notes: Walked HTTP acceptance, queue settlement, Kafka mTLS/OAuth, Bronze/Silver
+    sequencing, message and alert keys, and monitoring. Identified package work and
+    Bronze gating as rollout conditions.
+- criterion: alternatives
+  outcome: pass
+  notes: Compared HTTP-to-Kafka, direct Service Bus for Spark and the relay. Recorded
+    existing Kafka versus Event Hubs and notification choices.
+- criterion: consistency
+  outcome: pass
+  notes: Followed profile settings through main.bicep, nested network/data/Functions/messaging/monitoring
+    modules, profile deployments, diagrams and rollout instructions.
+- criterion: proportionality
+  outcome: pass
+  notes: One design, one rollout runbook, one decision narrative and locally observed
+    evidence within the requested Bicep scope.
+- criterion: diagrams
+  outcome: pass
+  notes: Author inspected all five regenerated PNGs against the existing presentation
+    reference. Containers and both deployments stage Functions and Service Bus above
+    the Kafka stream, with Azure Databricks emphasized at the center and outputs below.
+    The component view expands the Kafka handoff and Databricks job. Layout changes
+    preserve the deployed topology and route legends.
+- criterion: acceptance
+  outcome: pass
+  notes: Each proposed runtime result has an observable path or failure case. Marked
+    Azure and runtime checks pending.
+findings:
+- id: TIP-R01
+  severity: high
+  status: external
+  resolution: Application packages, database schema, OAuth migration if selected,
+    Bronze gating and authorized runtime checks precede live traffic.
+- id: TIP-R02
+  severity: medium
+  status: external
+  resolution: Confirm region, policies, quota, provider endpoints and recovery requirements
+    in the Azure subscription.
+requirements: []
+documents:
+- artifact_id: DOC-TIP-ADD
+  action: retain
+  rationale: Defines boundaries, mechanisms and observable acceptance.
+- artifact_id: DOC-TIP-ADR
+  action: retain
+  rationale: Explains evaluated alternatives and proposed choices.
+- artifact_id: DOC-TIP-DEPLOY
+  action: retain
+  rationale: Provides concrete Azure and workspace rollout and recovery steps.
+- artifact_id: DOC-TIP-EVIDENCE
+  action: retain
+  rationale: Preserves locally observed checks and validation limits.

@@ -1,0 +1,69 @@
+project_id: ARCH-TIP-DATABRICKS
+version: '1.0'
+parity_state: not_run
+profiles:
+- basic
+- recommended
+parameter_bindings: []
+known_gaps:
+- Bicep is the requested IaC implementation. No Terraform parity claim.
+- Workspace metastore, schema, runtime packages, credentials and job readiness require
+  bootstrap.
+- Event Hubs requires changes to the existing mTLS-only Databricks workload.
+logical_services:
+- id: SBB-TIP-NETWORK
+  azure_type: Microsoft.Network/virtualNetworks
+  logical_role: Delegated subnets, NAT, private endpoints and DNS.
+  implementations:
+  - bicep
+- id: SBB-TIP-FUNCTIONS
+  azure_type: Microsoft.Web/sites
+  logical_role: Ingress and relay hosts, with an optional private TNH adapter.
+  implementations:
+  - bicep
+- id: SBB-TIP-HOST
+  azure_type: Microsoft.Storage/storageAccounts
+  logical_role: Functions host state and package storage.
+  implementations:
+  - bicep
+- id: SBB-TIP-BUS
+  azure_type: Microsoft.ServiceBus/namespaces
+  logical_role: Durable intake queue, delivery retry and dead-lettering.
+  implementations:
+  - bicep
+- id: SBB-TIP-EVENTS
+  azure_type: Microsoft.EventHub/namespaces
+  logical_role: Optional Kafka-compatible ingress and processed stream.
+  implementations:
+  - bicep
+- id: SBB-TIP-DATABRICKS
+  azure_type: Microsoft.Databricks/workspaces
+  logical_role: Premium workspace and managed resource group.
+  implementations:
+  - bicep
+- id: SBB-TIP-ACCESS
+  azure_type: Microsoft.Databricks/accessConnectors
+  logical_role: Managed identity for Unity Catalog and optional Event Hubs access.
+  implementations:
+  - bicep
+- id: SBB-TIP-LAKE
+  azure_type: Microsoft.Storage/storageAccounts
+  logical_role: ADLS Gen2 managed lake containers.
+  implementations:
+  - bicep
+- id: SBB-TIP-PG
+  azure_type: Microsoft.DBforPostgreSQL/flexibleServers
+  logical_role: Private operational PostgreSQL database.
+  implementations:
+  - bicep
+- id: SBB-TIP-VAULT
+  azure_type: Microsoft.KeyVault/vaults
+  logical_role: RBAC vault for integration secrets.
+  implementations:
+  - bicep
+- id: SBB-TIP-MONITOR
+  azure_type: Microsoft.Insights/components
+  logical_role: Application Insights, Log Analytics, Service Bus alert and email action
+    group.
+  implementations:
+  - bicep

@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph layout_top[" "]
+    end
+    subgraph layout_center[" "]
+        subgraph components["Funciones y job Databricks"]
+            contract["Validador HTTP<br/>[Componente · Propuesto]<br/>Autentica, valida y homologa."]
+            enqueue["Publicación a Service Bus<br/>[Componente · Propuesto]<br/>Genera MessageId estable."]
+            settle["Trigger y confirmación<br/>[Componente · Propuesto]<br/>Decide completar, reintentar o enviar a DLQ."]
+            producer["Productor Kafka<br/>[Componente · Propuesto]<br/>Escribe cuerpo y headers UTF-8."]
+            broker["Flujo Kafka<br/>[Transporte]<br/>Kafka existente o Azure Event Hubs."]
+            listener["Listener Kafka<br/>[Componente · Existente]<br/>Decodifica y aísla mensajes inválidos."]
+            admit["Admisión y asignación<br/>[Componente · Existente]<br/>Resuelve dispositivo y workflow activo."]
+            bronze["Bronze<br/>[Componente · Existente]<br/>Persiste el evento admitido."]
+            workflows["Motor de workflows<br/>[Componente · Existente]<br/>Evalúa el DAG y maneja resultados."]
+            silver["Silver y publicación<br/>[Componente · Existente]<br/>Escribe derivados y el stream de salida."]
+            effects["Alertas y TNH<br/>[Componente · Existente]<br/>Inserta la alerta o llama al servicio."]
+        end
+    end
+    subgraph layout_bottom[" "]
+    end
+    contract -->|"Entrega el evento validado"| enqueue
+    enqueue -->|"Service Bus entrega el mensaje"| settle
+    settle -->|"Publica y espera un acuse"| producer
+    producer -->|"Publica cuerpo y headers en Kafka"| broker
+    broker -->|"Entrega telemetría al job Spark"| listener
+    listener -->|"Entrega el envelope canónico"| admit
+    admit -->|"Agrupa los eventos admitidos"| bronze
+    bronze -->|"Paso de persistencia previo al DAG"| workflows
+    workflows -->|"Entrega resultados de ejecución"| silver
+    workflows -->|"Ejecuta acciones configuradas"| effects
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

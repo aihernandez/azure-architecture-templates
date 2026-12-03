@@ -1,0 +1,26 @@
+project_id: ARCH-TIP-DATABRICKS
+business_problem: Add a buffered Azure intake to the Databricks telemetry workload.
+business_goals:
+- Deploy the integration hosts and Azure dependencies reproducibly.
+- Trace a synthetic device event through analytics and notification.
+actors:
+- Telemetry provider
+- Operations
+- Processed stream consumer
+critical_flows:
+- Accept telemetry
+- Process and persist valid telemetry
+- Deliver alerts
+- Recover and replay failed deliveries
+known_constraints:
+- Azure, Bicep and C4 are requested.
+- Preserve the Kafka header and payload contract.
+- The new Function application packages are a separate rollout dependency.
+open_questions:
+- Region and quotas
+- Authoritative PostgreSQL schema
+- Kafka and TNH access
+- Traffic and retention
+- Recovery objectives
+origin: User request and sibling tip-databricks working tree
+status: draft

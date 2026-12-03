@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" version="32.6.1">
+  <diagram id="context" name="IoT Databricks · Contexto" modelSHA256="abc4f214520957b6681f3a939f469132fdbe6fd67a5d0e5f437e4aa7a3f0c1e2" relationships="[[&quot;devices&quot;, &quot;tiip&quot;, &quot;Envía webhooks autenticados&quot;], [&quot;tiip&quot;, &quot;tnh&quot;, &quot;Solicita notificación de negocio&quot;], [&quot;tiip&quot;, &quot;consumer&quot;, &quot;Publica telemetría procesada&quot;], [&quot;tiip&quot;, &quot;ops&quot;, &quot;Emite avisos operativos&quot;]]">
+    <mxGraphModel dx="1580" dy="665" grid="1" page="1" pageScale="1" pageWidth="1580" pageHeight="665" background="#ffffff" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1580" height="665" as="geometry" />
+        </mxCell>
+        <mxCell id="heading" value="IoT Databricks · Contexto" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=34;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="28" width="1470" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subheading" value="C4 nivel 1 · Quién usa la plataforma y qué sistemas participan" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="83" width="1460" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-0" value="" style="rounded=1;arcSize=8;fillColor=#f0f6fc;strokeColor=#abc0d6;dashed=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="545" y="251" width="475" height="177" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-label-0" value="PLATAFORMA EN ALCANCE" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#496680;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="562" y="259" width="441" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="devices" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="devices-title">
+          <mxGeometry x="80" y="300" width="320" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="devices-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="80" y="309" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="devices-title" value="Proveedores IoT" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="98" y="309" width="293" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="devices-type" value="Sistema externo" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="333" width="293" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="devices-desc" value="Webhooks con telemetría de equipos." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="355" width="287" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="tiip" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="tiip-title">
+          <mxGeometry x="590" y="300" width="385" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="tiip-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="590" y="309" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="tiip-title" value="IoT Databricks" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="608" y="309" width="358" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tiip-type" value="Sistema software" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="608" y="333" width="358" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tiip-desc" value="Procesa eventos, evalúa reglas y genera alertas." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="608" y="355" width="352" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="tnh" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="tnh-title">
+          <mxGeometry x="1160" y="175" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="tnh-accent" value="" style="fillColor=#725aa3;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="184" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="tnh-title" value="Servicio de notificaciones" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="184" width="303" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tnh-type" value="Sistema externo" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="208" width="303" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tnh-desc" value="Proveedor compatible con el contrato TNH." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="230" width="297" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="consumer-title">
+          <mxGeometry x="1160" y="300" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer-accent" value="" style="fillColor=#1b7d6a;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="309" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer-title" value="Consumidor de telemetría" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="309" width="303" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer-type" value="Sistema externo" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="333" width="303" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer-desc" value="Usa datos procesados cuando está configurado." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="355" width="297" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="ops-title">
+          <mxGeometry x="1160" y="425" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="ops-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="434" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="ops-title" value="Equipo de operaciones" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="434" width="303" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ops-type" value="Persona" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="458" width="303" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ops-desc" value="Supervisa jobs, alertas y reenvíos." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="480" width="297" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-bg" value="" style="rounded=1;arcSize=7;fillColor=#f3f6fa;strokeColor=#d7e2ee;" vertex="1" parent="1">
+          <mxGeometry x="48" y="545" width="1484" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="reading" value="RELACIONES" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="66" y="553" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-1" value="1. Envía webhooks autenticados" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="574" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="devices" target="tiip" legendCell="rel-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-2" value="2. Solicita notificación de negocio" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#725aa3;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="426" y="574" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#725aa3;fontColor=#725aa3;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="tiip" target="tnh" legendCell="rel-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="323" />
+              <mxPoint x="1060" y="222" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-3" value="3. Publica telemetría procesada" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#1b7d6a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="786" y="574" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1b7d6a;fontColor=#1b7d6a;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="tiip" target="consumer" legendCell="rel-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-4" value="4. Emite avisos operativos" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#725aa3;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1146" y="574" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#725aa3;fontColor=#725aa3;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="tiip" target="ops" legendCell="rel-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="371" />
+              <mxPoint x="1060" y="472" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="scope" value="Propuesta · El alcance local confirmado comienza en el consumidor Kafka de Databricks." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="616" width="1450" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
