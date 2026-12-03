@@ -1,0 +1,36 @@
+evidence:
+- id: EVD-TIP-BICEP
+  kind: validation
+  scope: syntax_schema
+  status: passed
+  targets:
+  - IAC-TIP-BICEP
+  context_revision: 1
+  tool: Bicep CLI
+  tool_version: 0.48.1
+  command: bicep build infrastructure/bicep/main.bicep; bicep build-params for basic
+    and recommended with synthetic inputs; inspect ARM contract and profile values
+  executed_at: '2026-12-03T06:24:48.384127+00:00'
+  log_path: validation/bicep-local.txt
+  log_sha256: b686f3c2f2a1de209b9caa195d45fc627f6f571fa4730b9e878aff687cc01eef
+  inputs:
+  - path: infrastructure/bicep/main.bicep
+    sha256: 2d2b6d2ba201ecbb79443e0db1e00c582bc006df107aa8ee6abfb22885f5a328
+  - path: infrastructure/bicep/modules/data.bicep
+    sha256: 539f1f09eb3fe3ea4d37361ceb15ea4db15ef3a264ff25093282f0e9ec5192be
+  - path: infrastructure/bicep/modules/functions.bicep
+    sha256: a44a2837e0f748233eca944520d2f5953f05f9fc75ee6ce15f85b48a09fe1138
+  - path: infrastructure/bicep/modules/messaging.bicep
+    sha256: 8307414091a6bb4c22d3ae4ab636b9a209043efa85f1c1b9400b9365ca057f1c
+  - path: infrastructure/bicep/modules/monitoring.bicep
+    sha256: 2e771614ff5603b80d5debad4126d6d20602d9d136fa4315b231237ebead1dcd
+  - path: infrastructure/bicep/modules/network.bicep
+    sha256: 8a4f978af97219f2557be50b3d5b77f9cda4cdc505631b3c03baa09781e36aca
+  - path: infrastructure/bicep/modules/private-dns.bicep
+    sha256: 79360838a0eb7f65fae13a02095cf25676c2d568af6c4f9cea566c012930501b
+  - path: infrastructure/bicep/modules/private-endpoint.bicep
+    sha256: 62e2f99370d9755f6f26bbcf5706e9dfe7ea4e09334a16c66be1d9eb50a883a7
+  - path: infrastructure/bicep/profiles/basic.bicepparam
+    sha256: 22084aeb7237ca7e60a5092bcfb3b06cfa65e02777035e9a8a27e127f216d3be
+  - path: infrastructure/bicep/profiles/recommended.bicepparam
+    sha256: 4e4fa8874ad924cbedc5cf5dde73b1b3137b15a66800774b6a1e86c72b5fcbe0

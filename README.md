@@ -35,3 +35,11 @@ A Terraform template for nine auto-claims microservices, a YARP gateway, and thr
 [![Multi-region Siniestros360 deployment on Azure Kubernetes Service](siniestros360-azure-aks/diagrams/03-global-multiregion.png)](siniestros360-azure-aks/diagrams/03-global-multiregion.png)
 
 [Project](siniestros360-azure-aks/README.md) · [Dev, QA, and Prod](siniestros360-azure-aks/README.md#dev-qa-and-prod)
+
+## IoT Databricks
+
+Architecture Engine project with Basic and Recommended Bicep profiles, editable C4 and Azure deployment views for IoT telemetry, and a rollout guide for Azure Functions, Service Bus and Databricks.
+
+[![IoT Databricks on Azure with Azure Functions, Service Bus, Event Hubs, and Databricks](iot-databricks-azure/assets/deployment-recommended.png)](iot-databricks-azure/assets/deployment-recommended.png)
+
+[Project](iot-databricks-azure/README.md) · [Diagrams](iot-databricks-azure/diagrams/README.md) · [Provisioning](iot-databricks-azure/docs/deployment.md)

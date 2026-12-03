@@ -1,0 +1,65 @@
+decisions:
+- id: ADR-TIP-001
+  title: Buffer intake and bridge to a Kafka-compatible stream
+  status: proposed
+  addresses:
+  - ASR-TIP-INGEST
+  - ASR-TIP-REPLAY
+  alternatives:
+  - name: Direct HTTP to Kafka
+    tradeoffs:
+    - Fewer dependencies, but acceptance depends on the broker.
+  - name: Service Bus as Spark source
+    tradeoffs:
+    - Requires a replacement source and replay design.
+  - name: Service Bus with Kafka relay
+    tradeoffs:
+    - Separates acceptance and Spark transport but introduces a delivery boundary.
+  chosen: Service Bus with Kafka relay
+  rationale: Preserve replayable Spark transport and buffer intake independently.
+  approval: null
+  source_ids:
+  - SRC-INPUT
+  - SRC-BUS
+  - SRC-EVENTS
+- id: ADR-TIP-002
+  title: Use separate business and operational notifications
+  status: proposed
+  addresses:
+  - ASR-TIP-REPLAY
+  - ASR-TIP-OPERATIONS
+  alternatives:
+  - name: Send directly to channel providers
+    tradeoffs:
+    - Adds retries, credentials and ambiguity to the streaming runtime.
+  - name: TNH-compatible delivery and separate operations alerting
+    tradeoffs:
+    - Keeps the current contract and supports an independent adapter.
+  chosen: TNH-compatible delivery and separate operations alerting
+  rationale: Give operations and workflow recipients distinct signals.
+  approval: null
+  source_ids:
+  - SRC-INPUT
+  - SRC-OPS
+- id: ADR-TIP-003
+  title: Deploy separate Bicep environments
+  status: proposed
+  addresses:
+  - ASR-TIP-SECURITY
+  - ASR-TIP-DELIVERY
+  alternatives:
+  - name: One shared workspace and network
+    tradeoffs:
+    - Reduces cost and increases shared blast radius.
+  - name: Basic and Recommended environments
+    tradeoffs:
+    - Supports separate isolation and adoption paths.
+  chosen: Basic and Recommended environments
+  rationale: Keep identities, network and state distinct and condition private routing
+    by profile.
+  approval: null
+  source_ids:
+  - SRC-SCOPE
+  - SRC-FLEX
+  - SRC-DBX
+  - SRC-UC

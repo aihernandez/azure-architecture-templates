@@ -1,0 +1,14 @@
+id: recommended
+description: Recommended Azure Bicep topology.
+location: target-resource-group-region
+parameters:
+  profile: recommended
+  environment: prod
+  streamBackend: eventHubs
+assumptions:
+  hours_per_month: 730
+  monthly_monitoring_gb: null
+  monthly_outbound_gb: null
+tradeoffs:
+- Private endpoints for messaging, storage and Key Vault.
+- Initial sizing depends on measurements and regional availability.

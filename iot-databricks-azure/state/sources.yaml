@@ -1,0 +1,92 @@
+sources:
+- id: SRC-SCOPE
+  kind: user_request
+  title: Bicep, C4 and architecture diagrams for TIIP
+  url: null
+  version: null
+  license_state: reference_only
+  access: private
+  locator_status: verified
+  notes: Conversation scope.
+- id: SRC-INPUT
+  kind: working_tree
+  title: tip-databricks runtime and deployment inputs
+  url: null
+  version: null
+  license_state: reference_only
+  access: private
+  locator_status: verified
+  notes: Sibling folder. README.md, docs/KAFKA.md, docs/SETUP.md, databricks.yml,
+    src/core/runtime.py and src/processors/tnh/processor.py were inspected.
+- id: SRC-FLEX
+  kind: official_documentation
+  title: Azure Functions Flex Consumption
+  url: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Hosting and isolated runtime support.
+- id: SRC-BUS
+  kind: official_documentation
+  title: Azure Functions Service Bus trigger
+  url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-service-bus-trigger
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Identity connection, delivery and settlements.
+- id: SRC-BUS-NET
+  kind: official_documentation
+  title: Secure Azure Service Bus
+  url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/secure-service-bus
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Premium private routing.
+- id: SRC-DBX
+  kind: official_documentation
+  title: Azure Databricks workspace with VNet injection
+  url: https://learn.microsoft.com/en-us/azure/databricks/security/network/classic/vnet-inject
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Classic compute networking and explicit egress.
+- id: SRC-UC
+  kind: official_documentation
+  title: Unity Catalog with Azure managed identity
+  url: https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/azure-managed-identities
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Access Connector and storage access.
+- id: SRC-EVENTS
+  kind: official_documentation
+  title: Databricks Kafka authentication
+  url: https://learn.microsoft.com/en-us/azure/databricks/connect/streaming/kafka/authentication
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Entra OAuth and service credentials.
+- id: SRC-OPS
+  kind: official_documentation
+  title: Azure Monitor action groups
+  url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Operations email and common alert schema.
+- id: SRC-AZURE-ICONS
+  kind: official_asset_collection
+  title: Microsoft Azure public service icons
+  url: https://learn.microsoft.com/en-us/azure/architecture/icons/
+  version: v25
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: v25 archive and asset hashes in diagrams/provenance.json.

@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" version="32.6.1">
+  <diagram id="components" name="IoT Databricks · Componentes" modelSHA256="254cb930e87793956a371a04be52ce8dc33989797162d8132af46683f9352782" relationships="[[&quot;contract&quot;, &quot;enqueue&quot;, &quot;Entrega el evento validado&quot;], [&quot;enqueue&quot;, &quot;settle&quot;, &quot;Service Bus entrega el mensaje&quot;], [&quot;settle&quot;, &quot;producer&quot;, &quot;Publica y espera un acuse&quot;], [&quot;producer&quot;, &quot;broker&quot;, &quot;Publica cuerpo y headers en Kafka&quot;], [&quot;broker&quot;, &quot;listener&quot;, &quot;Entrega telemetría al job Spark&quot;], [&quot;listener&quot;, &quot;admit&quot;, &quot;Entrega el envelope canónico&quot;], [&quot;admit&quot;, &quot;bronze&quot;, &quot;Agrupa los eventos admitidos&quot;], [&quot;bronze&quot;, &quot;workflows&quot;, &quot;Paso de persistencia previo al DAG&quot;], [&quot;workflows&quot;, &quot;silver&quot;, &quot;Entrega resultados de ejecución&quot;], [&quot;workflows&quot;, &quot;effects&quot;, &quot;Ejecuta acciones configuradas&quot;]]">
+    <mxGraphModel dx="1580" dy="1090" grid="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1090" background="#ffffff" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1580" height="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="heading" value="IoT Databricks · Componentes" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=34;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="28" width="1470" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subheading" value="C4 nivel 3 · Contratos en el borde y fases dentro del job Spark" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="83" width="1460" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-0" value="" style="rounded=1;arcSize=8;fillColor=#f0f6fc;strokeColor=#abc0d6;dashed=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="38" y="134" width="712" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-label-0" value="AZURE FUNCTIONS · INGESTA" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#496680;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="141" width="678" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-1" value="" style="rounded=1;arcSize=8;fillColor=#f0f6fc;strokeColor=#abc0d6;dashed=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="801" y="134" width="741" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-label-1" value="AZURE FUNCTIONS · REENVÍO" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#496680;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="818" y="141" width="707" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-2" value="" style="rounded=1;arcSize=8;fillColor=#eaf3fd;strokeColor=#7398be;dashed=1;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="38" y="468" width="1504" height="465" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-label-2" value="AZURE DATABRICKS · PROCESAMIENTO DE TELEMETRÍA" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#496680;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="475" width="1470" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="contract" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="contract-title">
+          <mxGeometry x="76" y="182" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="contract-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="76" y="191" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="contract-title" value="Validador HTTP" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="94" y="191" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="contract-type" value="Componente · Propuesto" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="94" y="216" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contract-desc" value="Autentica, valida y homologa." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="94" y="238" width="258" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="enqueue" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="enqueue-title">
+          <mxGeometry x="422" y="182" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="enqueue-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="422" y="191" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="enqueue-title" value="Publicación a Service Bus" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="191" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="enqueue-type" value="Componente · Propuesto" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="440" y="216" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="enqueue-desc" value="Genera MessageId estable." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="440" y="238" width="258" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="settle" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="settle-title">
+          <mxGeometry x="824" y="182" width="306" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="settle-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="824" y="191" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="settle-title" value="Trigger y confirmación" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="842" y="191" width="276" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="settle-type" value="Componente · Propuesto" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="842" y="216" width="276" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="settle-desc" value="Decide completar, reintentar o enviar a DLQ." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="842" y="238" width="274" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="producer" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="producer-title">
+          <mxGeometry x="1190" y="182" width="318" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="producer-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="191" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="producer-title" value="Productor Kafka" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1208" y="191" width="288" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="producer-type" value="Componente · Propuesto" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1208" y="216" width="288" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="producer-desc" value="Escribe cuerpo y headers UTF-8." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1208" y="238" width="286" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="listener" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="listener-title">
+          <mxGeometry x="90" y="531" width="350" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="listener-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="90" y="540" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="listener-title" value="Listener Kafka" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="108" y="540" width="320" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="listener-type" value="Componente · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="108" y="565" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="listener-desc" value="Decodifica y aísla mensajes inválidos." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="108" y="587" width="318" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="admit" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="admit-title">
+          <mxGeometry x="615" y="531" width="350" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="admit-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="615" y="540" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="admit-title" value="Admisión y asignación" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="633" y="540" width="320" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="admit-type" value="Componente · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="633" y="565" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="admit-desc" value="Resuelve dispositivo y workflow activo." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="633" y="587" width="318" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="bronze-title">
+          <mxGeometry x="1140" y="531" width="350" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze-accent" value="" style="fillColor=#1b7d6a;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="540" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze-title" value="Bronze" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1158" y="540" width="320" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze-type" value="Componente · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1158" y="565" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze-desc" value="Persiste el evento admitido." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1158" y="587" width="318" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="workflows-title">
+          <mxGeometry x="600" y="682" width="380" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows-accent" value="" style="fillColor=#1b7d6a;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="600" y="691" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows-title" value="Motor de workflows" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="618" y="691" width="350" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows-type" value="Componente · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="618" y="716" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows-desc" value="Evalúa el DAG y maneja resultados." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="618" y="738" width="348" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="silver" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="silver-title">
+          <mxGeometry x="270" y="816" width="340" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="silver-accent" value="" style="fillColor=#1b7d6a;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="270" y="825" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="silver-title" value="Silver y publicación" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="288" y="825" width="310" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="silver-type" value="Componente · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="288" y="850" width="310" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="silver-desc" value="Escribe derivados y el stream de salida." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="288" y="872" width="308" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="effects" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="effects-title">
+          <mxGeometry x="970" y="816" width="340" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="effects-accent" value="" style="fillColor=#725aa3;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="970" y="825" width="4" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="effects-title" value="Alertas y TNH" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="988" y="825" width="310" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="effects-type" value="Componente · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="988" y="850" width="310" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="effects-desc" value="Inserta la alerta o llama al servicio." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="988" y="872" width="308" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-bg" value="" style="rounded=1;arcSize=7;fillColor=#f3f6fa;strokeColor=#d7e2ee;" vertex="1" parent="1">
+          <mxGeometry x="48" y="945" width="1484" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="reading" value="RELACIONES" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="66" y="953" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-1" value="1. Entrega el evento validado" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="974" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="contract" target="enqueue" legendCell="rel-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-2" value="2. Service Bus entrega el mensaje" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="426" y="974" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="enqueue" target="settle" legendCell="rel-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-3" value="3. Publica y espera un acuse" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="786" y="974" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="settle" target="producer" legendCell="rel-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-4" value="4. Publica cuerpo y headers en Kafka" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1146" y="974" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.67;entryY=0;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="producer" target="broker" legendCell="rel-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1349" y="322" />
+              <mxPoint x="855" y="322" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-6" value="6. Entrega el envelope canónico" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="426" y="996" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="listener" target="admit" legendCell="rel-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-7" value="7. Agrupa los eventos admitidos" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#1b7d6a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="786" y="996" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1b7d6a;fontColor=#1b7d6a;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="admit" target="bronze" legendCell="rel-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-8" value="8. Paso de persistencia previo al DAG" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#1b7d6a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1146" y="996" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1b7d6a;fontColor=#1b7d6a;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="bronze" target="workflows" legendCell="rel-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1315" y="652" />
+              <mxPoint x="790" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-9" value="9. Entrega resultados de ejecución" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#1b7d6a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="1018" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1b7d6a;fontColor=#1b7d6a;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;entryX=0.5;entryY=0;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="workflows" target="silver" legendCell="rel-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="695" y="796" />
+              <mxPoint x="440" y="796" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-10" value="10. Ejecuta acciones configuradas" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#725aa3;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="426" y="1018" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" value="10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#725aa3;fontColor=#725aa3;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;dashed=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="workflows" target="effects" legendCell="rel-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="796" />
+              <mxPoint x="1140" y="796" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="scope" value="El runtime actual puede continuar tras un fallo de Bronze. La corrección y la idempotencia son condiciones de producción." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="1041" width="1450" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cedbea;strokeWidth=1.5;" vertex="1" parent="1" labelCell="broker-title">
+          <mxGeometry x="600" y="345" width="380" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="broker-accent" value="" style="fillColor=#006fbd;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="600" y="354" width="4" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="broker-title" value="Flujo Kafka" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#172e49;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="618" y="354" width="350" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="broker-type" value="Transporte de eventos" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="618" y="379" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="broker-desc" value="Kafka existente o Azure Event Hubs." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#496680;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="618" y="401" width="348" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#006fbd;fontColor=#006fbd;fontStyle=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;entryX=1;entryY=0.21;jumpStyle=gap;jumpSize=8;" edge="1" parent="1" source="broker" target="listener" legendCell="rel-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="714" y="451" />
+              <mxPoint x="481" y="451" />
+              <mxPoint x="481" y="551" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-5" value="5. Entrega telemetría al job Spark" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#006fbd;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="996" width="350" height="21" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph layout_top[" "]
+    end
+    subgraph layout_center[" "]
+            devices["Proveedores IoT<br/>[Sistema externo]<br/>Webhooks con telemetría de equipos."]
+            tiip["IoT Databricks<br/>[Sistema software]<br/>Procesa eventos, evalúa reglas y genera alertas."]
+            tnh["Servicio de notificaciones<br/>[Sistema externo]<br/>Proveedor compatible con el contrato TNH."]
+            consumer["Consumidor de telemetría<br/>[Sistema externo]<br/>Usa datos procesados cuando está configurado."]
+            ops["Equipo de operaciones<br/>[Persona]<br/>Supervisa jobs, alertas y reenvíos."]
+    end
+    subgraph layout_bottom[" "]
+    end
+    devices -->|"Envía webhooks autenticados"| tiip
+    tiip -->|"Solicita notificación de negocio"| tnh
+    tiip -->|"Publica telemetría procesada"| consumer
+    tiip -->|"Emite avisos operativos"| ops
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

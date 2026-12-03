@@ -1,0 +1,8 @@
+bicep --version: exit 0
+Bicep CLI version 0.48.1 (cec7951cf6)
+bicep build infrastructure\bicep\main.bicep: exit 0
+ARM contract: secure PostgreSQL input, no fixture embedded, expected rollout outputs.
+bicep build-params infrastructure\bicep\profiles\basic.bicepparam: exit 0
+basic: dev and existingKafka are bound to the intended profile.
+bicep build-params infrastructure\bicep\profiles\recommended.bicepparam: exit 0
+recommended: prod and eventHubs are bound to the intended profile.

@@ -1,0 +1,23 @@
+{
+  "collection": "Azure public service icons v25",
+  "archive_sha256": "f293d99252b3638557dd08ccbff9f2529083473d39b373fb2af29a7200351339",
+  "source": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+  "permitted_use": "Unmodified icons with adjacent names in architecture diagrams",
+  "icons": {
+    "compute/10029-icon-service-Function-Apps.svg": "1a6c9c108d5f63f7b78bc6fbc464059acd2eaa8c1d111e9bcd28a8b2cdf470b9",
+    "analytics/10787-icon-service-Azure-Databricks.svg": "ea499005b9f8ed811d14e5e048fe6138ca2aa89250373c71e32f39793acb8dc4",
+    "integration/10836-icon-service-Azure-Service-Bus.svg": "eaf42cb87aedf608f60d40b601eb86491daaa71b8eab40a935e8e7fa2e62a2cf",
+    "analytics/00039-icon-service-Event-Hubs.svg": "55187fecea1de7b135e53cc100bc765ad06ab419365263456bf548906c3107f8",
+    "databases/10131-icon-service-Azure-Database-PostgreSQL-Server.svg": "8232e8ecfbd607ce3b54646199805a823646d71e552f9aa71e7a3952cde35620",
+    "security/10245-icon-service-Key-Vaults.svg": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+    "storage/10086-icon-service-Storage-Accounts.svg": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+    "monitor/00001-icon-service-Monitor.svg": "1396f59a7d8fd7505a423842b987c9b343a092263d1ab5c7b0d94d58d8b17448"
+  },
+  "presentation_reference": {
+    "engine_path": "demo/diagrams/previews/azure-components",
+    "files": {
+      "azure-components.drawio": "e0a4677a0d8124ac011c8f316b78d6cd66d6887a8aba09927dda2eb7645990ce",
+      "azure-components.png": "241bd55380a60dad6a5492ec49a44934a863b735bec58075c8f8396d503116d9"
+    }
+  }
+}
