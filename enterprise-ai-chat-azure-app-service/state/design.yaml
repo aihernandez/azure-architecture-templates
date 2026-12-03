@@ -1,0 +1,192 @@
+project_id: ARCH-AI-CHAT
+depth: solution
+deployment_in_scope: true
+scope_sources:
+- SRC-BRIEF
+model_path: diagrams/model.yaml
+product_view: chat-flow
+required_dimensions:
+- products
+- applications
+- stack
+- data
+- runtime
+- security
+- deployment
+- limits
+products:
+- id: PRODUCT-CHAT
+  name: Enterprise AI Chat
+  independent_site: true
+  component_id: COMP-APP
+  domain: null
+  source_ids:
+  - SRC-BRIEF
+components:
+- id: COMP-APP
+  name: Chat frontend and API
+  responsibility: Serve the portal, resolve user scope and coordinate authorized tools
+    and evidence.
+  technology: React build served by ASP.NET Core with Microsoft.Extensions.AI
+  version_policy: .NET 10 on the host. Pin React and SDK dependencies with the workload
+    package.
+  profiles:
+  - basic
+- id: COMP-WORKER
+  name: Ingestion worker
+  responsibility: Reconcile source versions and process durable outbox jobs.
+  technology: .NET BackgroundService
+  version_policy: Keep the worker and its database contract compatible with the workload
+    package.
+  profiles:
+  - basic
+- id: COMP-POSTGRES
+  name: Transactional and vector data
+  responsibility: Own business records, permissions, conversations and pgvector tables.
+  technology: Azure Database for PostgreSQL Flexible Server with pgvector
+  version_policy: PostgreSQL 16 in Basic. Verify the available pgvector extension
+    version before ANN changes.
+  profiles:
+  - basic
+- id: COMP-BLOB
+  name: Document originals
+  responsibility: Store immutable PDF versions in a private container.
+  technology: Azure Blob Storage GPv2
+  version_policy: Persistent source IDs and versioned blob paths across releases.
+  profiles:
+  - basic
+- id: COMP-MODEL
+  name: Model inference
+  responsibility: Generate tool requests, response text and embeddings.
+  technology: Azure OpenAI
+  version_policy: Explicit model versions in each parameter file. New embedding versions
+    require an index migration.
+  profiles:
+  - basic
+profiles:
+- id: basic
+  view_id: chat-flow
+  deployments:
+  - component_id: COMP-APP
+    target: Azure App Service
+  - component_id: COMP-WORKER
+    target: Azure App Service
+  - component_id: COMP-POSTGRES
+    target: Azure Database for PostgreSQL
+  - component_id: COMP-BLOB
+    target: Azure Blob Storage
+  - component_id: COMP-MODEL
+    target: Azure OpenAI
+dimensions:
+- id: products
+  status: developed
+  review_status: author_reviewed
+  reason: One portal and its three query paths.
+  references:
+  - path: docs/architecture.md
+    anchor: scope-and-decision
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  review_inputs:
+    version: 2
+    sha256: a979f3d9895be4967302278cc79afff1b32b83e67bf129624325ee81784c57a6
+- id: applications
+  status: developed
+  review_status: author_reviewed
+  reason: Web/API, typed tools and ingestion worker have separate responsibilities.
+  references:
+  - path: docs/architecture.md
+    anchor: request-path
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  - path: docs/architecture.md
+    anchor: ownership-and-indexing
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  review_inputs:
+    version: 2
+    sha256: be3ec607155d65ecde178ebd647e31fd5c6cd2b43e0d23668c748187f6148d64
+- id: stack
+  status: developed
+  review_status: author_reviewed
+  reason: Basic Azure and .NET stack is mapped to the application.
+  references:
+  - path: docs/architecture.md
+    anchor: scope-and-decision
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  - path: docs/deployment.md
+    anchor: prepare-inputs
+    reviewed_sha256: 71b5ba3e5c861b31402966d9a6914aac7d061297d1f48410d881a512cd01813c
+  review_inputs:
+    version: 2
+    sha256: 4ff2068e1092a70be0a6db7e2d1d7a6d8352e72ca87fba4761e7ca6a13bba590
+- id: data
+  status: developed
+  review_status: author_reviewed
+  reason: Source and derivative ownership, tombstones and reindexing are defined.
+  references:
+  - path: docs/architecture.md
+    anchor: ownership-and-indexing
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  review_inputs:
+    version: 2
+    sha256: 1c3d14f0598d181ff799f606ed06bfbb1f97a12680eacbb39729d29dcb6a9610
+- id: runtime
+  status: developed
+  review_status: author_reviewed
+  reason: Covers combined answers, tool failures, retries and version races.
+  references:
+  - path: docs/architecture.md
+    anchor: request-path
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  - path: docs/architecture.md
+    anchor: ownership-and-indexing
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  review_inputs:
+    version: 2
+    sha256: 633ea5697b4fa68e6ac013ed6a7f74430e7bd499237a004b1af829e90dc91629
+- id: security
+  status: developed
+  review_status: author_reviewed
+  reason: Entra, per-tool scopes, version revalidation and authenticated downloads
+    are explicit.
+  references:
+  - path: docs/architecture.md
+    anchor: request-path
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  - path: docs/architecture.md
+    anchor: acceptance-scenarios
+    reviewed_sha256: 161e41f26286a7d26d76f4b60487b395544a29dde332c36b86addcce61ea2aa0
+  review_inputs:
+    version: 2
+    sha256: 3a9a126c03203cb5332e0369bb6a4570212c66814ea68f86f4a84681d9d51066
+- id: deployment
+  status: developed
+  review_status: author_reviewed
+  reason: Basic has actual Bicep inputs and ordered bootstrap. Recommended additions
+    are conditional design proposals.
+  references:
+  - path: docs/deployment.md
+    anchor: prepare-inputs
+    reviewed_sha256: 71b5ba3e5c861b31402966d9a6914aac7d061297d1f48410d881a512cd01813c
+  - path: docs/deployment.md
+    anchor: initialize-and-publish
+    reviewed_sha256: 71b5ba3e5c861b31402966d9a6914aac7d061297d1f48410d881a512cd01813c
+  - path: README.md
+    anchor: profiles
+    reviewed_sha256: 4e3c2d55c21cc736844646cfb604286068e83b26277ef593c1936e83290c3a2c
+  - path: README.md
+    anchor: file-hierarchy
+    reviewed_sha256: 4e3c2d55c21cc736844646cfb604286068e83b26277ef593c1936e83290c3a2c
+  review_inputs:
+    version: 2
+    sha256: cdce512fc02bade82432a4869c23a7fb462e10f80b7a8a1488d3f3810606103c
+- id: limits
+  status: developed
+  review_status: author_reviewed
+  reason: Links provider limits to design decisions and keeps demand and pricing assumptions
+    open.
+  references:
+  - path: docs/limits.md
+    anchor: inputs-for-sizing-and-cost
+    reviewed_sha256: e938a8401f5e5940384f7ae4ffe585e3b8a827f67c54653f9eecdc76673600af
+  review_inputs:
+    version: 2
+    sha256: a1debdb859be1c41b294b06e1b9fe7d9bcb61e9e7561c9fb00956f98a6df4b1f

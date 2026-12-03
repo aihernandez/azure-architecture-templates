@@ -1,0 +1,68 @@
+artifacts:
+  - id: DOC-INDEX
+    kind: index
+    path: README.md
+    status: draft
+    depends_on: [DOC-ARCH, DOC-DELIVERY, DOC-LIMITS, VIEW-FLOW]
+    source_ids: [SRC-BRIEF]
+  - id: DOC-ARCH
+    kind: architecture-design
+    path: docs/architecture.md
+    status: draft
+    context_revision: 1
+    source_ids: [SRC-BRIEF, SRC-PGVECTOR]
+    depends_on: [ADR-001]
+  - id: DOC-DECISION
+    kind: adr
+    path: decisions/001-retrieval-and-ingestion.md
+    status: draft
+    depends_on: [ADR-001]
+    source_ids: [SRC-BRIEF, SRC-PGVECTOR, SRC-SEARCH-LIMITS]
+  - id: DOC-DELIVERY
+    kind: deployment
+    path: docs/deployment.md
+    status: draft
+    depends_on: [IAC-BASIC, DOC-LIMITS]
+    source_ids: [SRC-PG-EXTENSION, SRC-MODEL-REGION, SRC-APP-NETWORK]
+  - id: DOC-LIMITS
+    kind: service-limits
+    path: docs/limits.md
+    status: draft
+    depends_on: []
+    source_ids: [SRC-APP-TIMEOUT, SRC-OPENAI-QUOTA, SRC-PGVECTOR, SRC-SEARCH-LIMITS, SRC-DI-LIMITS, SRC-EVENT-GRID, SRC-SERVICE-BUS]
+  - id: IAC-BASIC
+    kind: bicep-starter
+    path: infrastructure/bicep/main.bicep
+    status: draft
+    depends_on: [ADR-001, ASR-ISOLATION]
+    source_ids: [SRC-PG-EXTENSION, SRC-APP-NETWORK]
+  - id: IAC-PRIVATE-ENDPOINT
+    kind: bicep-module
+    path: infrastructure/bicep/modules/private-endpoint.bicep
+    status: draft
+    depends_on: []
+    source_ids: [SRC-PRIVATE-DNS]
+  - id: IAC-BASIC-PARAMETERS
+    kind: bicep-parameters
+    path: infrastructure/bicep/profiles/basic.example.bicepparam
+    status: draft
+    depends_on: [IAC-BASIC]
+    source_ids: [SRC-MODEL-REGION]
+  - id: VIEW-FLOW-MODEL
+    kind: diagram-model
+    path: diagrams/model.yaml
+    status: draft
+    depends_on: [DOC-ARCH]
+    source_ids: [SRC-BRIEF]
+  - id: VIEW-FLOW
+    kind: architecture-flow
+    path: assets/chat-flow.png
+    status: draft
+    depends_on: [VIEW-FLOW-MODEL]
+    source_ids: [SRC-AZURE-ICONS]
+  - id: VAL-BASIC-CONTRACT
+    kind: arm-contract-check
+    path: validation/check_basic_arm.py
+    status: draft
+    depends_on: [IAC-BASIC]
+    source_ids: []

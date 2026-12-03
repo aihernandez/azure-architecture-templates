@@ -1,0 +1,36 @@
+evidence:
+- id: EVD-BASIC-BICEP
+  kind: validation
+  status: passed
+  targets:
+  - IAC-BASIC
+  - IAC-PRIVATE-ENDPOINT
+  - IAC-BASIC-PARAMETERS
+  context_revision: 1
+  tool: Bicep CLI
+  tool_version: 0.48.1
+  command: bicep build infrastructure/bicep/main.bicep --outfile <temp>/main.json
+    && bicep build-params infrastructure/bicep/profiles/basic.example.bicepparam --stdout
+  executed_at: '2026-12-03T05:48:55.030634+00:00'
+  log_path: validation/bicep-evidence.txt
+  log_sha256: dbffd80492a5bf5e21263f0d4737d3ca7232e177c02aeaab6439c5c4990ba7b5
+  inputs:
+  - path: infrastructure/bicep/main.bicep
+    sha256: 370c81083dffc145a04c79f06a1b3b737f107591a57208140e1abbb433cc6542
+  - path: infrastructure/bicep/modules/private-endpoint.bicep
+    sha256: bced5c8c37fd85548cd76912db1fc4854acae806328c9208e8ed3116788cbaae
+  - path: infrastructure/bicep/profiles/basic.example.bicepparam
+    sha256: 7c5e71cc207aacb211e636ac394e207e725b43e69d6c135e18538b94b0e8f1d5
+  scope: local_provider_compilation
+  environment:
+    os: Windows PowerShell
+    parameters: Synthetic Entra input IDs
+- id: EVD-CLOUD-RUNTIME
+  kind: validation
+  status: not_run
+  targets:
+  - DOC-ARCH
+  - IAC-BASIC
+  context_revision: 1
+  inputs: []
+  scope: cloud_preview_and_runtime

@@ -1,5 +1,6 @@
 # Preserve byte-level source and evidence hashes across checkouts.
 * whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /enterprise-web-azure-app-service/** -text
+/enterprise-ai-chat-azure-app-service/** -text
 /react-identity-azure-container-apps/** -text
 /siniestros360-azure-aks/** -text

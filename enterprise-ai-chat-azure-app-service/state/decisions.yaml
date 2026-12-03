@@ -1,0 +1,14 @@
+decisions:
+  - id: ADR-001
+    title: Shared PostgreSQL and application-owned tools
+    status: proposed
+    addresses: [ASR-EVIDENCE, ASR-ISOLATION, ASR-FRESHNESS, ASR-OPERABILITY]
+    source_ids: [SRC-BRIEF, SRC-PGVECTOR, SRC-SEARCH-LIMITS]
+    alternatives:
+      - name: Shared PostgreSQL and application-hosted ingestion
+        tradeoffs: [Single operational baseline, Shared database capacity, Text PDF assumption]
+      - name: Dedicated document search and independently scaled ingestion
+        tradeoffs: [Dedicated retrieval and processing capacity, More services, Derived permission state]
+    chosen: Shared PostgreSQL and application-hosted ingestion
+    rationale: Basic exercises all three query mechanisms, with explicit benchmarks for each Recommended extension.
+    approval: null

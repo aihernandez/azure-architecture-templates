@@ -1,0 +1,13 @@
+{
+  "collection": "Azure Public Service Icons V25",
+  "url": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip",
+  "license": "https://learn.microsoft.com/en-us/azure/architecture/icons/#icon-terms",
+  "archive_sha256": "f293d99252b3638557dd08ccbff9f2529083473d39b373fb2af29a7200351339",
+  "embedded_icon_sha256": {
+    "10035-icon-service-App-Services.svg": "529d83fc80637a96b6d27f6cfac7536e1c5f9b1b67f58aef4e2e3d6f47fd4925",
+    "10230-icon-service-Users.svg": "7c08aa6365b41e7f0b74833bfd420f174081f6e90ba278e0c01cd988027eb3ca",
+    "03438-icon-service-Azure-OpenAI.svg": "4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad",
+    "10131-icon-service-Azure-Database-PostgreSQL-Server.svg": "8232e8ecfbd607ce3b54646199805a823646d71e552f9aa71e7a3952cde35620",
+    "10086-icon-service-Storage-Accounts.svg": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7"
+  }
+}

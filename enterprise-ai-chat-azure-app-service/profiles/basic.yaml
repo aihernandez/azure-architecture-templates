@@ -1,0 +1,19 @@
+id: basic
+description: Single-region infrastructure starter for a pilot with text PDFs and application-managed uploads.
+location: westus
+parameters:
+  app_service_sku: B1
+  postgres_sku: Standard_B2s
+  postgres_storage_gb: 32
+  document_storage_sku: Standard_LRS
+  embedding_dimensions: 1536
+assumptions:
+  hours_per_month: 730
+  peak_chat_turns: null
+  monthly_model_tokens: null
+  monthly_pdf_pages: null
+  monthly_outbound_gb: null
+  monthly_monitoring_gb: null
+tradeoffs:
+  - App Service and PostgreSQL capacity are shared across interactive and background work.
+  - The example region and compute sizes require capacity verification before use.

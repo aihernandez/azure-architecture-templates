@@ -1,0 +1,84 @@
+version: 1
+reviewer: Codex author review; owner acceptance remains pending
+reviewed_at: '2026-12-03T06:34:12.916288+00:00'
+inputs_sha256: 508d997a3a7d6234bc6b062813db0b92dbe58cc0625f8aca413e58e0b6a6615e
+scope:
+  artifact_ids:
+  - DOC-ARCH
+  - DOC-DECISION
+  - DOC-DELIVERY
+  - DOC-INDEX
+  - DOC-LIMITS
+  requirement_ids:
+  - REQ-ACCESS
+  - REQ-INDEX
+  - REQ-RETRIEVAL
+  decision_ids:
+  - ADR-001
+  view_ids:
+  - chat-flow
+checks:
+- criterion: coverage
+  outcome: pass
+  notes: PDF and business retrieval, typed tools, combined answers, authorized history
+    and index updates have design and acceptance locators.
+- criterion: mechanisms
+  outcome: pass
+  notes: Reviewed the combined contract and invoice turn, unauthorized retrieval and
+    download, and deletion followed by replay.
+- criterion: alternatives
+  outcome: pass
+  notes: Basic and the extension-oriented Recommended proposal keep a common workload
+    and security baseline. Each extension has a selection trigger.
+- criterion: consistency
+  outcome: pass
+  notes: Compared the README service tree with the Basic Bicep declarations and SQL
+    bootstrap. The Recommended tree places the document index inside the proposed
+    Azure AI Search service. The Basic diagram and infrastructure still describe private
+    data-plane connections and versioned model deployments. The README file tree was
+    compared with the on-disk project and the catalog link.
+- criterion: proportionality
+  outcome: pass
+  notes: The ADD owns runtime mechanisms; the ADR records rationale; delivery and
+    limits have separate audiences.
+- criterion: diagrams
+  outcome: pass
+  notes: Compared the rendered view with the Engine style reference. Corrected the
+    connector over the host title and inspected the final PNG.
+- criterion: acceptance
+  outcome: pass
+  notes: The four scenarios specify observable outcomes. Application, identity and
+    provider behavior remain unexecuted.
+findings:
+- id: FIND-CLOUD
+  severity: high
+  status: external
+  resolution: Verify model quota, authorization, private connectivity and ingestion
+    in the authorized target environment.
+requirements:
+- requirement_id: REQ-ACCESS
+  conclusion: 'Designed: server-derived scope, current-source permission checks, and
+    reauthorization for history and downloads.'
+- requirement_id: REQ-INDEX
+  conclusion: 'Designed: transactional outbox, durable leases, version checks and
+    bounded retries.'
+- requirement_id: REQ-RETRIEVAL
+  conclusion: 'Designed: three registered tools and a combined turn with source and
+    period verification.'
+documents:
+- artifact_id: DOC-ARCH
+  action: retain
+  rationale: Owns the runtime design and observable acceptance.
+- artifact_id: DOC-DECISION
+  action: retain
+  rationale: Records the retrieval and execution trade-offs.
+- artifact_id: DOC-DELIVERY
+  action: retain
+  rationale: Owns infrastructure inputs, bootstrap and provider gates.
+- artifact_id: DOC-INDEX
+  action: retain
+  rationale: Entry point with the file tree, Bicep resource hierarchy, service roles
+    and the main rendered view.
+- artifact_id: DOC-LIMITS
+  action: retain
+  rationale: Maps official service limits to application design and sizing.

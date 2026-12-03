@@ -1,0 +1,57 @@
+{
+  "renderer": "draw.io Desktop",
+  "views": {
+    "chat-flow": {
+      "model_sha256": "68bae89bbeb8c40189f9e6d30dc60c6a7fc44bc8c17106b74d765e6b412786f6",
+      "files": {
+        "diagrams/chat-flow.drawio": "3e78b12d808ef08d47065114f207fec5a8dac11878b2da4877917c523cb97876",
+        "assets/chat-flow.png": "cdffcca3113294e4650b74e7f63597507fee4d02e6f1fbf80486a8be015d11fe",
+        "assets/chat-flow.svg": "0a72d5912a9714e2ac81a2be9313e9d08e72d4666255c2a0de77118f26b72252"
+      },
+      "exports": [
+        {
+          "command": [
+            "draw.io",
+            "--export",
+            "--format",
+            "png",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "<temp>/chat-flow.png",
+            "diagrams/chat-flow.drawio",
+            "--scale",
+            "1.5",
+            "--border",
+            "20"
+          ],
+          "exit_code": 0,
+          "stdout": "diagrams/chat-flow.drawio -> <temp>/chat-flow.png",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "draw.io",
+            "--export",
+            "--format",
+            "svg",
+            "--embed-diagram",
+            "--theme",
+            "light",
+            "--disable-update",
+            "--output",
+            "<temp>/chat-flow.svg",
+            "diagrams/chat-flow.drawio",
+            "--embed-svg-images"
+          ],
+          "exit_code": 0,
+          "stdout": "diagrams/chat-flow.drawio -> <temp>/chat-flow.svg",
+          "stderr": "[13104:1202/235155.916:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\n[13104:1202/235155.916:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange."
+        }
+      ],
+      "executed_at": "2026-12-03T05:51:50.367833+00:00"
+    }
+  }
+}

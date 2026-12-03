@@ -1,0 +1,16 @@
+id: recommended
+description: Design options for the same workload when extraction, retrieval, or ingestion needs a dedicated tier.
+location: westus
+parameters:
+  document_intelligence_candidate_sku: S0
+assumptions:
+  hours_per_month: 730
+  peak_chat_turns: null
+  monthly_model_tokens: null
+  monthly_pdf_pages: null
+  monthly_outbound_gb: null
+  monthly_monitoring_gb: null
+tradeoffs:
+  - Enable OCR/layout for scanned or structured PDFs and Search for demonstrated ranking or isolation needs.
+  - Add Functions and Service Bus when measured indexing lag or interactive contention warrants independent scaling.
+  - Decide the exact SKUs and topology after measuring the common workload. This profile is a proposal.

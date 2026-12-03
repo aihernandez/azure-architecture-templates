@@ -1,0 +1,18 @@
+project_id: ARCH-AI-CHAT
+business_problem: Staff need one chat to ask questions about business PDFs, related records and current business values.
+business_goals:
+  - Return evidence-backed answers with source citations and authorized download links.
+  - Combine semantic retrieval and exact business operations in the same turn.
+actors: [Employee, Document publisher, Application operator]
+critical_flows: [PDF retrieval, Semantic business search, Live business tool call, Combined answer, Incremental indexing, Conversation access]
+known_constraints:
+  - ASP.NET Core and React on Azure with Bicep.
+  - PostgreSQL with pgvector for semantic business search.
+  - Per-user access control and current-source validation before model grounding.
+quality_priorities: [security, answer verifiability, freshness, operability]
+open_questions:
+  - Peak active turns, ingestion rates, PDF scan ratio and required indexing freshness.
+  - Permitted region and model deployment type, data residency and retention.
+  - Required availability, recovery objectives, latency and cost ceiling.
+origin: User brief and approved request to develop the architecture flow.
+status: draft
