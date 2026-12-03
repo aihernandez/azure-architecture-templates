@@ -1,0 +1,20 @@
+id: basic
+description: Lower service tiers. Cost baseline, not approval for production.
+location: eastus
+parameters:
+  name_prefix: archwebbas01
+  app_service_plan_sku: B1
+  sql_database_sku: Basic
+assumptions:
+  hours_per_month: 730
+  monthly_outbound_gb: null
+  monthly_monitoring_gb: null
+  sql_storage_gb: null
+  private_link_processed_gb: null
+  private_dns_queries: null
+  key_vault_operations: null
+tradeoffs:
+- Lower fixed resource tier; verify availability/limits for intended workload.
+- Private SQL/Key Vault access and Entra token authentication configured; cloud behavior
+  not yet observed.
+- Single-region baseline; service tier is an illustration, not an SLO guarantee.

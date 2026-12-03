@@ -1,0 +1,49 @@
+project_id: ARCH-WEB
+context_revision: 2
+requirements_status: proposed
+notice: Owner review required; these are reference acceptance proposals, not confirmed customer SLOs.
+scenarios:
+  - id: SCN-AUTH
+    asr: ASR-SECURITY
+    stimulus: Request an application API without a token, with an expired token, or with a token for another tenant or audience.
+    response_measure: All requests return HTTP 401; a valid authorized token reaches the application. Application business authorization must separately reject missing roles.
+    method: HTTP probes after deploying an actual application and configuring the Entra registration.
+    status: not_run
+  - id: SCN-PRIVATE-DATA
+    asr: ASR-SECURITY
+    stimulus: Resolve SQL and Key Vault hostnames from the integrated application network and attempt connections.
+    response_measure: DNS resolves to private endpoint IPs; SQL SELECT 1 succeeds with managed identity after bootstrap; a designated test secret can be read through the vault role. Public SQL and vault access are denied.
+    method: Application-host probes and control-plane configuration inspection; record sanitized logs.
+    status: not_run
+  - id: SCN-LEAST-PRIVILEGE
+    asr: ASR-SECURITY
+    stimulus: Application identity tries schema modification or access outside the designated application schema.
+    response_measure: Unauthorized DDL and unrelated data access fail; approved stored procedures in schema app succeed.
+    method: Data-plane negative and positive probes after bootstrap and reviewed schema migration.
+    status: not_run
+  - id: SCN-IAC
+    asr: ASR-MAINTAINABILITY
+    stimulus: Compile both profiles from the same source revision.
+    response_measure: Terraform fmt and validate plus Bicep main/profile builds exit 0; canonical profile bindings match in both dialects.
+    method: tools/verify_iac.py; state/evidence.yaml records actual results separately.
+    status: planned
+  - id: SCN-COST
+    asr: ASR-COST
+    stimulus: Produce a quote for each profile from confirmed usage inputs.
+    response_measure: Every manifest cost component covered, exact profile/region/currency match, estimator output and human review linked by hashes.
+    method: Owner Azure Cost Estimator 1.0.0; complete usage and meter mapping plus real human review pending.
+    status: not_run
+  - id: SCN-RECOVERY
+    asr: ASR-RELIABILITY
+    stimulus: Restore an isolated copy of application data and recover service after a simulated failure.
+    response_measure: Record elapsed restoration time, latest recovered transaction and data loss; compare against owner-approved RTO/RPO before acceptance.
+    targets: {rto_minutes: null, rpo_minutes: null, availability_percent: null}
+    method: Authorized restore exercise; no pass until targets are confirmed.
+    status: not_run
+  - id: SCN-LOAD
+    asr: ASR-RELIABILITY
+    stimulus: Run the owner-defined request mix against each deployed profile.
+    response_measure: Record request rate, concurrency, duration, p95 latency, error rate, database utilization and saturation; compare against approved thresholds.
+    targets: {concurrency: null, duration_minutes: null, p95_ms: null, error_percent: null}
+    method: Load test after real application, workload and targets exist.
+    status: not_run

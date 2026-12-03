@@ -1,0 +1,19 @@
+artifacts:
+  - { id: DOC-INDEX, path: README.md, kind: index, status: draft, depends_on: [DOC-ADD, DOC-DEPLOY, DOC-C4-CONTEXT, DOC-C4-CONTAINERS, DOC-C4-COMPONENTS], source_ids: [SRC-OWNER, SRC-REACT] }
+  - { id: DOC-ADD, path: docs/architecture-design.md, kind: architecture_design, status: draft, depends_on: [ASR-REACT-ORIGIN, ASR-REACT-IDENTITY, ASR-REACT-REPLICAS], source_ids: [SRC-REACT, SRC-ENGINE, SRC-AFD] }
+  - { id: DOC-DEPLOY, path: docs/deployment-guide.md, kind: deployment_guide, status: draft, depends_on: [DOC-ADD, IAC-ROOT], source_ids: [SRC-REACT, SRC-AFD, SRC-ACS] }
+  - { id: DOC-VALIDATION, path: validation/README.md, kind: validation_plan, status: draft, depends_on: [DOC-ADD, IAC-ROOT], source_ids: [SRC-ENGINE] }
+  - { id: DOC-DIAGRAM, path: diagrams/deployment.drawio, kind: deployment_diagram, status: draft, depends_on: [DOC-ADD], source_ids: [SRC-REACT, SRC-ENGINE, SRC-ICONS] }
+  - { id: DOC-C4-CONTEXT, path: diagrams/c4-context.drawio, kind: c4_diagram_source, status: draft, depends_on: [DOC-ADD], source_ids: [SRC-REACT, SRC-ENGINE] }
+  - { id: DOC-C4-CONTAINERS, path: diagrams/c4-containers.drawio, kind: c4_diagram_source, status: draft, depends_on: [DOC-ADD, DOC-C4-CONTEXT], source_ids: [SRC-REACT, SRC-ENGINE, SRC-ICONS] }
+  - { id: DOC-C4-COMPONENTS, path: diagrams/c4-components.drawio, kind: c4_diagram_source, status: draft, depends_on: [DOC-ADD, DOC-C4-CONTAINERS], source_ids: [SRC-REACT, SRC-ENGINE] }
+  - { id: DOC-DIAGRAM-REVIEW, path: diagrams/review.md, kind: review, status: draft, depends_on: [DOC-DIAGRAM], source_ids: [SRC-ENGINE, SRC-ICONS] }
+  - { id: DOC-MANIFEST, path: infrastructure/manifest.yaml, kind: infrastructure_manifest, status: draft, depends_on: [DOC-ADD, IAC-ROOT], source_ids: [SRC-REACT, SRC-ENGINE] }
+  - { id: IAC-ROOT, path: infrastructure/bicep/main.bicep, kind: bicep, status: draft, depends_on: [DOC-ADD, IAC-APPS, IAC-DATA, IAC-ACCESS, IAC-EDGE], source_ids: [SRC-REACT, SRC-ACS] }
+  - { id: IAC-APPS, path: infrastructure/bicep/modules/apps.bicep, kind: bicep, status: draft, depends_on: [ASR-REACT-ORIGIN, ASR-REACT-REPLICAS], source_ids: [SRC-REACT, SRC-AFD] }
+  - { id: IAC-DATA, path: infrastructure/bicep/modules/data.bicep, kind: bicep, status: draft, depends_on: [ASR-REACT-IDENTITY, ASR-REACT-REPLICAS], source_ids: [SRC-REACT, SRC-SQL-PRIVATE-DNS] }
+  - { id: IAC-ACCESS, path: infrastructure/bicep/modules/access.bicep, kind: bicep, status: draft, depends_on: [ASR-REACT-IDENTITY], source_ids: [SRC-REACT, SRC-ACS] }
+  - { id: IAC-EDGE, path: infrastructure/bicep/modules/edge.bicep, kind: bicep, status: draft, depends_on: [ASR-REACT-ORIGIN], source_ids: [SRC-AFD, SRC-AFD-ROUTING] }
+  - { id: IAC-PARAMS-BASE, path: infrastructure/bicep/profiles/example.bicepparam, kind: bicep_parameters, status: draft, depends_on: [IAC-ROOT], source_ids: [SRC-OWNER] }
+  - { id: IAC-PARAMS-APPS, path: infrastructure/bicep/profiles/workloads.example.bicepparam, kind: bicep_parameters, status: draft, depends_on: [IAC-ROOT], source_ids: [SRC-OWNER] }
+  - { id: CHECK-ARM-CONTRACT, path: validation/check_arm.py, kind: validation_check, status: draft, depends_on: [IAC-ROOT, ASR-REACT-ORIGIN, ASR-REACT-REPLICAS], source_ids: [SRC-REACT, SRC-AFD-ROUTING, SRC-SQL-PRIVATE-DNS] }

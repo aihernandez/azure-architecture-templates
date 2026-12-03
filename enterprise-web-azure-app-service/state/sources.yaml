@@ -1,0 +1,92 @@
+sources:
+- id: SRC-PROJECT-BRIEF
+  kind: project_input
+  title: Authored Enterprise Web illustrative intake
+  url: null
+  version: '1'
+  license_state: open
+  access: public
+  locator_status: verified
+  notes: Repo-local intake.yaml, an example; not a customer statement.
+- id: SRC-MADR
+  kind: template
+  title: MADR 4.0 template reference
+  url: https://github.com/adr/madr/tree/4.0.0/template
+  version: 4.0.0
+  license_state: open
+  access: public
+  locator_status: verified
+- id: SRC-ARC42
+  kind: framework
+  title: arc42 Architecture Documentation
+  url: https://arc42.org/download/
+  version: null
+  license_state: needs_review
+  access: public
+  locator_status: verified
+- id: SRC-AZURE-WAF
+  kind: framework
+  title: Azure Well-Architected
+  url: https://learn.microsoft.com/en-us/azure/well-architected/
+  version: null
+  license_state: reference_only
+  access: public
+  locator_status: verified
+- id: SRC-AZURERM-481
+  kind: technical_reference
+  title: AzureRM Linux Web App and SQL provider contracts
+  url: https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/v4.81.0/website/docs/r/linux_web_app.html.markdown
+  version: 4.81.0
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: 'Arguments Reference: auth_settings_v2 and virtual_network_subnet_id; companion
+    mssql_server contract azuread_administrator'
+- id: SRC-MS-VNET
+  kind: technical_reference
+  title: App Service VNet integration prerequisites
+  url: https://learn.microsoft.com/en-us/azure/app-service/configure-vnet-integration-enable
+  version: accessed-2026-10-26
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: 'Prerequisites: dedicated subnet, region and delegation'
+- id: SRC-MS-SQL
+  kind: technical_reference
+  title: SQL server ARM contract
+  url: https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/2023-08-01/servers
+  version: '2023-08-01'
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: 'ServerExternalAdministrator: azureADOnlyAuthentication, Group principal,
+    sid and tenantId'
+- id: SRC-MS-APP-AUTH
+  kind: technical_reference
+  title: App Service Entra authentication
+  url: https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-microsoft
+  version: accessed-2026-10-26
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: Application registration and allowed token audiences
+- id: SRC-MS-SQL-USER
+  kind: technical_reference
+  title: SQL contained Entra user provisioning
+  url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql?view=sql-server-ver17
+  version: accessed-2026-10-26
+  license_state: reference_only
+  access: public
+  locator_status: verified
+  notes: 'Example K: client ID for service principal/managed identity, SID and TYPE;
+    no directory validation'
+- id: SRC-OWNER-ESTIMATOR
+  kind: tool
+  title: Owner Azure Cost Estimator
+  url: https://prices.azure.com/api/retail/prices
+  version: 1.0.0
+  license_state: reference_only
+  access: private
+  locator_status: verified
+  notes: Owner local kit pinned at integrations/azure-cost-estimator/source-lock.json;
+    skill/methodology/schema/scripts inspected and discovery/retail_quote executed

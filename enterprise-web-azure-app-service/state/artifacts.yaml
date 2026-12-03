@@ -1,0 +1,675 @@
+artifacts:
+- id: DOC-VISION
+  path: docs/architecture-vision.md
+  kind: architecture_vision
+  status: draft
+  depends_on:
+  - ASR-SECURITY
+  - ASR-COST
+  template_id: TPL-ADD
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-ADD
+  path: docs/architecture-design.md
+  kind: architecture_design
+  status: draft
+  depends_on:
+  - ASR-MAINTAINABILITY
+  - ASR-SECURITY
+  - ASR-RELIABILITY
+  - ADR-001
+  - ADR-002
+  template_id: TPL-ADD
+  source_ids:
+  - SRC-ARC42
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-ALTERNATIVES
+  path: docs/alternatives.md
+  kind: architecture_evaluation
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-COST
+  - ASR-MAINTAINABILITY
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-ADR-001
+  path: decisions/0001-hosting.md
+  kind: architecture_decision
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-COST
+  - ASR-MAINTAINABILITY
+  template_id: TPL-ADR
+  source_ids:
+  - SRC-MADR
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-DIAGRAM
+  path: diagrams/c4-containers.drawio
+  kind: c4_diagram_source
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-SECURITY
+  template_id: TPL-C4
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-IAC-TF
+  path: infrastructure/terraform/main.tf
+  kind: terraform
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-SECURITY
+  - ASR-COST
+  - DOC-MANIFEST
+  - ASR-RELIABILITY
+  - DOC-TF-VARIABLES
+  - DOC-TF-VERSIONS
+  - DOC-TF-BASIC
+  - DOC-TF-RECOMMENDED
+  - DOC-TF-NETWORK
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  - SRC-AZURERM-481
+  - SRC-MS-VNET
+  - SRC-MS-SQL
+  - SRC-MS-APP-AUTH
+  - SRC-MS-SQL-USER
+  context_revision: 2
+- id: DOC-IAC-BICEP
+  path: infrastructure/bicep/main.bicep
+  kind: bicep
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-SECURITY
+  - ASR-COST
+  - DOC-MANIFEST
+  - ASR-RELIABILITY
+  - DOC-BICEP-BASIC
+  - DOC-BICEP-RECOMMENDED
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  - SRC-AZURERM-481
+  - SRC-MS-VNET
+  - SRC-MS-SQL
+  - SRC-MS-APP-AUTH
+  - SRC-MS-SQL-USER
+  context_revision: 2
+- id: DOC-COST
+  path: docs/cost-comparison.md
+  kind: cost_analysis
+  status: draft
+  depends_on:
+  - ASR-COST
+  - ASR-RELIABILITY
+  - ADR-001
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  - DOC-COST-BASIC
+  - DOC-COST-RECOMMENDED
+  - DOC-APP-QUOTE-BASIC
+  - DOC-APP-QUOTE-RECOMMENDED
+  - DOC-EST-READINESS-BASIC
+  - DOC-EST-READINESS-RECOMMENDED
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-SECURITY
+  path: docs/security-assessment.md
+  kind: security_assessment
+  status: draft
+  depends_on:
+  - ASR-SECURITY
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  - ADR-002
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  - SRC-AZURERM-481
+  - SRC-MS-VNET
+  - SRC-MS-SQL
+  - SRC-MS-APP-AUTH
+  - SRC-MS-SQL-USER
+  context_revision: 2
+- id: DOC-RELIABILITY
+  path: docs/reliability-plan.md
+  kind: reliability_plan
+  status: draft
+  depends_on:
+  - ASR-RELIABILITY
+  - ADR-001
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-DEPLOYMENT
+  path: docs/deployment-guide.md
+  kind: deployment_guide
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  - ASR-SECURITY
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-OPERATIONS
+  path: docs/operations-runbook.md
+  kind: operations_runbook
+  status: draft
+  depends_on:
+  - ASR-RELIABILITY
+  - DOC-DEPLOYMENT
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-VALIDATION
+  path: validation/README.md
+  kind: testing_evidence
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  - DOC-COST
+  - DOC-SCENARIOS
+  - DOC-PARITY
+  template_id: null
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-MANIFEST
+  path: infrastructure/manifest.yaml
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-SECURITY
+  - ASR-COST
+  - ASR-RELIABILITY
+  - ADR-002
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-VERSIONS
+  path: infrastructure/terraform/versions.tf
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-MANIFEST
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-VARIABLES
+  path: infrastructure/terraform/variables.tf
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-MANIFEST
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-LOCK
+  path: infrastructure/terraform/.terraform.lock.hcl
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-TF-VERSIONS
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-PARITY
+  path: validation/iac-parity.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  - ADR-002
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-CONTEXT-DIAGRAM
+  path: diagrams/c4-context.drawio
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-SECURITY
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-PROFILE-BASIC
+  path: profiles/basic.yaml
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-COST
+  - ASR-RELIABILITY
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-BASIC
+  path: infrastructure/terraform/profiles/basic.tfvars
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-BICEP-BASIC
+  path: infrastructure/bicep/profiles/basic.bicepparam
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-COST-BASIC
+  path: costs/inputs/basic.yaml
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-MANIFEST
+  - DOC-PROFILE-BASIC
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-COST-EXPORT-BASIC
+  path: costs/generated/basic.internal-request.json
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-BASIC
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-PROFILE-RECOMMENDED
+  path: profiles/recommended.yaml
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - ADR-001
+  - ASR-COST
+  - ASR-RELIABILITY
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-RECOMMENDED
+  path: infrastructure/terraform/profiles/recommended.tfvars
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-BICEP-RECOMMENDED
+  path: infrastructure/bicep/profiles/recommended.bicepparam
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-COST-RECOMMENDED
+  path: costs/inputs/recommended.yaml
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-MANIFEST
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-COST-EXPORT-RECOMMENDED
+  path: costs/generated/recommended.internal-request.json
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-RECOMMENDED
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-NETWORK
+  path: infrastructure/terraform/network.tf
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-MANIFEST
+  - ASR-SECURITY
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  - SRC-AZURERM-481
+  - SRC-MS-VNET
+  - SRC-MS-SQL
+  - SRC-MS-APP-AUTH
+  - SRC-MS-SQL-USER
+  context_revision: 2
+- id: DOC-TF-OUTPUTS
+  path: infrastructure/terraform/outputs.tf
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-SCENARIOS
+  path: validation/scenarios.yaml
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - ASR-SECURITY
+  - ASR-RELIABILITY
+  - ASR-COST
+  - ASR-MAINTAINABILITY
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-SQL-BOOTSTRAP
+  path: infrastructure/sql/bootstrap.sql
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  - ASR-SECURITY
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  - SRC-AZURERM-481
+  - SRC-MS-VNET
+  - SRC-MS-SQL
+  - SRC-MS-APP-AUTH
+  - SRC-MS-SQL-USER
+  context_revision: 2
+- id: DOC-ADR-002
+  path: decisions/0002-private-connectivity-identity.md
+  kind: architecture_artifact
+  status: draft
+  depends_on:
+  - ADR-002
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-DEPLOY-DIAGRAM
+  path: diagrams/deployment.mmd
+  kind: architecture_artifact
+  status: draft
+  depends_on:
+  - ADR-002
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-DISCOVERY-APP-BASIC
+  path: costs/discovery/app-basic.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-APP-RECOMMENDED
+  path: costs/discovery/app-recommended.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-BANDWIDTH
+  path: costs/discovery/bandwidth.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-LOGS
+  path: costs/discovery/logs.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-PRIVATE-DNS
+  path: costs/discovery/private-dns.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-PRIVATE-LINK
+  path: costs/discovery/private-link.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-SQL-BASIC
+  path: costs/discovery/sql-basic.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-SQL-RECOMMENDED
+  path: costs/discovery/sql-recommended.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-DISCOVERY-VAULT
+  path: costs/discovery/vault.json
+  kind: price_discovery
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-EST-REQUEST-BASIC
+  path: costs/generated/basic.estimator-request.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-BASIC
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-EST-READINESS-BASIC
+  path: costs/generated/basic.estimator-readiness.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-EST-REQUEST-BASIC
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-APP-REQUEST-BASIC
+  path: costs/generated/basic.app-plan-only.request.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-BASIC
+  - DOC-DISCOVERY-APP-BASIC
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-APP-QUOTE-BASIC
+  path: costs/quotes/basic.app-plan-only.DRAFT.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-APP-REQUEST-BASIC
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-APP-PRICE-EVIDENCE-BASIC
+  path: costs/quotes/basic.app-plan-only.evidence.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-APP-REQUEST-BASIC
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-EST-REQUEST-RECOMMENDED
+  path: costs/generated/recommended.estimator-request.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-EST-READINESS-RECOMMENDED
+  path: costs/generated/recommended.estimator-readiness.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-EST-REQUEST-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-APP-REQUEST-RECOMMENDED
+  path: costs/generated/recommended.app-plan-only.request.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-RECOMMENDED
+  - DOC-DISCOVERY-APP-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-APP-QUOTE-RECOMMENDED
+  path: costs/quotes/recommended.app-plan-only.DRAFT.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-APP-REQUEST-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-APP-PRICE-EVIDENCE-RECOMMENDED
+  path: costs/quotes/recommended.app-plan-only.evidence.json
+  kind: cost_artifact
+  status: draft
+  depends_on:
+  - DOC-APP-REQUEST-RECOMMENDED
+  source_ids:
+  - SRC-OWNER-ESTIMATOR
+  context_revision: 2
+- id: DOC-REF-README
+  path: README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-ADD
+  - DOC-VALIDATION
+  - DOC-CONTEXT-DIAGRAM
+  - DOC-DIAGRAM
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-PROFILES-README
+  path: profiles/README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-PROFILE-BASIC
+  - DOC-PROFILE-RECOMMENDED
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-INFRA-README
+  path: infrastructure/README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  - DOC-IAC-BICEP
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-TF-README
+  path: infrastructure/terraform/README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-IAC-TF
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-BICEP-README
+  path: infrastructure/bicep/README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-IAC-BICEP
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-COST-README
+  path: costs/README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-COST
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2
+- id: DOC-GENERATED-README
+  path: costs/generated/README.md
+  kind: supporting_artifact
+  status: draft
+  depends_on:
+  - DOC-COST-EXPORT-BASIC
+  - DOC-COST-EXPORT-RECOMMENDED
+  source_ids:
+  - SRC-PROJECT-BRIEF
+  context_revision: 2

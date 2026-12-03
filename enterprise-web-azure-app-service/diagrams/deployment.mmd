@@ -1,0 +1,14 @@
+flowchart LR
+    U[Internet client] -->|HTTPS and Entra token| APP[Linux App Service]
+    subgraph VNET[10.42.0.0/16]
+        INT[Delegated integration subnet /26]
+        PE[Private endpoint subnet /27]
+        DNS[Private SQL and vault DNS zones linked to VNet]
+        INT --> PE
+    end
+    APP --> INT
+    PE --> SQL[(SQL - public access disabled)]
+    PE --> KV[Key Vault - public access disabled]
+    APP --> AI[Application Insights]
+    AI --> LOG[Log Analytics]
+    FD[Optional Front Door/WAF - not implemented] -. future decision .-> APP

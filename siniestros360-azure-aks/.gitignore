@@ -1,0 +1,14 @@
+.local/
+**/.terraform/
+**/__pycache__/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfbackend
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+*.pfx
+*.p12
+*.pem

@@ -1,0 +1,85 @@
+{
+  "project_id": "ARCH-WEB",
+  "profile": "basic",
+  "status": "unpriced",
+  "currency": "USD",
+  "region": "eastus",
+  "quote_ref": null,
+  "assumptions": {
+    "hours_per_month": 730,
+    "monthly_outbound_gb": null,
+    "monthly_monitoring_gb": null,
+    "key_vault_operations": null,
+    "sql_storage_gb": null,
+    "pricing_date": null,
+    "private_link_processed_gb": null,
+    "private_dns_queries": null
+  },
+  "resources": [
+    {
+      "id": "COST-WEB-PLAN",
+      "service": "azure-app-service-plan",
+      "sku": "B1",
+      "units": 1,
+      "usage": {
+        "hours_per_month": 730
+      }
+    },
+    {
+      "id": "COST-SQL-DB",
+      "service": "azure-sql-database",
+      "sku": "Basic",
+      "units": 1,
+      "usage": {
+        "hours_per_month": 730,
+        "storage_gb": null
+      }
+    },
+    {
+      "id": "COST-LOG",
+      "service": "azure-monitor-log-analytics",
+      "sku": "PerGB2018",
+      "units": 1,
+      "usage": {
+        "monthly_ingest_gb": null
+      }
+    },
+    {
+      "id": "COST-KV",
+      "service": "azure-key-vault",
+      "sku": "standard",
+      "units": 1,
+      "usage": {
+        "operations_per_month": null
+      }
+    },
+    {
+      "id": "COST-PRIVATE-ENDPOINTS",
+      "service": "azure-private-link",
+      "sku": "private-endpoint",
+      "units": 2,
+      "usage": {
+        "hours_per_month": 730,
+        "processed_gb": null
+      }
+    },
+    {
+      "id": "COST-PRIVATE-DNS",
+      "service": "azure-private-dns",
+      "sku": "private-zone",
+      "units": 2,
+      "usage": {
+        "queries_per_month": null
+      }
+    },
+    {
+      "id": "COST-EGRESS",
+      "service": "azure-bandwidth",
+      "sku": "internet-egress",
+      "units": 1,
+      "usage": {
+        "monthly_outbound_gb": null
+      }
+    }
+  ]
+}

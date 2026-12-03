@@ -1,0 +1,33 @@
+@baseUrl = http://127.0.0.1:5087
+@demoKey = {{$processEnv LDI_BFF_KEY}}
+@session = {{$processEnv LDI_DEMO_SESSION}}
+
+### Health
+GET {{baseUrl}}/healthz
+
+### Storage readiness
+GET {{baseUrl}}/readyz
+
+### OpenAPI (Development)
+GET {{baseUrl}}/openapi/v1.json
+
+### Catalogue
+GET {{baseUrl}}/api/v1/micasa/candidates
+X-Ldi-Bff-Key: {{demoKey}}
+
+### Save a comparison
+# @name saveReport
+POST {{baseUrl}}/api/v1/micasa/reports
+X-Ldi-Bff-Key: {{demoKey}}
+X-Ldi-Session: {{session}}
+Content-Type: application/json
+
+{
+  "candidateIds": ["casa-parque", "casa-estacion"],
+  "scenario": "laboral"
+}
+
+### Reopen with the same session identifier used in the request above
+GET {{baseUrl}}/api/v1/micasa/reports/{{saveReport.response.body.$.id}}
+X-Ldi-Bff-Key: {{demoKey}}
+X-Ldi-Session: {{session}}

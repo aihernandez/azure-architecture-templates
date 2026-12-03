@@ -1,0 +1,46 @@
+sequenceDiagram
+    actor U as Customer
+    participant B as Site BFF (one of three)
+    participant A as Modular API
+    participant W as Worker
+    participant D as Job and credit ledger
+    participant P as Authorized provider
+    participant C as Deterministic calculation
+    participant L as Explanation
+    Note over B,D: Geocode within authorized bounds if needed. Resolve the location before enrichment or settlement.
+    U->>B: Submit intent with resolved location, conditions, and site session
+    B->>A: Forward delegated token and idempotency key
+    A->>D: Validate and persist job and reservation under policy
+    D-->>A: Confirm durable commit
+    A-->>B: Return 202 and job reference
+    B-->>U: Confirm job acceptance
+    W->>D: Acquire lease and record attempt
+    W->>P: Invoke authorized operation and track attempt
+    alt Evidence is sufficient and authorized
+        P-->>W: Return data, metadata, and limits
+        W->>C: Supply versioned inputs and method
+        C-->>W: Return metrics and gaps
+        W->>D: Persist private immutable calculation snapshot
+        D-->>W: Return durable identity and fingerprint before publication
+        W->>L: Request snapshot-based explanation if required
+        L-->>W: Return authorized explanation or explicit failure
+        alt Result meets the required minimum
+            W->>D: Commit version, status, and local credit settlement
+        else Required capability unavailable
+            W->>D: Record partial state without final settlement
+        end
+    else Failure, ambiguity, or insufficient evidence
+        W->>D: Persist explicit status and reconcile or release reservation
+    end
+    U->>B: Check status
+    B->>A: Request authorized read
+    A->>D: Read status and gaps
+    D-->>A: Return persisted status
+    A-->>B: Return status and limitations
+    B-->>U: Show progress or result
+    U->>B: Reopen a version
+    B->>A: Read with owner and product permissions
+    A->>D: Read authorized snapshot
+    D-->>A: Return the same committed version
+    A-->>B: Return authorized DTO
+    B-->>U: Show report from stored evidence

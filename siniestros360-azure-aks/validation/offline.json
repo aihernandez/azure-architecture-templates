@@ -1,0 +1,302 @@
+{
+  "checked_at_utc": "2026-12-03T00:22:09.118179+00:00",
+  "scope": "Local syntax/provider schemas and mocked plans only; no real Azure plan/apply or image build.",
+  "checks": [
+    {
+      "directory": "infrastructure/terraform/azure",
+      "command": [
+        "terraform.exe",
+        "fmt",
+        "-check",
+        "-recursive"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": ".",
+      "command": [
+        "python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "infrastructure/scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/bootstrap",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/bootstrap",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/bootstrap",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/platform",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/platform",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/platform",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/tenant",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/tenant",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/identity",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/identity",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/regional-data",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/regional-data",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/regional-data",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/workloads",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/workloads",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/workloads",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/edge",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/edge",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/edge",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/regional",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/regional",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/regional",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/identity",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/identity",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/identity",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/edge",
+      "command": [
+        "terraform.exe",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/edge",
+      "command": [
+        "terraform.exe",
+        "validate",
+        "-no-color"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "infrastructure/terraform/azure/modules/edge",
+      "command": [
+        "terraform.exe",
+        "test",
+        "-no-color"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

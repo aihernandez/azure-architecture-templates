@@ -1,0 +1,14 @@
+project_id: ARCH-REACT-IDENTITY
+status: user_confirmed
+origin: Owner request and the existing React starter Azure design
+business_problem: Reuse a documented Azure deployment for the React and ASP.NET Core Identity starter.
+business_goals:
+  - Provision one parameterized environment with Bicep.
+  - Preserve the starter's identity and same-origin deployment contract.
+known_constraints:
+  - Azure Container Apps with Front Door Premium is the topology supplied by the starter.
+  - Infrastructure changes go in the architecture catalog with Architecture Engine records.
+  - Only Bicep is in scope for infrastructure as code.
+open_questions:
+  - Confirm environment location, SKU, proxy addresses, DNS and subnet allocation.
+  - Confirm traffic, budget, availability and recovery objectives before deployment.

@@ -1,0 +1,56 @@
+# Local credentials, configuration, Terraform state, and plans
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.tfbackend
+!/enterprise-web-azure-app-service/infrastructure/terraform/profiles/basic.tfvars
+!/enterprise-web-azure-app-service/infrastructure/terraform/profiles/recommended.tfvars
+.terraform/
+.local/
+
+# Generated application and tool output
+node_modules/
+.next/
+bin/
+obj/
+__pycache__/
+.cache/
+.reports/
+*.tsbuildinfo
+*.log
+*.zip
+
+# Local-only source material, work logs, and snapshots
+/location-decision-intelligence-azure-container-apps/*
+!/location-decision-intelligence-azure-container-apps/README.md
+!/location-decision-intelligence-azure-container-apps/platform/
+!/location-decision-intelligence-azure-container-apps/demo/
+/location-decision-intelligence-azure-container-apps/demo/*
+!/location-decision-intelligence-azure-container-apps/demo/assets/
+!/location-decision-intelligence-azure-container-apps/demo/diagrams/
+/location-decision-intelligence-azure-container-apps/demo/assets/risk-map.png
+/location-decision-intelligence-azure-container-apps/demo/diagrams/previews/
+/location-decision-intelligence-azure-container-apps/demo/diagrams/render-manifest.json
+/location-decision-intelligence-azure-container-apps/demo/diagrams/model.yaml
+/location-decision-intelligence-azure-container-apps/demo/diagrams/azure-icons-provenance.json
+/react-identity-azure-container-apps/diagrams/render-manifest.json
+/location-decision-intelligence-azure-container-apps/demo/AGENTS.md
+/location-decision-intelligence-azure-container-apps/AGENTS.md
+
+# Reviewed, portable validation receipts
+!/enterprise-web-azure-app-service/evidence/evd-bicep-local.log
+!/enterprise-web-azure-app-service/evidence/evd-tf-local.log
+!/enterprise-web-azure-app-service/evidence/price-basic.log
+!/enterprise-web-azure-app-service/evidence/price-recommended.log
+!/react-identity-azure-container-apps/evidence/arm-contract.log
+!/react-identity-azure-container-apps/evidence/bicep.log

@@ -1,0 +1,5 @@
+id: ARCH-REACT-IDENTITY
+name: React and ASP.NET Core Identity on Azure Container Apps
+category: deployment-template
+status: draft
+description: Reusable Bicep template for the local React and Identity starter.

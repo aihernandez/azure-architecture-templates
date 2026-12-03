@@ -1,0 +1,34 @@
+flowchart TB
+    subgraph layout_top[" "]
+            entry["API / Worker host<br/>[Container]<br/>Composes contracts"]
+    end
+    subgraph layout_center[" "]
+        subgraph boundary_components["Vertical slices within each module; logical CQRS"]
+            casa["MiCasa<br/>[Component]<br/>Routines and suitability"]
+            negocio["MiNegocio<br/>[Component]<br/>Business type and opportunity"]
+            inversion["MiInversion<br/>[Component]<br/>Income and scenarios"]
+            platform["Platform<br/>[Component]<br/>Permissions, jobs, and credits"]
+            core["Core<br/>[Component]<br/>Geography and evidence"]
+            adapters["Integrations<br/>[Component]<br/>Provider ports"]
+            reporting["Reporting<br/>[Component]<br/>Versions and DTOs"]
+        end
+    end
+    subgraph layout_bottom[" "]
+            db["PostgreSQL<br/>[Data Store]<br/>Schemas and transaction"]
+            external["Data sources / LLM<br/>[External System]<br/>Allowed operations"]
+    end
+    entry -->|"Calls use case"| casa
+    entry -->|"Calls use case"| negocio
+    entry -->|"Calls use case"| inversion
+    casa -->|"Uses a module contract"| core
+    negocio -->|"Uses a module contract"| core
+    inversion -->|"Uses a module contract"| core
+    entry -->|"Coordinates identity and jobs"| platform
+    core -->|"Requests capability through a port"| adapters
+    platform -->|"Commits state and ledger"| db
+    platform -->|"Finalizes a version through its contract"| reporting
+    reporting -->|"Persists metadata / projects DTO"| db
+    adapters -->|"Adapts external data and rights"| external
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

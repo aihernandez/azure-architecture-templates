@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "project": "ARCH-WEB",
+  "scenario": "Recomendado",
+  "currency": "USD",
+  "expected_services": [
+    "COST-WEB-PLAN",
+    "COST-SQL-DB",
+    "COST-LOG",
+    "COST-KV",
+    "COST-PRIVATE-ENDPOINTS",
+    "COST-PRIVATE-DNS",
+    "COST-EGRESS"
+  ],
+  "resources": [
+    {
+      "id": "COST-WEB-PLAN",
+      "name": "COST-WEB-PLAN",
+      "service_name": "Azure App Service",
+      "region": "eastus",
+      "sku_description": "P1v3",
+      "quantity": 1,
+      "meters": []
+    },
+    {
+      "id": "COST-SQL-DB",
+      "name": "COST-SQL-DB",
+      "service_name": "SQL Database",
+      "region": "eastus",
+      "sku_description": "S0",
+      "quantity": 1,
+      "meters": []
+    },
+    {
+      "id": "COST-LOG",
+      "name": "COST-LOG",
+      "service_name": "Log Analytics",
+      "region": "eastus",
+      "sku_description": "PerGB2018",
+      "quantity": 1,
+      "meters": []
+    },
+    {
+      "id": "COST-KV",
+      "name": "COST-KV",
+      "service_name": "Key Vault",
+      "region": "eastus",
+      "sku_description": "standard",
+      "quantity": 1,
+      "meters": []
+    },
+    {
+      "id": "COST-PRIVATE-ENDPOINTS",
+      "name": "COST-PRIVATE-ENDPOINTS",
+      "service_name": "Virtual Network",
+      "region": "eastus",
+      "sku_description": "private-endpoint",
+      "quantity": 2,
+      "meters": []
+    },
+    {
+      "id": "COST-PRIVATE-DNS",
+      "name": "COST-PRIVATE-DNS",
+      "service_name": "Azure DNS",
+      "region": "eastus",
+      "sku_description": "private-zone",
+      "quantity": 2,
+      "meters": []
+    },
+    {
+      "id": "COST-EGRESS",
+      "name": "COST-EGRESS",
+      "service_name": "Bandwidth",
+      "region": "eastus",
+      "sku_description": "internet-egress",
+      "quantity": 1,
+      "meters": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+project_id: ARCH-WEB
+business_problem: 'Illustrative organization wants to centralize operational workflows and approvals.'
+business_goals:
+  - 'Unify core operational data.'
+  - 'Make change and deployment decisions auditable.'
+actors: ['Employee', 'Administrator']
+critical_flows: ['Create work item', 'Approve work item', 'View operational report']
+known_constraints:
+  - 'Target Microsoft Azure.'
+  - 'Demonstrate infrastructure in both Terraform and Bicep.'
+  - 'Compare Basic and Recommended architecture profiles with pricing.'
+quality_priorities: ['security', 'maintainability', 'cost_optimization']
+open_questions:
+  - 'Real active users, peak concurrency and API traffic?'
+  - 'Data classification, compliance and required authentication flows?'
+  - 'Availability SLO, RTO, RPO and regional recovery?'
+  - 'Monthly cloud budget and preferred Azure region?'
+  - 'App Service or Container Apps? Production topology?'
+origin: 'authored illustrative example, not a customer brief'
+status: illustrative

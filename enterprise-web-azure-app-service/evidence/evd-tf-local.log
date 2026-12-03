@@ -1,0 +1,19 @@
+Scope: syntax_schema
+Tool: terraform 1.13.5
+
+$ <repo>\.cache\terraform\terraform.exe -chdir=<repo>\reference-architectures\enterprise-web\infrastructure\terraform fmt -check -recursive
+exit_code: 0
+
+
+$ <repo>\.cache\terraform\terraform.exe -chdir=<repo>\reference-architectures\enterprise-web\infrastructure\terraform init -backend=false -input=false -lockfile=readonly -no-color
+exit_code: 0
+Initializing provider plugins...
+- Reusing previous version of hashicorp/azurerm from the dependency lock file
+- Using previously-installed hashicorp/azurerm v4.81.0
+
+Terraform has been successfully initialized!
+
+
+$ <repo>\.cache\terraform\terraform.exe -chdir=<repo>\reference-architectures\enterprise-web\infrastructure\terraform validate -no-color
+exit_code: 0
+Success! The configuration is valid.

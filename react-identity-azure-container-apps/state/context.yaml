@@ -1,0 +1,30 @@
+project_id: ARCH-REACT-IDENTITY
+revision: 1
+facts:
+  - id: CTX-REACT-IAC
+    statement: The owner requested an Azure catalog template authored in Bicep with Architecture Engine.
+    state: confirmed
+    source_ids: [SRC-OWNER]
+  - id: CTX-REACT-SIZING
+    statement: Region, workload targets, budget and recovery objectives are environment inputs.
+    state: unknown
+    source_ids: [SRC-REACT]
+asrs:
+  - id: ASR-REACT-ORIGIN
+    category: Security
+    statement: Serve web and API over one HTTPS origin, preserve /api without caching, and verify trusted forwarding.
+    priority: critical
+    state: confirmed
+    source_ids: [SRC-REACT, SRC-AFD-ROUTING]
+  - id: ASR-REACT-IDENTITY
+    category: Security
+    statement: Retain local Identity accounts and grant the API narrowly scoped data and email access through managed identity.
+    priority: critical
+    state: confirmed
+    source_ids: [SRC-REACT]
+  - id: ASR-REACT-REPLICAS
+    category: Reliability
+    statement: Share the key ring across API replicas and keep an API replica running while it hosts the SQL outbox worker.
+    priority: high
+    state: confirmed
+    source_ids: [SRC-REACT]

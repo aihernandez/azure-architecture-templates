@@ -1,0 +1,31 @@
+Bicep CLI version 0.48.1 (cec7951cf6)
+bicep build main.bicep --outfile <temp>/main.json
+exit=0
+bicep build-params profiles/example.bicepparam --outfile <temp>/foundation.parameters.json
+exit=0
+bicep build-params profiles/workloads.example.bicepparam --outfile <temp>/workloads.parameters.json
+exit=0
+Started at 2026-11-25T22:53:25.7781990Z; elapsed seconds: 8.5266643
+
+Parameter profile revalidation at 2026-12-02T23:36:48.381124+00:00
+Bicep CLI version 0.48.1 (cec7951cf6)
+Synthetic identifiers passed only to the CLI subprocess.
+bicep build-params profiles/example.bicepparam --outfile <temp>/parameters.json
+exit=1, expected BCP427 for missing SQL_ENTRA_ADMIN_OBJECT_ID
+bicep build-params profiles/example.bicepparam --outfile <temp>/parameters.json
+exit=0, supplied identifiers verified in generated parameters
+bicep build-params profiles/workloads.example.bicepparam --outfile <temp>/parameters.json
+exit=1, expected BCP427 for missing ACS_EMAIL_ROLE_DEFINITION_GUID
+bicep build-params profiles/workloads.example.bicepparam --outfile <temp>/parameters.json
+exit=0, supplied identifiers verified in generated parameters
+Elapsed seconds: 10.646
+
+Private SQL DNS correction validation at 2026-12-02T23:55:17.377301+00:00
+Bicep CLI version 0.48.1 (cec7951cf6)
+bicep build infrastructure/bicep/main.bicep --outfile <temp>/main.json
+exit=0
+bicep build-params infrastructure/bicep/profiles/example.bicepparam --outfile <temp>/1.json
+exit=0
+bicep build-params infrastructure/bicep/profiles/workloads.example.bicepparam --outfile <temp>/2.json
+exit=0
+Elapsed seconds: 9.507

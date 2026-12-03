@@ -1,0 +1,794 @@
+{
+  "source_repo": "siniestros360",
+  "source_head": "6dbb97a207ec1844a3e697ce4369cb750fa9668e",
+  "snapshot": "Selected files from the working tree, including the Azure directory layout.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "source_path": "LICENSE",
+      "sha256": "1095805e38edfc53bce3fccf3ce10adacd8bcbac4160e1935906715bc1b10010"
+    },
+    {
+      "path": "assets/kubernetes.svg",
+      "source_path": "assets/badges/kubernetes.svg",
+      "sha256": "3f4dbe9db0801a4497e12866a79bba478efaafc60970813cc1bb7c71db8c29d9"
+    },
+    {
+      "path": "diagrams/01-context.drawio",
+      "source_path": "docs/diagrams/official/01-context.drawio",
+      "sha256": "413668ed6085a2765286fb99e1da001d803533eef2da8e64bc42a74892d61044"
+    },
+    {
+      "path": "diagrams/01-context.png",
+      "source_path": "docs/diagrams/official/01-context.png",
+      "sha256": "2f4692d1731824d099cf538088e14858fe7cc460c6e7dbdf68d4633e63d898cd"
+    },
+    {
+      "path": "diagrams/01-context.svg",
+      "source_path": "docs/diagrams/official/01-context.svg",
+      "sha256": "1d452859099ecb2180aedc8429592d06bcef4335555151c78bf49bc97b3b1d83"
+    },
+    {
+      "path": "diagrams/02-service-landscape.drawio",
+      "source_path": "assets/architecture/02-service-landscape.drawio",
+      "sha256": "c3b2a3ee81eaaae020491082097883eade8a982e86492f9370947264748301f5"
+    },
+    {
+      "path": "diagrams/02-service-landscape.png",
+      "source_path": "assets/architecture/02-service-landscape.png",
+      "sha256": "8048a889de0e7479e32243f017753853f03b74372c1ab911ae5fe97bda4c8cca"
+    },
+    {
+      "path": "diagrams/02-service-landscape.svg",
+      "source_path": "assets/architecture/02-service-landscape.svg",
+      "sha256": "362396773251de8e973618af249d1c1016f0c2880c3e15dfeecdde27fa14fb46"
+    },
+    {
+      "path": "diagrams/03-global-multiregion.drawio",
+      "source_path": "assets/architecture/03-global-multiregion.drawio",
+      "sha256": "ae5d42ade6f3afa29f9760bf8a82e9f1db04f9e9b94eb5d326a35ba20472f5d8"
+    },
+    {
+      "path": "diagrams/03-global-multiregion.png",
+      "source_path": "assets/architecture/03-global-multiregion.png",
+      "sha256": "df1dce83d0e1364d3739eda70f0fcf93890d64a880fe0dbc2ca4a7ab8da71133"
+    },
+    {
+      "path": "diagrams/03-global-multiregion.svg",
+      "source_path": "assets/architecture/03-global-multiregion.svg",
+      "sha256": "1851326ba4ebbce30fbff85cd78305af56125d5f76a1c411327d95febb901e42"
+    },
+    {
+      "path": "diagrams/04-regional-aks.drawio",
+      "source_path": "assets/architecture/04-regional-aks.drawio",
+      "sha256": "d283ec16c2601084e92b8d943139f6295ae8ef371395014ff6c25d66964c2aa1"
+    },
+    {
+      "path": "diagrams/04-regional-aks.png",
+      "source_path": "assets/architecture/04-regional-aks.png",
+      "sha256": "aed5a1914bd7eab9d91acdf5b18376c02d0e11ee1bb9ecb110c9a9e2d2f2d490"
+    },
+    {
+      "path": "diagrams/04-regional-aks.svg",
+      "source_path": "assets/architecture/04-regional-aks.svg",
+      "sha256": "ca6d8835e80b198d66e6ee2efe0fb362a867160b65ba7dfd0c8fb05306ae982d"
+    },
+    {
+      "path": "diagrams/06-internal-claims.drawio",
+      "source_path": "assets/architecture/06-internal-claims.drawio",
+      "sha256": "dbaedc99ae294c1c36fb50d86841cd3cfda9fc1e08e5048bd163c38139467746"
+    },
+    {
+      "path": "diagrams/06-internal-claims.png",
+      "source_path": "assets/architecture/06-internal-claims.png",
+      "sha256": "3eea4ae4528be3ee9d9e8c7284e892ed57051c27c13fe04505eff40f1ea2c80a"
+    },
+    {
+      "path": "diagrams/06-internal-claims.svg",
+      "source_path": "assets/architecture/06-internal-claims.svg",
+      "sha256": "d387637bbd45a6b03d9d2055228eadb0103d967291bc124d2a4ce3e00a3ef5c7"
+    },
+    {
+      "path": "diagrams/19-client-applications.drawio",
+      "source_path": "assets/architecture/19-client-applications.drawio",
+      "sha256": "23e2d2d3f08e7a767c060af841f4be28aff5d1bd244582f9d11a76b0d987c272"
+    },
+    {
+      "path": "diagrams/19-client-applications.png",
+      "source_path": "assets/architecture/19-client-applications.png",
+      "sha256": "ccdeb48270b1d03655777d9dafbeeb1332f8247137a8c494477fb9cab9bd1d8b"
+    },
+    {
+      "path": "diagrams/19-client-applications.svg",
+      "source_path": "assets/architecture/19-client-applications.svg",
+      "sha256": "10cba97940bb66d1266dd3714dfa28c29dcbf475e01830455bcb9d75a5fa5427"
+    },
+    {
+      "path": "diagrams/20-azure-components.drawio",
+      "source_path": "assets/architecture/20-azure-components.drawio",
+      "sha256": "2452c9dc2794190256b7b0d6dae7bedb70ad6a1803b2f57add012bd25157b6ba"
+    },
+    {
+      "path": "diagrams/20-azure-components.png",
+      "source_path": "assets/architecture/20-azure-components.png",
+      "sha256": "0b6b458a5b4b6024ea1a941a5cfe8d9213f732ff40bed823a8c8210d27bdf362"
+    },
+    {
+      "path": "diagrams/20-azure-components.svg",
+      "source_path": "assets/architecture/20-azure-components.svg",
+      "sha256": "1a306c810c2a8ab794c4eca5c713da98ac49e98dba34fae6c254e7d0b1bf1418"
+    },
+    {
+      "path": "infrastructure/scripts/check_terraform.py",
+      "source_path": "infrastructure/scripts/check_terraform.py",
+      "sha256": "970fa8b69986601b23e44a6a6adc70aaf6f47a87725b051c610a23227a61977e"
+    },
+    {
+      "path": "infrastructure/scripts/test_environment_profiles.py",
+      "source_path": "infrastructure/scripts/test_environment_profiles.py",
+      "sha256": "dce5ec6706c5ce039fef86766f1a678576318b43bb81be10678e942662683353"
+    },
+    {
+      "path": "infrastructure/terraform/azure/bootstrap/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/bootstrap/.terraform.lock.hcl",
+      "sha256": "ef4bbe8279aa60b21791b86e767e7cab1db51e22739fcc7f0c21ccb45e4f4365"
+    },
+    {
+      "path": "infrastructure/terraform/azure/bootstrap/main.tf",
+      "source_path": "infrastructure/terraform/azure/bootstrap/main.tf",
+      "sha256": "a4e0cd6ca62b77519106824768cb430c62742e7b5ba2a84ee54af4be4fadf792"
+    },
+    {
+      "path": "infrastructure/terraform/azure/bootstrap/providers.tf",
+      "source_path": "infrastructure/terraform/azure/bootstrap/providers.tf",
+      "sha256": "f1da400b4d807a3a8689b4ac4ae21d6b13cb43c169726b7857221a6a7095f3b2"
+    },
+    {
+      "path": "infrastructure/terraform/azure/bootstrap/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/bootstrap/terraform.tf",
+      "sha256": "aaf708bb2c138887dee6cf9d0337f90633238ba86877bcbd32a634702e34272b"
+    },
+    {
+      "path": "infrastructure/terraform/azure/bootstrap/tests/security_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/bootstrap/tests/security_unit_test.tftest.hcl",
+      "sha256": "fe9cda38148660c3f59eb51206f958f31fa7617d71db7c3655de364d78faabbf"
+    },
+    {
+      "path": "infrastructure/terraform/azure/bootstrap/variables.tf",
+      "source_path": "infrastructure/terraform/azure/bootstrap/variables.tf",
+      "sha256": "fae122fb148bf4894fdd4a62a2d70044ad498793f0464903f92dfba0e19d2eb2"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/edge/.terraform.lock.hcl",
+      "sha256": "ef4bbe8279aa60b21791b86e767e7cab1db51e22739fcc7f0c21ccb45e4f4365"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/main.tf",
+      "source_path": "infrastructure/terraform/azure/edge/main.tf",
+      "sha256": "66cb100ee67946a1a2b5a4e5797f3af4a2aa93b474319162b69b2073a61d1be2"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/providers.tf",
+      "source_path": "infrastructure/terraform/azure/edge/providers.tf",
+      "sha256": "f1da400b4d807a3a8689b4ac4ae21d6b13cb43c169726b7857221a6a7095f3b2"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/state.tf",
+      "source_path": "infrastructure/terraform/azure/edge/state.tf",
+      "sha256": "43e1c56bee9cc8af4065358c00dff466a75c033a2616cc8f71a95a5f8a32fc83"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/edge/terraform.tf",
+      "sha256": "f1d4e45f331f9d344044138f344d1781f13a92ef44e1ca51515beb3fe8d20287"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/tests/readiness_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/edge/tests/readiness_unit_test.tftest.hcl",
+      "sha256": "c2016384b516f5a8c2df49f82220f88b827e3b8802470334b4a8489b507a2063"
+    },
+    {
+      "path": "infrastructure/terraform/azure/edge/variables.tf",
+      "source_path": "infrastructure/terraform/azure/edge/variables.tf",
+      "sha256": "dd034fdf3fdcbb1da6bb9dfe23c9e607531fd3c1cd05fc544b3d4d6aa975612d"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/README.md",
+      "source_path": "infrastructure/terraform/azure/environments/README.md",
+      "sha256": "21f1aa95d64efaab60f0870c2d8a35bab68b4ab4b44960c16ea3abd6361dcad3"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/README.md",
+      "source_path": "infrastructure/terraform/azure/environments/dev/README.md",
+      "sha256": "2958a5824c252c30958e17c0553452f03495878b9303e417ac80b4043dc25219"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/bootstrap.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/bootstrap.tfbackend.example",
+      "sha256": "e33eb691a07fbff1a8014fc628cdba72bdb22df0d3a1f1d0c130dbe97d1d0caf"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/edge.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/edge.tfbackend.example",
+      "sha256": "18dcd046ae23ac830e1860618f0c76ff04bca1b50287a3ace2376617074a0e98"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/identity.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/identity.tfbackend.example",
+      "sha256": "efad53adb48ac20d233c2d7acbf40b630b9d5d908c9d7ce006f43890f1132d71"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/platform.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/platform.tfbackend.example",
+      "sha256": "52e52d7c83ce3e6576b2f61c6eed8fb7b31025616a671769ceb853fd56282add"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/regional-data/mexicocentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/regional-data/mexicocentral.tfbackend.example",
+      "sha256": "1f0efe4043cf7dd8a5c17fcb5b678f7dfe32318ae4b4e287abaef86dc937dd6b"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/tenant.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/tenant.tfbackend.example",
+      "sha256": "24688246a37b30dd1b36e9254dbc114496b534e26007b0e3923f927af1309fee"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/backends/workloads/mexicocentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/backends/workloads/mexicocentral.tfbackend.example",
+      "sha256": "986520a10593ceec3db3a3ac7f1fd3fdb51000bc6ab6dfa19e8d46b7fd4ec4be"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/bootstrap.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/bootstrap.tfvars.json.example",
+      "sha256": "d0ed0bfcb598fb5ee01f5b9da562fa90aedebcd1daa865bf1d3d339edf3b0a0b"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/edge.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/edge.tfvars.json.example",
+      "sha256": "59c651ee1686146306ba592a5080040b8609c977c849a78c8ff11944777f7d97"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/identity.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/identity.tfvars.json.example",
+      "sha256": "22259ee73efb88972b1489fea74b5f5c5e32b07d4653a939121c6ca7abbf0ed6"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/platform.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/platform.tfvars.json.example",
+      "sha256": "00c5d5e6a59febf9d5a269d032014180f2c999bc6274ec98679445032ed90f56"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/profile.json",
+      "source_path": "infrastructure/terraform/azure/environments/dev/profile.json",
+      "sha256": "b0ee9282db28ad0ff513cc56ecf93fe2241ae385abc20fd351158c2f77902baa"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/regional-data/mexicocentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/regional-data/mexicocentral.tfvars.json.example",
+      "sha256": "9c60fbe50505faf7c3eb51aa5d0d27fdde76624c866b7683bb8059487aa6ab7a"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/tenant.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/tenant.tfvars.json.example",
+      "sha256": "08b4df384b0f3375e37dcd8aac835bdc37c02f7300807a2b86b6ea733612ae81"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/dev/workloads/mexicocentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/dev/workloads/mexicocentral.tfvars.json.example",
+      "sha256": "4152e840403e1d1983f11514be166623091bd5cf1a8e5dad401778fc706dd3a7"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/README.md",
+      "source_path": "infrastructure/terraform/azure/environments/prod/README.md",
+      "sha256": "434f329efdb60c82e56162b9bcab7aa2f4d84e60518a58633c98cb7401d4a84e"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/bootstrap.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/bootstrap.tfbackend.example",
+      "sha256": "dcd53bd20eca15eff405a236b148fce56fff702a2c591dc5db53bf4b3c6d5405"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/edge.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/edge.tfbackend.example",
+      "sha256": "a3795d164b72b1491750751ec702a54d83c2621f4518367000da22f29a258ee8"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/identity.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/identity.tfbackend.example",
+      "sha256": "082be3f5080dc869cb60ea4c25ffbf88e56397f289a6be2f8a6fd64d5e402e9c"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/platform.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/platform.tfbackend.example",
+      "sha256": "f6b7701e725fa6270111d125dd232440014c1a9ed381bfde7cfcf53186053793"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/centralus.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/centralus.tfbackend.example",
+      "sha256": "53b3ec41088657dd36069e541ebfa970b2945363bddd823f0e9e1c4384061f2e"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/chilecentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/chilecentral.tfbackend.example",
+      "sha256": "dc6f385b9f9475fee50eda7e1bd8f86a8e8d71d1f1a16a54b3cffd8533595b67"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/francecentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/francecentral.tfbackend.example",
+      "sha256": "7422dd2e81f2aab1305f88de5d5cbefc6929761919d39dcdbf04aba4d71cdcf7"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/mexicocentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/regional-data/mexicocentral.tfbackend.example",
+      "sha256": "6528c8dff8efd549476a2472367f6cff77417e090779c11598aadfb00680cafe"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/tenant.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/tenant.tfbackend.example",
+      "sha256": "9c9de94c212e477d8a5418a2db03d1a9573d9eac6fdc71ef1111d3910a76f028"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/workloads/centralus.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/workloads/centralus.tfbackend.example",
+      "sha256": "d13157b3ea3901404627ed3566dd1d34e5200dcb47fd9fe4be61a086d4356177"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/workloads/chilecentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/workloads/chilecentral.tfbackend.example",
+      "sha256": "193f969f7b74d7b8511b55f4ed8c8b43d52d4fcf51e4955471e1ac4a26f786be"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/workloads/francecentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/workloads/francecentral.tfbackend.example",
+      "sha256": "f7d29a9f9b36abc8e1cb553c894a32efae9b49ec95079c20f1b4bf7dac043791"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/backends/workloads/mexicocentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/backends/workloads/mexicocentral.tfbackend.example",
+      "sha256": "3fa3646b862b6bb682edab9d98d0ca76998a36c9b0e2d235d37b7878e6fe1a77"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/bootstrap.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/bootstrap.tfvars.json.example",
+      "sha256": "7f8e2b8a837858a8808e987506122a6d5f3a0d0ac4cce29fe90bb03b7bc17025"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/edge.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/edge.tfvars.json.example",
+      "sha256": "4741d8aafabf1730ba0f038d2e16121dbd099214630aab2a07d8e30107ea4c2a"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/identity.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/identity.tfvars.json.example",
+      "sha256": "77c1f3625b282d0ce97c71d984881df8f1a76061a35b3808934929087f05850f"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/platform.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/platform.tfvars.json.example",
+      "sha256": "d8a954f0e39b4a04e5d0f70cd1c12e77f19a99e54883f146ab8b29b5f444bffb"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/profile.json",
+      "source_path": "infrastructure/terraform/azure/environments/prod/profile.json",
+      "sha256": "63da72555096bb58caedc137e0581979c05875badadca54bbbeb33dede6c0f3f"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/regional-data/centralus.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/regional-data/centralus.tfvars.json.example",
+      "sha256": "b248644e166f9ecbe74204b65c47aa3500c52bf83d254a490b3bd2f7ae6a3677"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/regional-data/chilecentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/regional-data/chilecentral.tfvars.json.example",
+      "sha256": "3c99f7970822447a4d94292d1fdd9bf132153573eec639597372c01d7d6b4142"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/regional-data/francecentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/regional-data/francecentral.tfvars.json.example",
+      "sha256": "6fe17f05edb57b8b8d81cf98b7ce2763d01a6cf11ce8c5cec6db82dacf4af8f8"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/regional-data/mexicocentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/regional-data/mexicocentral.tfvars.json.example",
+      "sha256": "32e24d835ba01c7d6aee3e225e2ee77c9305f1581f71e5036a772412d8d006ce"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/tenant.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/tenant.tfvars.json.example",
+      "sha256": "f3416986475e3d2ac66b780775ea017cfa55978941516bc0dc647c44db6265d4"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/workloads/centralus.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/workloads/centralus.tfvars.json.example",
+      "sha256": "635664b54f0119ee901c3c13f3c75fbe505c360cbe2ddc1af1aba1d048858f6c"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/workloads/chilecentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/workloads/chilecentral.tfvars.json.example",
+      "sha256": "93c4ae7e78c6b68f7d908255a2ae36f65ecfe3cfb50c611d3a79d459772c8286"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/workloads/francecentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/workloads/francecentral.tfvars.json.example",
+      "sha256": "7cefadfaf4b8265768d313c54c4248b1b7a3a03e5609d08b269fde3a5696b554"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/prod/workloads/mexicocentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/prod/workloads/mexicocentral.tfvars.json.example",
+      "sha256": "c9c26a034bdaa0a65e4e901eee545a7e3220c8ce2bcac9ed87f9d6dd7e083e6d"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/README.md",
+      "source_path": "infrastructure/terraform/azure/environments/qa/README.md",
+      "sha256": "1b088fea9a15d9bec38ea7c5e8488a6de942b18472b2d7c87dd6cc17bf3dea61"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/bootstrap.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/bootstrap.tfbackend.example",
+      "sha256": "866eaf9f09e7285e055d9a9ba0d86e3a38236db3bceacbe4c01d5b152584f0b3"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/edge.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/edge.tfbackend.example",
+      "sha256": "c761688a1711857a93e82e64b4a0e9448e6f0145a4607b0a9bb7dc82f44eff32"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/identity.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/identity.tfbackend.example",
+      "sha256": "dc4ea672c94d871aa72649e30dc85c75c114ea09d862abc53c89b95bd69832da"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/platform.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/platform.tfbackend.example",
+      "sha256": "bb8803795fcd30ae8d56559c498541b7a33685596899c7aa80cd60169e58f853"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/regional-data/mexicocentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/regional-data/mexicocentral.tfbackend.example",
+      "sha256": "d1ccd0dc325535170ad82b8436f62262c3f77fa25c262244102a85a8fad736c4"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/tenant.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/tenant.tfbackend.example",
+      "sha256": "e40b72f142c0b79328634ee18fb1f183928b97991fbf798627998ea62ca198f7"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/backends/workloads/mexicocentral.tfbackend.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/backends/workloads/mexicocentral.tfbackend.example",
+      "sha256": "7764cc2dd18ece37bc5eb251adf059d8f5dbf0079aedb7271e762e4d69165527"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/bootstrap.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/bootstrap.tfvars.json.example",
+      "sha256": "7e50dd8de1ee796e657e504e7dccf29efca6b6f2a72644d81e314e8fc56b076a"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/edge.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/edge.tfvars.json.example",
+      "sha256": "f10e16fbef946daca25718e573ad96150f37ba393e63861a309383675785c960"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/identity.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/identity.tfvars.json.example",
+      "sha256": "cd99ed9890495029e508f24f26d539b10d9ba40648c34da662223b8ecbd00bf5"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/platform.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/platform.tfvars.json.example",
+      "sha256": "ec5811cbadb791e201fc6d6c9e867ad0d412e4393ca18e5586a17151166e51fd"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/profile.json",
+      "source_path": "infrastructure/terraform/azure/environments/qa/profile.json",
+      "sha256": "f28785a3f50d2566247d57a6c7fa7e8bb947ad7093a184ccd2b82ffab27ebb9a"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/regional-data/mexicocentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/regional-data/mexicocentral.tfvars.json.example",
+      "sha256": "b6aecc06921d3b8415f46bf0e060f6ac1e34fad66e7e68c66f9626ce952369ac"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/tenant.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/tenant.tfvars.json.example",
+      "sha256": "8c40ca2eb21991e0dd5187c518751139f6454e6b9f28ef9db2dd1bc2cf0d9928"
+    },
+    {
+      "path": "infrastructure/terraform/azure/environments/qa/workloads/mexicocentral.tfvars.json.example",
+      "source_path": "infrastructure/terraform/azure/environments/qa/workloads/mexicocentral.tfvars.json.example",
+      "sha256": "10b657db80f0920c5509f5020190c5a808b71bb825126a8f4c0ae4a4ed524067"
+    },
+    {
+      "path": "infrastructure/terraform/azure/identity/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/identity/.terraform.lock.hcl",
+      "sha256": "80e0efaf98bddf0ab84100361c04eba412577a1f44f15e7ae4113a95b35a98d8"
+    },
+    {
+      "path": "infrastructure/terraform/azure/identity/main.tf",
+      "source_path": "infrastructure/terraform/azure/identity/main.tf",
+      "sha256": "d04f0ed68524010d1369e1cfa804f3acce8ff014ba9a1f31fa2d7a78e58f4748"
+    },
+    {
+      "path": "infrastructure/terraform/azure/identity/providers.tf",
+      "source_path": "infrastructure/terraform/azure/identity/providers.tf",
+      "sha256": "7a7a7ae4c81e864320f3397af5a403f55db8b29c8a62154e25dcf4d36fed8f5f"
+    },
+    {
+      "path": "infrastructure/terraform/azure/identity/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/identity/terraform.tf",
+      "sha256": "d829956fad75014c49d06fdd5be23d84bffe1f787b7e06ed33c73a798a60e761"
+    },
+    {
+      "path": "infrastructure/terraform/azure/identity/variables.tf",
+      "source_path": "infrastructure/terraform/azure/identity/variables.tf",
+      "sha256": "64da79a48d2e07593ff85bb4ec5ec6cc4a26db5f3d4b6d4f00f826bdd95088e6"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/edge/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/modules/edge/.terraform.lock.hcl",
+      "sha256": "ef4bbe8279aa60b21791b86e767e7cab1db51e22739fcc7f0c21ccb45e4f4365"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/edge/main.tf",
+      "source_path": "infrastructure/terraform/azure/modules/edge/main.tf",
+      "sha256": "6e30a8415ee898bee9c1ee1f2e5a0852c3dc73197a54bb448466bc0ec7365b64"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/edge/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/modules/edge/terraform.tf",
+      "sha256": "aaf708bb2c138887dee6cf9d0337f90633238ba86877bcbd32a634702e34272b"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/edge/tests/waf_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/modules/edge/tests/waf_unit_test.tftest.hcl",
+      "sha256": "168c6ae7c6edd26697274c171ccc98d870f841bce930e568329456b490e5674d"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/edge/variables.tf",
+      "source_path": "infrastructure/terraform/azure/modules/edge/variables.tf",
+      "sha256": "74ff85a611cc2d36eb3f92ae20f98dc4809c18fc31770dfe1dab2421ad8d2c09"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/identity/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/modules/identity/.terraform.lock.hcl",
+      "sha256": "80e0efaf98bddf0ab84100361c04eba412577a1f44f15e7ae4113a95b35a98d8"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/identity/main.tf",
+      "source_path": "infrastructure/terraform/azure/modules/identity/main.tf",
+      "sha256": "6e80842d1da1f6ebbac6365b3c615b02bfcd43d68469c835de55f9262c4f10dd"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/identity/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/modules/identity/terraform.tf",
+      "sha256": "f75bf9dd37f934d0fef0d6c2110e06c68b1ca65f4640fbdd32799165bf77b6bd"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/identity/tests/registration_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/modules/identity/tests/registration_unit_test.tftest.hcl",
+      "sha256": "880f4459cf0608dc93f5a14cfa71b38b3ad00850c786b802673c0d6dbfebfe24"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/identity/variables.tf",
+      "source_path": "infrastructure/terraform/azure/modules/identity/variables.tf",
+      "sha256": "e0966805402b063955e1201fdfdfdde20a0d72cb80260ad365f233f811b52847"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/modules/regional/.terraform.lock.hcl",
+      "sha256": "ef4bbe8279aa60b21791b86e767e7cab1db51e22739fcc7f0c21ccb45e4f4365"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/aks.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/aks.tf",
+      "sha256": "d81567b53676282767bc6bf412698d314e72a9d4992c40192f660536690a0631"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/data.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/data.tf",
+      "sha256": "52ba449445b2024cbadf4712a81c3256bac5b63fac34bc5cb1a0297710d5b337"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/monitoring.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/monitoring.tf",
+      "sha256": "f65c109e3e0ffe77bb46bcf6a0c42192e427b94a08d4ac630fa629a3589df623"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/network.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/network.tf",
+      "sha256": "2c1d86bbe779752a777eba69616cb90b471fef2e7d09f623c326136e0626ee82"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/outputs.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/outputs.tf",
+      "sha256": "624ab008edcf33864e4f82a9f09aed9ec96d7723511d305e8b128f0aaa823851"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/terraform.tf",
+      "sha256": "aaf708bb2c138887dee6cf9d0337f90633238ba86877bcbd32a634702e34272b"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/tests/isolation_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/modules/regional/tests/isolation_unit_test.tftest.hcl",
+      "sha256": "0de36f72139759929a053e224e46ac0921ed8c8848d639d12c918eb5d94fb1ed"
+    },
+    {
+      "path": "infrastructure/terraform/azure/modules/regional/variables.tf",
+      "source_path": "infrastructure/terraform/azure/modules/regional/variables.tf",
+      "sha256": "1160dc87dc20fc1b34aff279d23a02d0037165e40ee7f71a62920888b8edf765"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/platform/.terraform.lock.hcl",
+      "sha256": "35ec0f1c158adca9e58839b806a282aca9f508ff6758f16e775c863c71b51ae0"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/main.tf",
+      "source_path": "infrastructure/terraform/azure/platform/main.tf",
+      "sha256": "57ceeda0683a970c8d6fd479f4b107d876c1dd80452be1be17c645759efaaf60"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/outputs.tf",
+      "source_path": "infrastructure/terraform/azure/platform/outputs.tf",
+      "sha256": "08700b9dccdc6cec9cc51b53c3d24c8b834cd73c4a2113c8ab9ffca5b86390f8"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/providers.tf",
+      "source_path": "infrastructure/terraform/azure/platform/providers.tf",
+      "sha256": "f1da400b4d807a3a8689b4ac4ae21d6b13cb43c169726b7857221a6a7095f3b2"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/platform/terraform.tf",
+      "sha256": "976a60ed441da7c2ebf3218d4c00e0ebd14cd5355529a7d05721d04c01b7786e"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/tests/regions_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/platform/tests/regions_unit_test.tftest.hcl",
+      "sha256": "0a7e4c67d539bd20fdb8c46f4e165630d73675813e166b7e0207e3b056ec0dbe"
+    },
+    {
+      "path": "infrastructure/terraform/azure/platform/variables.tf",
+      "source_path": "infrastructure/terraform/azure/platform/variables.tf",
+      "sha256": "0bbe0554ff9898d8fa051ae180a48b700889fecfec8c35e1428eaa421fce4424"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/regional-data/.terraform.lock.hcl",
+      "sha256": "db7ca25ddac80400465755490f4138e4e30801f30df1d6db2d0690f7735c9815"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/database.tf",
+      "source_path": "infrastructure/terraform/azure/regional-data/database.tf",
+      "sha256": "2f144b178b8453fa47f49a37017ee7a2e0953f247fc72ef726805c378dc3ebd5"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/providers.tf",
+      "source_path": "infrastructure/terraform/azure/regional-data/providers.tf",
+      "sha256": "b29d495a09b0baf2fa960df6af9a9ab657df9ef530056c2d625cae749eb30a9d"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/secrets.tf",
+      "source_path": "infrastructure/terraform/azure/regional-data/secrets.tf",
+      "sha256": "447abf175201374b2cb607b53baf425fb1900d197f856c8e31e096013c772596"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/state.tf",
+      "source_path": "infrastructure/terraform/azure/regional-data/state.tf",
+      "sha256": "ff32d4314287429ab28733559eaa4ff3ef16e5b9b20e7a85fdc64f6895f01cc6"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/regional-data/terraform.tf",
+      "sha256": "bbf98ff783e7bc99e9c3cb6b3ad65b744a1b5c63523976f0f542994819f2f9af"
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/tests/isolation_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/regional-data/tests/isolation_unit_test.tftest.hcl",
+      "sha256": "96b23a49d2573f181d9ace8e30acaf3465d33d99abc2babfba91cc05a2e8cb45",
+      "source_sha256": "3d514c42175fc6fdf33dac67906363131d7f6ab946ee48995832ec3d4d05cb73",
+      "adaptation": "Use a short, explicitly synthetic PFX password in the mock-provider test."
+    },
+    {
+      "path": "infrastructure/terraform/azure/regional-data/variables.tf",
+      "source_path": "infrastructure/terraform/azure/regional-data/variables.tf",
+      "sha256": "90a10ef9c3e6e9e15ed1e569a4e5a285214da035379db5c262dcd322f9ffe049"
+    },
+    {
+      "path": "infrastructure/terraform/azure/tenant/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/tenant/.terraform.lock.hcl",
+      "sha256": "1709d4d39725ff3c0803dc95d2420205bc574aa6210093a3f68d238f1fb0eb95"
+    },
+    {
+      "path": "infrastructure/terraform/azure/tenant/main.tf",
+      "source_path": "infrastructure/terraform/azure/tenant/main.tf",
+      "sha256": "0a8f13ffab2004a2dae7ddd1a9d68cea0a6a3d0c740dc2fc3d382393dd659780"
+    },
+    {
+      "path": "infrastructure/terraform/azure/tenant/providers.tf",
+      "source_path": "infrastructure/terraform/azure/tenant/providers.tf",
+      "sha256": "cdbab9fa12d9ddcb9cf935d978d413fa20ac8290558c9d6e7745313eb87e7478"
+    },
+    {
+      "path": "infrastructure/terraform/azure/tenant/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/tenant/terraform.tf",
+      "sha256": "ff51e90ae5791d5074bc19859c867185183ee7b2fec7aa5f1394de1afec1d5e6"
+    },
+    {
+      "path": "infrastructure/terraform/azure/tenant/variables.tf",
+      "source_path": "infrastructure/terraform/azure/tenant/variables.tf",
+      "sha256": "c0827729b5fa8f6902787e84b7e74127da96d7a497345aff8679b23189862722"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/.terraform.lock.hcl",
+      "source_path": "infrastructure/terraform/azure/workloads/.terraform.lock.hcl",
+      "sha256": "1363cd6461ca45d9421cd53dd992524cc9bcd2e9be7677ec824f38001da39f9e"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/frontends.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/frontends.tf",
+      "sha256": "f9c05eda6d74d7e7e0e7b852eeee00264e3a0df40d389a0f2d66061f2f014215"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/migrations.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/migrations.tf",
+      "sha256": "1f63c12de62d0e5c031a80013b8ab85a81b4335eabd38a2749b063c8ee5e7858"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/network.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/network.tf",
+      "sha256": "1da71ee3ad7b7c42206d69b9aa4ddc0faa892219b5605b6885a087ff0884cef1"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/providers.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/providers.tf",
+      "sha256": "545a70e5bc484c92271858b382c3551e58181c5940d3db42015192fdf7753d1e"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/secrets.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/secrets.tf",
+      "sha256": "5429a3ce7ceb8688c58ccd302094e4a5b68a8a5e0063aaf45f61e742a99f33bb"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/services.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/services.tf",
+      "sha256": "ec09be5d16081d6344aae949e354c9d2b040460d6fe547e0c45d15aa9f01267f"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/state.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/state.tf",
+      "sha256": "9ac5de2120c8d495421b32dd6d204d411ae3eff150f37877a99f19089e74a74b"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/telemetry.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/telemetry.tf",
+      "sha256": "a204d30e32eec53c5926d368c3569f16427a99569dc5b6ba3a0f86d24cd1c141"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/templates/ingress.conf.tftpl",
+      "source_path": "infrastructure/terraform/azure/workloads/templates/ingress.conf.tftpl",
+      "sha256": "6ea4bbea9818023e36dee7672c99f1273b94dbf8a9bb4bbd347683edd57fb1c1"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/terraform.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/terraform.tf",
+      "sha256": "253d73777d926e036cc3831f63a6eb78e5457082af2dffded79b7d209830129a"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/tests/deployment_unit_test.tftest.hcl",
+      "source_path": "infrastructure/terraform/azure/workloads/tests/deployment_unit_test.tftest.hcl",
+      "sha256": "f41a1e9416dea51d31c8049a38b9b94c35a151ab3707ec21caaf474261c2802d"
+    },
+    {
+      "path": "infrastructure/terraform/azure/workloads/variables.tf",
+      "source_path": "infrastructure/terraform/azure/workloads/variables.tf",
+      "sha256": "c3ee93a8d154c7d7ca083dc33ef2cf3c1927741d2fe3c897e4005959a9be1e60"
+    },
+    {
+      "path": "infrastructure/terraform/services.json",
+      "source_path": "infrastructure/terraform/services.json",
+      "sha256": "293601dcba4ce2fa7a6c32afb67dc816cb3be349da6594a9edbf5f881780ab55"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+id: ARCH-WEB
+name: Enterprise Web Application
+category: reference-architecture
+status: draft
+description: 'Illustrative Azure web architecture with Basic and Recommended profiles.'

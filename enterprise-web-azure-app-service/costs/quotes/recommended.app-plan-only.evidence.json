@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "project": "ARCH-WEB — APP SERVICE PLAN ONLY; incomplete architecture cost",
+  "scenario": "Recomendado",
+  "retrieved_at_utc": "2026-10-26T20:34:31+00:00",
+  "source_url": "https://prices.azure.com/api/retail/prices",
+  "request_sha256": "b604d6b2d252adb37c0734ad4c6a462a41b79c8aa29fa2a1b0e151e752ae515c",
+  "all_meter_evidence": [
+    {
+      "resource_id": "COST-WEB-PLAN",
+      "meter_purpose": "Linux plan fixed capacity only; excludes all data/network/operations costs",
+      "requested_selector": {
+        "meterId": "cc850c00-f902-5960-a359-f3cd3abfccf5",
+        "skuName": "P1 v3",
+        "productName": "Azure App Service Premium v3 Plan - Linux",
+        "unitOfMeasure": "1 Hour"
+      },
+      "request_urls": [
+        "https://prices.azure.com/api/retail/prices?currencyCode=USD&%24filter=serviceName+eq+%27Azure+App+Service%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27"
+      ],
+      "resource_quantity": "1",
+      "monthly_units_per_resource": "730",
+      "exact_unrounded_usd": "113.150",
+      "matched_api_meter": {
+        "currencyCode": "USD",
+        "tierMinimumUnits": 0.0,
+        "retailPrice": 0.155,
+        "unitPrice": 0.155,
+        "armRegionName": "eastus",
+        "location": "US East",
+        "effectiveStartDate": "2020-10-01T00:00:00Z",
+        "meterId": "cc850c00-f902-5960-a359-f3cd3abfccf5",
+        "meterName": "P1 v3 App",
+        "productId": "DZH318Z0DCR6",
+        "skuId": "DZH318Z0DCR6/001P",
+        "productName": "Azure App Service Premium v3 Plan - Linux",
+        "skuName": "P1 v3",
+        "serviceName": "Azure App Service",
+        "serviceId": "DZH317GT8G5N",
+        "serviceFamily": "Compute",
+        "unitOfMeasure": "1 Hour",
+        "type": "Consumption",
+        "isPrimaryMeterRegion": true,
+        "armSkuName": "Azure_App_Service_Premium_v3_Plan_Linux_P1_v3"
+      }
+    }
+  ],
+  "rounding": "HALF_UP to USD cents per meter",
+  "warnings": [
+    "Independent review of meter coverage and consumption is pending"
+  ],
+  "limitations": [
+    "No automated architecture coverage review",
+    "No free grants/complex tiers or negotiated discounts"
+  ]
+}

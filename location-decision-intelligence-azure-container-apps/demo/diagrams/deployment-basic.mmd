@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph layout_top[" "]
+            browser["Web users<br/>[Person]<br/>Three independent domains"]
+            identity["Identity<br/>[External System]<br/>Customers / operators"]
+            registry["ACR<br/>[External System]<br/>Images by digest"]
+    end
+    subgraph layout_center[" "]
+        subgraph boundary_deployment_basic["VNet with Container Apps, PostgreSQL, and private endpoint subnets"]
+            db["PostgreSQL / PostGIS<br/>[Data Store]<br/>Private with backup/PITR"]
+            blob["Blob Storage<br/>[Data Store]<br/>Private endpoint"]
+            vault["Key Vault<br/>[Data Store]<br/>Private endpoint"]
+            web_casa["MiCasa<br/>[Container]<br/>Container App + BFF"]
+            web_negocio["MiNegocio<br/>[Container]<br/>Container App + BFF"]
+            web_inversion["MiInversion<br/>[Container]<br/>Container App + BFF"]
+            api["API + Worker<br/>[Container]<br/>.NET / at least one replica"]
+        end
+    end
+    subgraph layout_bottom[" "]
+            monitor["Azure Monitor<br/>[External System]<br/>Traces and alerts"]
+    end
+    browser -->|"Direct HTTPS / site TLS"| web_casa
+    browser -->|"Direct HTTPS / site TLS"| web_negocio
+    browser -->|"Direct HTTPS / site TLS"| web_inversion
+    web_casa -->|"Internal HTTPS + token"| api
+    web_negocio -->|"Internal HTTPS + token"| api
+    web_inversion -->|"Internal HTTPS + token"| api
+    api -->|"Intent, permissions, and reads"| db
+    api -->|"Stages/reads authorized objects"| blob
+    api -->|"Managed identity / external secret"| vault
+    api -->|"Telemetry without sensitive data"| monitor
+    registry -->|"Image pulls for all apps"| web_casa
+    web_inversion -->|"OIDC for all three sites"| identity
+    web_casa -->|"Own site sessions only / limited role"| db
+    web_negocio -->|"Own site sessions only / limited role"| db
+    web_inversion -->|"Own site sessions only / limited role"| db
+    web_inversion -->|"BFF identity / keys for all three sites"| vault
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

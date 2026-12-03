@@ -1,0 +1,62 @@
+sources:
+  - id: SRC-OWNER
+    kind: owner_input
+    title: Owner request for Bicep and Architecture Engine
+    license_state: restricted
+    access: private
+    locator_status: not_applicable
+  - id: SRC-REACT
+    kind: project_input
+    title: Identity React Azure design, ADR001, production config and Dockerfiles
+    version: e158d11b84c934d86d995aa094f18e73e916f238
+    license_state: reference_only
+    access: private
+    locator_status: verified
+    notes: The application starter establishes the ports, host validation, authentication, network, Data Protection and outbox contracts.
+  - id: SRC-ENGINE
+    kind: method
+    title: Architecture Engine infrastructure, documentation and provenance guidance
+    version: Local working tree based on 14af30162dd5f2ac0d7a2ed2d28d29607bb2d289
+    license_state: reference_only
+    access: private
+    locator_status: verified
+    notes: Working tree includes local changes. Supplies canonical state and validation conventions and the approved draw.io presentation baseline.
+  - id: SRC-AFD
+    kind: official_documentation
+    title: Microsoft Learn Azure Front Door Private Link to Container Apps
+    url: https://learn.microsoft.com/en-us/azure/container-apps/how-to-integrate-with-azure-front-door
+    license_state: reference_only
+    access: public
+    locator_status: verified
+  - id: SRC-AFD-ROUTING
+    kind: official_documentation
+    title: Microsoft Learn Front Door route matching
+    url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-route-matching
+    license_state: reference_only
+    access: public
+    locator_status: verified
+  - id: SRC-ACS
+    kind: official_documentation
+    title: Microsoft Learn Communication Services ARM reference
+    url: https://learn.microsoft.com/en-us/azure/templates/microsoft.communication/2025-09-01/communicationservices
+    version: '2025-09-01'
+    license_state: reference_only
+    access: public
+    locator_status: verified
+  - id: SRC-SQL-PRIVATE-DNS
+    kind: official_documentation
+    title: Microsoft Learn Azure SQL private endpoint in Bicep
+    url: https://learn.microsoft.com/en-us/azure/private-link/create-private-endpoint-bicep
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: The Azure SQL environment suffix includes its leading dot when building the private DNS zone name.
+  - id: SRC-ICONS
+    kind: visual_asset
+    title: Microsoft Azure Architecture Icons V24
+    url: https://learn.microsoft.com/en-us/azure/architecture/icons/
+    version: V24
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: Unmodified embedded icons from the selected Architecture Engine preview. Source hashes recorded by that preview.

@@ -1,0 +1,54 @@
+decisions:
+- id: ADR-001
+  title: 'Managed web hosting strategy: App Service or Container Apps'
+  status: proposed
+  addresses:
+  - ASR-MAINTAINABILITY
+  - ASR-COST
+  - ASR-SECURITY
+  - ASR-RELIABILITY
+  alternatives:
+  - name: App Service (illustrative baseline)
+    tradeoffs:
+    - Managed web hosting
+    - Simple deployment
+    - Requires network/security integration
+  - name: Azure Container Apps
+    tradeoffs:
+    - Container workflows
+    - Different scaling and pricing model
+    - Added container operational considerations
+  - name: AKS / orchestrated microservices
+    tradeoffs:
+    - Higher customization
+    - Greater operational burden; no current justification
+  chosen: null
+  rationale: No approved selection. IaC starters illustrate App Service only until
+    data supports a choice.
+  approval: null
+- id: ADR-002
+  title: Private data connectivity and Entra identities for the reference
+  status: proposed
+  addresses:
+  - ASR-SECURITY
+  - ASR-MAINTAINABILITY
+  - ASR-COST
+  - ASR-RELIABILITY
+  alternatives:
+  - name: Private endpoints and VNet integration with Entra-only SQL
+    tradeoffs:
+    - Private data boundary and no SQL password
+    - Additional endpoint/DNS costs and explicit SQL bootstrap
+  - name: Public data endpoints with restricted firewalls
+    tradeoffs:
+    - Simpler network path
+    - Does not meet the proposed private-data boundary
+  - name: Service endpoints with Entra identity
+    tradeoffs:
+    - Different DNS/cost model
+    - Does not give private endpoint IPs to both dependencies
+  chosen: null
+  rationale: Implement the private-endpoint option as a reviewable reference proposal
+    to repair the disconnected baseline. Actual application, workload, identity inputs
+    and cloud results remain prerequisites for acceptance.
+  approval: null
