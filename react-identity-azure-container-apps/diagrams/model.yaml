@@ -1,0 +1,33 @@
+status: proposed
+renderer: drawio
+source_ids: [SRC-REACT, SRC-AFD, SRC-ENGINE, SRC-ICONS]
+views:
+  - id: deployment
+    title: React + ASP.NET Core Identity on Azure
+    level: 2
+    focus: azure_environment
+    boundary_label: Private Azure network
+    nodes:
+      - { id: browser, name: Users, type: Person, band: top, detail: Browser and cookie-based session }
+      - { id: edge, name: Azure Front Door Premium, type: Software System, band: top, detail: One HTTPS domain with WAF }
+      - { id: web, name: React and nginx, type: Container, band: center, detail: Vite SPA on Container Apps · 8080 }
+      - { id: api, name: Identity API, type: Container, band: center, detail: ASP.NET Core and SQL outbox worker · 8080 }
+      - { id: pe, name: Private endpoints, type: Component, band: center, detail: SQL · Blob · Key Vault with private DNS }
+      - { id: sql, name: Azure SQL Database, type: Data Store, band: bottom, detail: Accounts · profiles · tasks · outbox }
+      - { id: blob, name: Azure Blob Storage, type: Data Store, band: bottom, detail: Data Protection key ring }
+      - { id: vault, name: Azure Key Vault, type: Data Store, band: bottom, detail: RSA key with retained versions }
+      - { id: registry, name: Azure Container Registry, type: External System, band: bottom, detail: Web and API images · AcrPull }
+      - { id: mail, name: Communication Services, type: External System, band: bottom, detail: Email Communication Service and domain }
+      - { id: monitor, name: Azure Monitor, type: External System, band: bottom, detail: Application Insights and Log Analytics }
+    edges:
+      - [browser, edge, HTTPS]
+      - [edge, web, Private Link · SPA and assets]
+      - [edge, api, Private Link · /api and /api/* without caching]
+      - [api, pe, Managed identity and private DNS]
+      - [pe, sql, Reads and writes using Entra]
+      - [pe, blob, Reads and persists the key ring]
+      - [pe, vault, Protects and retrieves key ring keys]
+      - [web, registry, Image pull with RBAC]
+      - [api, registry, Image pull with RBAC]
+      - [api, mail, Sends over HTTPS with Entra]
+      - [api, monitor, Traces and metrics]

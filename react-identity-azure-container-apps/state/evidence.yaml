@@ -1,0 +1,77 @@
+evidence:
+- id: EVD-BICEP-LOCAL
+  kind: validation
+  status: passed
+  scope: Bicep syntax, types and lint; two sample parameter files
+  targets:
+  - IAC-ROOT
+  - IAC-APPS
+  - IAC-DATA
+  - IAC-ACCESS
+  - IAC-EDGE
+  - IAC-PARAMS-BASE
+  - IAC-PARAMS-APPS
+  context_revision: 1
+  tool: Bicep CLI
+  tool_version: 0.48.1 (cec7951cf6)
+  command: bicep build and bicep build-params (latest commands in log)
+  executed_at: '2026-12-02T23:55:17.377301+00:00'
+  log_path: evidence/bicep.log
+  log_sha256: 679b29a9caedd224a43bf5124c4a5e1698398f29a8149e3059bf9789119a21e8
+  inputs:
+  - path: infrastructure/bicep/main.bicep
+    sha256: 42614221958eb7ad735954a5dfc581b9144fb1f6a3cb000cb630d1ddb0830fcb
+  - path: infrastructure/bicep/modules/access.bicep
+    sha256: f92c7d58438dc1643875a8339fcf3b4d5065074527992545d47f57941f47e4a3
+  - path: infrastructure/bicep/modules/apps.bicep
+    sha256: 11077d15bd4daac5fca62e68e6f93c362c29f9b126eede78084e19fa6d7a7c94
+  - path: infrastructure/bicep/modules/data.bicep
+    sha256: 85d278a333530257417d0250dc5838d84ee27fb6868fa4b253ee44f7b8f08d5a
+  - path: infrastructure/bicep/modules/edge.bicep
+    sha256: b896a1b026fd2156868d712610f02b17dc76dea53e131d2ec0e37ea9a4dc73dd
+  - path: infrastructure/bicep/profiles/example.bicepparam
+    sha256: 8e41eb100367687999ca9722d7e63f2266cc788806c71e2a6f2c137e67de9eb6
+  - path: infrastructure/bicep/profiles/workloads.example.bicepparam
+    sha256: 559a6f3cc89c912096c22b15a205e6df1b61c579c90ad1299c4a85c6283d1d58
+- id: EVD-ARM-LOCAL
+  kind: validation
+  status: passed
+  scope: Static compiled ARM contract for private SQL DNS, ingress, publication, scaling
+    and name lengths
+  targets:
+  - IAC-ROOT
+  - IAC-APPS
+  - IAC-DATA
+  - IAC-EDGE
+  context_revision: 1
+  tool: ARM contract checker
+  tool_version: project check at the input fingerprint
+  environment:
+    python: 3.13.14
+    bicep: 0.48.1
+  command: python validation/check_arm.py <temp>/main.json
+  executed_at: '2026-12-02T23:55:26.884722+00:00'
+  log_path: evidence/arm-contract.log
+  log_sha256: 6a8b6b1e3aa76f23807cf83ef311286babff1f17a402eca1a649fd18b3024c3f
+  inputs:
+  - path: infrastructure/bicep/main.bicep
+    sha256: 42614221958eb7ad735954a5dfc581b9144fb1f6a3cb000cb630d1ddb0830fcb
+  - path: infrastructure/bicep/modules/access.bicep
+    sha256: f92c7d58438dc1643875a8339fcf3b4d5065074527992545d47f57941f47e4a3
+  - path: infrastructure/bicep/modules/apps.bicep
+    sha256: 11077d15bd4daac5fca62e68e6f93c362c29f9b126eede78084e19fa6d7a7c94
+  - path: infrastructure/bicep/modules/data.bicep
+    sha256: 85d278a333530257417d0250dc5838d84ee27fb6868fa4b253ee44f7b8f08d5a
+  - path: infrastructure/bicep/modules/edge.bicep
+    sha256: b896a1b026fd2156868d712610f02b17dc76dea53e131d2ec0e37ea9a4dc73dd
+  - path: validation/check_arm.py
+    sha256: c6d34ae0b962445c1b14f9cee4cf20689336f396aad235ff3dacd64826637e56
+- id: EVD-REACT-CLOUD
+  kind: validation
+  status: not_run
+  scope: ARM what-if, deployment and runtime acceptance in target subscription
+  targets:
+  - IAC-ROOT
+  - DOC-VALIDATION
+  context_revision: 1
+  inputs: []

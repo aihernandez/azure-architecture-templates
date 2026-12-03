@@ -1,0 +1,19 @@
+project_id: ARCH-REACT-IDENTITY
+version: '0.1'
+profiles: [example]
+parameter_bindings: []
+logical_services:
+  - { id: SBB-EDGE, azure_type: Microsoft.Cdn/profiles, logical_role: Front Door Premium with WAF and Private Link, implementations: [bicep] }
+  - { id: SBB-APPS, azure_type: Microsoft.App/containerApps, logical_role: Private Container Apps environment with React and Identity API, implementations: [bicep] }
+  - { id: SBB-SQL, azure_type: Microsoft.Sql/servers/databases, logical_role: Identity and outbox database, implementations: [bicep] }
+  - { id: SBB-STORAGE, azure_type: Microsoft.Storage/storageAccounts, logical_role: Shared key-ring container, implementations: [bicep] }
+  - { id: SBB-VAULT, azure_type: Microsoft.KeyVault/vaults/keys, logical_role: Versioned RSA wrapping key, implementations: [bicep] }
+  - { id: SBB-NETWORK, azure_type: Microsoft.Network/virtualNetworks, logical_role: Separate subnets for Container Apps and private endpoints with private DNS, implementations: [bicep] }
+  - { id: SBB-ACR, azure_type: Microsoft.ContainerRegistry/registries, logical_role: Image registry with managed-identity pull, implementations: [bicep] }
+  - { id: SBB-MAIL, azure_type: Microsoft.Communication/communicationServices, logical_role: Managed-identity email transport with verified Email Communication Service domain, implementations: [bicep] }
+  - { id: SBB-MONITOR, azure_type: Microsoft.Insights/components, logical_role: Application Insights and Log Analytics with service diagnostics, implementations: [bicep] }
+  - { id: SBB-ACCESS, azure_type: Microsoft.Authorization/roleAssignments, logical_role: Separate registry pull and API workload RBAC, implementations: [bicep] }
+known_gaps:
+  - SQL migrations and the data-plane grants need a separate authorized run from the private network.
+  - Custom DNS validation, Private Link approval and the ACS runtime role require environment verification.
+  - Azure what-if, deployment, runtime validation and prices are pending.

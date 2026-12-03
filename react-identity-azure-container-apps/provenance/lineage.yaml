@@ -1,0 +1,12 @@
+relations:
+  - { subject: DOC-ADD, predicate: based_on, object: SRC-REACT, status: verified }
+  - { subject: DOC-ADD, predicate: structured_using, object: SRC-ENGINE, status: verified }
+  - { subject: DOC-DIAGRAM, predicate: structured_using, object: SRC-ENGINE, status: verified }
+  - { subject: DOC-DIAGRAM, predicate: based_on, object: SRC-ICONS, status: verified }
+  - { subject: IAC-APPS, predicate: based_on, object: SRC-REACT, status: verified }
+  - { subject: IAC-DATA, predicate: based_on, object: SRC-SQL-PRIVATE-DNS, status: verified }
+  - { subject: IAC-EDGE, predicate: based_on, object: SRC-AFD, status: verified }
+  - { subject: IAC-EDGE, predicate: based_on, object: SRC-AFD-ROUTING, status: verified }
+  - { subject: IAC-ROOT, predicate: verified_by, object: EVD-BICEP-LOCAL, status: verified }
+  - { subject: IAC-DATA, predicate: verified_by, object: EVD-ARM-LOCAL, status: verified }
+  - { subject: IAC-EDGE, predicate: verified_by, object: EVD-ARM-LOCAL, status: verified }

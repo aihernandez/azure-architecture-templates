@@ -1,0 +1,41 @@
+{
+  "scope": "documentary_integrity_and_declared_readiness",
+  "status": "passed",
+  "stages": [
+    {
+      "stage": "structure",
+      "status": "passed"
+    },
+    {
+      "stage": "canonical-evidence",
+      "status": "passed"
+    },
+    {
+      "stage": "navigation",
+      "status": "passed"
+    },
+    {
+      "stage": "design-diagrams",
+      "status": "not_evaluated",
+      "reason": "Declared design required"
+    },
+    {
+      "stage": "substantive-review",
+      "status": "not_evaluated"
+    },
+    {
+      "stage": "cost-inputs",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "applicability": "Observed result only; use current input fingerprints and check-docs for currency",
+  "not_proven": [
+    "semantic adequacy",
+    "human acceptance",
+    "runtime",
+    "rights",
+    "prices"
+  ]
+}

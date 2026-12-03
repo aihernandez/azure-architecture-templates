@@ -1,0 +1,12 @@
+python validation/check_arm.py <temp>/main.json
+ARM ingress, publication and minimum API replicas match the starter contract.
+exit=0
+Started at 2026-11-25T22:53:34.3347273Z; elapsed seconds: 0.2324686
+
+Private SQL DNS regression at 2026-12-02T23:55:26.884722+00:00
+Regression check against compiled ARM before the private DNS correction
+exit=1, expected: the Azure SQL DNS suffix already starts with a dot.
+python validation/check_arm.py <temp>/main.json
+ARM private SQL DNS, ingress, publication and minimum API replicas match the starter contract.
+exit=0
+Elapsed seconds: 0.336

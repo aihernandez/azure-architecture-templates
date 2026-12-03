@@ -1,0 +1,34 @@
+flowchart TB
+    subgraph layout_top[" "]
+            browser["Users<br/>[Person]<br/>Browser and cookie-based session"]
+            edge["Azure Front Door Premium<br/>[Software System]<br/>One HTTPS domain with WAF"]
+    end
+    subgraph layout_center[" "]
+        subgraph azure_environment["Private Azure network"]
+            web["React and nginx<br/>[Container]<br/>Vite SPA on Container Apps · 8080"]
+            api["Identity API<br/>[Container]<br/>ASP.NET Core and SQL outbox worker · 8080"]
+            pe["Private endpoints<br/>[Component]<br/>SQL · Blob · Key Vault with private DNS"]
+        end
+    end
+    subgraph layout_bottom[" "]
+            sql["Azure SQL Database<br/>[Data Store]<br/>Accounts · profiles · tasks · outbox"]
+            blob["Azure Blob Storage<br/>[Data Store]<br/>Data Protection key ring"]
+            vault["Azure Key Vault<br/>[Data Store]<br/>RSA key with retained versions"]
+            registry["Azure Container Registry<br/>[External System]<br/>Web and API images · AcrPull"]
+            mail["Communication Services<br/>[External System]<br/>Email Communication Service and domain"]
+            monitor["Azure Monitor<br/>[External System]<br/>Application Insights and Log Analytics"]
+    end
+    browser -->|"HTTPS"| edge
+    edge -->|"Private Link · SPA and assets"| web
+    edge -->|"Private Link · /api and /api/* without caching"| api
+    api -->|"Managed identity and private DNS"| pe
+    pe -->|"Reads and writes using Entra"| sql
+    pe -->|"Reads and persists the key ring"| blob
+    pe -->|"Protects and retrieves key ring keys"| vault
+    web -->|"Image pull with RBAC"| registry
+    api -->|"Image pull with RBAC"| registry
+    api -->|"Sends over HTTPS with Entra"| mail
+    api -->|"Traces and metrics"| monitor
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none
