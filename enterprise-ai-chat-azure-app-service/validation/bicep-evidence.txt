@@ -1,0 +1,12 @@
+Scope: local declarations and parameter profile for the new Basic Bicep starter.
+Reason: validate syntax and model inputs, then inspect the compiled private data and identity contract. No cloud resources are needed to demonstrate these declarations.
+
+Bicep CLI version 0.48.1 (cec7951cf6)
+$ bicep build infrastructure/bicep/main.bicep --outfile <temp>/main.json
+Exit 0. No warnings.
+$ bicep build-params infrastructure/bicep/profiles/basic.example.bicepparam --stdout
+Exit 0. No warnings. Example GUIDs and group name were supplied for compilation only.
+$ py validation/check_basic_arm.py <temp>/main.json
+Exit 0. Basic ARM contract passed: private data paths, managed identity, pgvector and two model deployments.
+
+Closure: all three local operations exit successfully. Region, quota, what-if, identity runtime, authorization tests and service connectivity are pending.

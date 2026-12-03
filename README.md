@@ -12,6 +12,14 @@ A reference for internal operations portals, approvals, and reporting. Microsoft
 
 [Project](enterprise-web-azure-app-service/README.md) · [Dev, QA, and Prod](enterprise-web-azure-app-service/README.md#dev-qa-and-prod)
 
+## Enterprise AI Chat on Azure App Service
+
+A reference design for cited PDF answers, semantic business search, and live C# tools. Includes a Basic Bicep starter, an editable request and ingestion diagram, and service limits for sizing.
+
+[![Enterprise AI Chat on Azure App Service](enterprise-ai-chat-azure-app-service/assets/chat-flow.png)](enterprise-ai-chat-azure-app-service/assets/chat-flow.png)
+
+[Project](enterprise-ai-chat-azure-app-service/README.md) · [File hierarchy](enterprise-ai-chat-azure-app-service/README.md#file-hierarchy) · [Bicep and bootstrap](enterprise-ai-chat-azure-app-service/docs/deployment.md) · [Service limits](enterprise-ai-chat-azure-app-service/docs/limits.md)
+
 ## Location Decision Intelligence on Azure Container Apps
 
 Three runnable portfolio sites compare homes, commercial spaces, and investment properties using synthetic evidence. The diagram shows the Azure reference topology. The project also includes a Bicep deployment for the portfolio application.

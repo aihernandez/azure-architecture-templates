@@ -1,0 +1,114 @@
+status: proposed
+renderer: drawio
+source_ids:
+- SRC-BRIEF
+views:
+- id: chat-flow
+  title: Chat empresarial con IA
+  level: 3
+  focus: app_service
+  boundary_label: Azure App Service
+  nodes:
+  - id: user
+    name: Usuarios del portal
+    type: Person
+    detail: Empleados y publicadores · Pregunta · historial · descarga
+    band: top
+  - id: entra
+    name: Microsoft Entra ID
+    type: External System
+    detail: Identidad de usuarios y tokens OIDC · Emite tokens para el portal y la
+      API
+    band: top
+  - id: api
+    name: API y orquestación
+    type: Component
+    detail: ASP.NET Core · React en el mismo origen · Ámbito del usuario y citas verificadas
+    band: center
+    component_ids:
+    - COMP-APP
+    deployment_target: Azure App Service
+  - id: docs
+    name: Document RAG
+    type: Component
+    detail: Busca cláusulas y fragmentos · Devuelve PDF, versión y página
+    band: center
+  - id: business
+    name: Database RAG
+    type: Component
+    detail: Busca registros similares · Devuelve referencias autorizadas
+    band: center
+  - id: tools
+    name: Tool Calling
+    type: Component
+    detail: Ejecuta servicios C# autorizados · Devuelve importes y periodos exactos
+    band: center
+  - id: worker
+    name: Worker de indexación
+    type: Component
+    detail: BackgroundService · outbox · Extrae, vectoriza y aplica altas y bajas
+    band: center
+    component_ids:
+    - COMP-WORKER
+    deployment_target: Azure App Service
+  - id: model
+    name: Azure OpenAI
+    type: External System
+    detail: Modelos de chat y embeddings · Acceso privado desde App Service
+    band: bottom
+    component_ids:
+    - COMP-MODEL
+    deployment_target: Azure OpenAI
+  - id: postgres
+    name: Azure Database for PostgreSQL
+    type: Data Store
+    detail: Flexible Server · pgvector · Datos, vectores, historial y outbox
+    band: bottom
+    component_ids:
+    - COMP-POSTGRES
+    deployment_target: Azure Database for PostgreSQL
+  - id: blob
+    name: Azure Blob Storage
+    type: Data Store
+    detail: PDF originales versionados · Contenedor privado e identidad administrada
+    band: bottom
+    component_ids:
+    - COMP-BLOB
+    deployment_target: Azure Blob Storage
+  edges:
+  - - user
+    - entra
+    - Inicio de sesión corporativo
+  - - user
+    - api
+    - Pregunta y respuesta con citas
+  - - api
+    - docs
+    - Busca evidencia en PDF
+  - - api
+    - business
+    - Busca registros similares
+  - - api
+    - tools
+    - Solicita una operación exacta
+  - - api
+    - model
+    - Usa chat y embeddings
+  - - docs
+    - postgres
+    - Lee fragmentos y permisos
+  - - business
+    - postgres
+    - Recupera vectores de negocio
+  - - tools
+    - postgres
+    - Consulta datos transaccionales
+  - - worker
+    - postgres
+    - Procesa outbox y actualiza vectores
+  - - worker
+    - blob
+    - Lee PDFs para indexarlos
+  - - worker
+    - model
+    - Vectoriza los textos

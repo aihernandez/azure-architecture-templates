@@ -1,0 +1,43 @@
+project_id: ARCH-AI-CHAT
+revision: 1
+facts:
+  - id: FACT-STACK
+    statement: Azure, ASP.NET Core, React, PostgreSQL and Bicep are requested.
+    state: confirmed
+    source_ids: [SRC-BRIEF]
+  - id: FACT-PILOT
+    statement: The Basic scenario assumes text PDFs, application-managed uploads and one deployment region.
+    state: assumed
+    source_ids: [SRC-BRIEF]
+  - id: FACT-WORKLOAD
+    statement: Traffic, regional residency, budget, indexing lag and recovery targets remain open.
+    state: unknown
+    source_ids: [SRC-BRIEF]
+asrs:
+  - id: ASR-EVIDENCE
+    category: accuracy
+    statement: Return verifiable PDF page citations, original record references and exact tool results, including combined turns.
+    priority: critical
+    state: confirmed
+    source_ids: [SRC-BRIEF]
+    origin_ids: [REQ-RETRIEVAL]
+  - id: ASR-ISOLATION
+    category: security
+    statement: Scope model evidence, tools, history and downloads to current tenant and user grants.
+    priority: critical
+    state: confirmed
+    source_ids: [SRC-BRIEF]
+    origin_ids: [REQ-ACCESS]
+  - id: ASR-FRESHNESS
+    category: reliability
+    statement: Add, replace and delete derived index entries as authoritative content changes.
+    priority: high
+    state: confirmed
+    source_ids: [SRC-BRIEF]
+    origin_ids: [REQ-INDEX]
+  - id: ASR-OPERABILITY
+    category: performance
+    statement: Measure retrieval recall under security filtering, business-query latency and indexing lag on a common corpus and workload.
+    priority: high
+    state: assumed
+    source_ids: [SRC-PGVECTOR, SRC-OPENAI-QUOTA]

@@ -1,0 +1,19 @@
+requirements:
+  - id: REQ-RETRIEVAL
+    statement: Combine cited PDF passages, semantically related business records and exact authorized C# operations according to the question.
+    source_id: SRC-BRIEF
+    treatment: designed
+    design_refs: [{artifact_id: DOC-ARCH, anchor: request-path}]
+    acceptance_refs: [{artifact_id: DOC-ARCH, anchor: acceptance-scenarios}]
+  - id: REQ-ACCESS
+    statement: Keep conversation context, search results, tool invocations and downloadable files scoped to the caller's current permissions.
+    source_id: SRC-BRIEF
+    treatment: designed
+    design_refs: [{artifact_id: DOC-ARCH, anchor: request-path}]
+    acceptance_refs: [{artifact_id: DOC-ARCH, anchor: acceptance-scenarios}]
+  - id: REQ-INDEX
+    statement: Reflect inserts, updates and deletes in document and business retrieval without rebuilding all vectors for each change.
+    source_id: SRC-BRIEF
+    treatment: designed
+    design_refs: [{artifact_id: DOC-ARCH, anchor: ownership-and-indexing}]
+    acceptance_refs: [{artifact_id: DOC-ARCH, anchor: acceptance-scenarios}]

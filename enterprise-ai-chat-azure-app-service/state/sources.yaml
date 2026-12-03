@@ -1,0 +1,104 @@
+sources:
+  - id: SRC-BRIEF
+    title: Enterprise AI Chat user brief and design request
+    kind: project_input
+    license_state: reference_only
+    access: private
+    locator_status: verified
+    notes: Conversation brief summarized in intake.yaml.
+  - id: SRC-APP-TIMEOUT
+    title: "App Service web request timeout"
+    url: "https://learn.microsoft.com/en-us/troubleshoot/azure/app-service/web-request-times-out-app-service"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Cause: Linux idle timeout."
+  - id: SRC-OPENAI-QUOTA
+    title: "Azure OpenAI quotas and limits"
+    url: "https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Quota and rate limits by model and deployment type."
+  - id: SRC-MODEL-REGION
+    title: "Azure OpenAI regional model availability"
+    url: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Standard/Regional availability. Subscription capacity is open."
+  - id: SRC-PGVECTOR
+    title: "pgvector index types and filtering"
+    url: "https://github.com/pgvector/pgvector#hnsw"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "HNSW dimensions and filtered recall. Confirm the actual Azure extension version."
+  - id: SRC-PG-EXTENSION
+    title: "Enable and use pgvector in Azure PostgreSQL"
+    url: "https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-use-pgvector"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Server allowlist and target database extension."
+  - id: SRC-SEARCH-LIMITS
+    title: "Azure AI Search limits and capacities"
+    url: "https://learn.microsoft.com/en-us/azure/search/search-limits-quotas-capacity"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Push request size and vector index quotas."
+  - id: SRC-DI-LIMITS
+    title: "Document Intelligence v4.0 model overview"
+    url: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/model-overview?view=doc-intel-4.0.0"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "PDF pages and S0 input size."
+  - id: SRC-EVENT-GRID
+    title: "Azure Event Grid delivery and retry"
+    url: "https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Duplicate and out-of-order delivery."
+  - id: SRC-SERVICE-BUS
+    title: "Azure Service Bus quotas"
+    url: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quotas#messaging-quotas"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Maximum message/batch size for Standard."
+  - id: SRC-AZURE-ICONS
+    title: "Azure Architecture Center icons"
+    url: "https://learn.microsoft.com/en-us/azure/architecture/icons/#icon-terms"
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: "Microsoft architecture diagram usage terms. V25 asset hashes recorded in diagrams/icon-provenance.json."
+  - id: SRC-APP-NETWORK
+    title: App Service VNet integration
+    url: https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: Outbound VNet integration and separate private ingress.
+  - id: SRC-PRIVATE-DNS
+    title: Azure Private Endpoint DNS configuration
+    url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+    kind: technical_reference
+    license_state: reference_only
+    access: public
+    locator_status: verified
+    notes: Commercial cloud zones and subresources for Blob and Azure OpenAI.

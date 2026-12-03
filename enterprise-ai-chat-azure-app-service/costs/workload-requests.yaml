@@ -1,0 +1,30 @@
+project_id: ARCH-AI-CHAT
+status: unpriced
+total: null
+region: westus
+region_status: illustrative
+comparison_basis: Same documents, questions, traffic and retention in both scenarios.
+usage_required:
+  chat_turns_per_month: null
+  input_and_output_tokens_per_turn: null
+  embedding_tokens_per_month: null
+  pdf_pages_per_month: null
+  share_of_scanned_pages: null
+  blob_retention_and_download_gb: null
+  postgres_storage_growth_gb: null
+  private_link_processed_gb: null
+  private_dns_queries: null
+  monitoring_ingestion_gb: null
+basic_meters:
+  - App Service Linux B1 instance-hours
+  - PostgreSQL Flexible Server Standard_B2s compute and 32 GiB baseline storage; excess backup usage
+  - Azure OpenAI tokens per model and deployment type
+  - Blob Storage Standard_LRS capacity and transactions, plus applicable data transfer
+  - Private Endpoint hours and data processing, Private DNS zones and queries
+  - Log Analytics ingestion and retention
+recommended_additions_if_selected:
+  - Document Intelligence S0 pages analyzed
+  - Azure AI Search capacity and ranking requests
+  - Functions compute and Service Bus capacity or operations
+  - Event Grid operations if there are external Blob writers
+estimator_note: Map applicable meters and measured quantities to the existing owner Azure Cost Estimator before producing a quote.

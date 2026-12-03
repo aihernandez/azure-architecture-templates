@@ -1,0 +1,17 @@
+relations:
+  - subject: ADR-001
+    predicate: based_on
+    object: SRC-BRIEF
+    status: verified
+  - subject: IAC-BASIC
+    predicate: justified_by
+    object: ADR-001
+    status: verified
+  - subject: IAC-BASIC
+    predicate: depends_on
+    object: IAC-PRIVATE-ENDPOINT
+    status: verified
+  - subject: VIEW-FLOW
+    predicate: rendered_from
+    object: VIEW-FLOW-MODEL
+    status: verified

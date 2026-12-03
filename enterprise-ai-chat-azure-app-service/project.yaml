@@ -1,0 +1,5 @@
+id: ARCH-AI-CHAT
+name: Enterprise AI Chat on Azure App Service
+category: project
+status: draft
+description: Proposed Azure architecture template with a Basic Bicep starter.
